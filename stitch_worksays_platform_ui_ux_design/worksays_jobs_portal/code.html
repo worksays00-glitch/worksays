@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a aria-current="page" class="flex flex-col items-center justify-center h-full px-space-xs transition-colors border-b-2 border-on-surface font-bold text-on-surface" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full bg-surface-bg min-h-screen text-on-surface">
+<div class="w-full max-w-7xl mx-auto px-space-xl py-space-xl flex flex-col gap-space-xl">
+<!-- Top Header Banner / Advanced Search Hub -->
+<div class="flex flex-col bg-surface-container-lowest p-space-xl rounded-xl shadow-sm gap-space-lg">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-space-md">
+<div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Find Skilled Trades &amp; Projects</h1>
+<p class="font-body-md text-on-surface-variant">Explore verified jobs with instant apply, daily wages, and accommodation benefits.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="bg-primary text-on-primary font-label-md px-space-lg py-2 rounded-xl flex items-center gap-space-xs shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">add_circle</span> Post a Job
+          </button>
+</div>
+</div>
+<!-- Advanced Search Bar -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-space-sm bg-surface-container-low p-space-sm rounded-xl">
+<div class="flex items-center bg-surface-container-lowest px-space-md py-3 rounded-lg gap-space-xs">
+<span class="material-symbols-outlined text-outline">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Skill, title, or keyword..." type="text"/>
+</div>
+<div class="flex items-center bg-surface-container-lowest px-space-md py-3 rounded-lg gap-space-xs">
+<span class="material-symbols-outlined text-outline">location_on</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Location (e.g., Andheri, Mumbai)" type="text"/>
+</div>
+<div class="flex items-center bg-surface-container-lowest px-space-md py-3 rounded-lg gap-space-xs">
+<span class="material-symbols-outlined text-outline">payments</span>
+<select class="bg-transparent border-none outline-none text-body-md text-on-surface w-full cursor-pointer">
+<option>Salary / Wage Range</option>
+<option>₹500 - ₹1,000 / day</option>
+<option>₹1,000 - ₹2,000 / day</option>
+<option>₹30,000 - ₹50,000 / mo</option>
+<option>₹50,000+ / mo</option>
+</select>
+</div>
+<button class="bg-primary text-on-primary font-label-md py-3 rounded-lg flex items-center justify-center gap-space-xs hover:opacity-90 transition-opacity">
+<span>Search Jobs</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+<!-- Filter Pills -->
+<div class="flex flex-wrap items-center gap-space-sm pt-space-xs">
+<span class="font-label-sm text-outline uppercase tracking-wider mr-space-xs">Quick Filters:</span>
+<button class="bg-secondary-container text-on-secondary-container font-label-sm px-3 py-1.5 rounded-full flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified Employers Only
+        </button>
+<button class="bg-surface-container-high text-on-surface-variant font-label-sm px-3 py-1.5 rounded-full hover:bg-surface-container-highest transition-colors">
+          Full-time
+        </button>
+<button class="bg-surface-container-high text-on-surface-variant font-label-sm px-3 py-1.5 rounded-full hover:bg-surface-container-highest transition-colors">
+          Daily Wage
+        </button>
+<button class="bg-surface-container-high text-on-surface-variant font-label-sm px-3 py-1.5 rounded-full hover:bg-surface-container-highest transition-colors">
+          Immediate Joining
+        </button>
+<button class="bg-surface-container-high text-on-surface-variant font-label-sm px-3 py-1.5 rounded-full hover:bg-surface-container-highest transition-colors">
+          Accommodation Included
+        </button>
+<button class="bg-surface-container-high text-on-surface-variant font-label-sm px-3 py-1.5 rounded-full hover:bg-surface-container-highest transition-colors">
+          Food / Transport Provided
+        </button>
+</div>
+</div>
+<!-- Main Content Layout (3 Columns: Left Sidebar, Center Feed, Right Detail/Pipeline) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg items-start">
+<!-- Left Column: Resume Builder & Salary Insights Widget (3 Cols) -->
+<div class="lg:col-span-3 flex flex-col gap-space-lg">
+<!-- Resume Builder Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Skill Resume</h3>
+<span class="bg-primary-container text-on-primary-container font-label-sm px-2.5 py-1 rounded-full">85% Ready</span>
+</div>
+<p class="font-body-sm text-on-surface-variant">Highlight your certifications, tools proficiency, and past project photos for instant recruiter trust.</p>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[85%] rounded-full"></div>
+</div>
+<button class="w-full bg-surface-container-low text-on-surface font-label-md py-2.5 rounded-xl hover:bg-surface-container transition-colors flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">edit_document</span> Update Profile &amp; Portfolio
+          </button>
+</div>
+<!-- Salary Insights Widget -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Market Pay Rate</h3>
+</div>
+<p class="font-body-sm text-on-surface-variant">Average rates in your region based on 1,400+ verified worker payslips.</p>
+<div class="flex flex-col gap-space-sm pt-space-xs">
+<div class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<div>
+<p class="font-label-md text-on-surface">Solar Technician</p>
+<p class="font-body-sm text-outline">Andheri East</p>
+</div>
+<span class="font-headline-sm text-secondary">₹42,000/mo</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<div>
+<p class="font-label-md text-on-surface">Senior Plumber</p>
+<p class="font-body-sm text-outline">Bandra West</p>
+</div>
+<span class="font-headline-sm text-secondary">₹1,150/day</span>
+</div>
+<div class="flex justify-between items-center bg-surface-container-low p-3 rounded-lg">
+<div>
+<p class="font-label-md text-on-surface">HVAC Expert</p>
+<p class="font-body-sm text-outline">Lower Parel</p>
+</div>
+<span class="font-headline-sm text-secondary">₹48,000/mo</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Center Column: Recommended Jobs Feed (5 Cols) -->
+<div class="lg:col-span-5 flex flex-col gap-space-md">
+<!-- Feed Header Tabs -->
+<div class="flex items-center gap-space-md bg-surface-container-lowest p-2 rounded-xl shadow-sm">
+<button class="flex-1 py-2 font-label-md bg-primary text-on-primary rounded-lg text-center shadow-sm">Recommended</button>
+<button class="flex-1 py-2 font-label-md text-on-surface-variant hover:text-on-surface rounded-lg text-center transition-colors">Nearby (3km)</button>
+<button class="flex-1 py-2 font-label-md text-on-surface-variant hover:text-on-surface rounded-lg text-center transition-colors">Applied</button>
+</div>
+<!-- Job Card 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-bl-xl font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> Verified Employer
+          </div>
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">solar_power</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Commercial Solar Technician</h3>
+<p class="font-body-md text-on-surface-variant">GreenVolt Energy Solutions • Andheri East, Mumbai</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2.5 py-1 rounded-md">₹45,000/mo</span>
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2.5 py-1 rounded-md">Full-time</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm px-2.5 py-1 rounded-md">Accommodation Provided</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Looking for experienced technicians to install 500kW rooftop solar arrays on commercial buildings. Immediate start required.</p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-outline">Posted 2 hours ago • 14 applicants</span>
+<button class="text-primary font-label-md hover:underline flex items-center gap-1">View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+<!-- Job Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md hover:shadow-md transition-shadow cursor-pointer relative overflow-hidden">
+<div class="absolute top-0 right-0 bg-secondary-container text-on-secondary-container px-3 py-1 rounded-bl-xl font-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">verified</span> Verified Employer
+          </div>
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">plumbing</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Senior Plumber</h3>
+<p class="font-body-md text-on-surface-variant">Apex Infra Projects • Bandra West, Mumbai</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2.5 py-1 rounded-md">₹1,200/day</span>
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2.5 py-1 rounded-md">Contract (3 Months)</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm px-2.5 py-1 rounded-md">Food &amp; Transport</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Luxury hotel renovation project. Must have experience with copper piping and high-pressure drainage systems.</p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-outline">Posted yesterday • 28 applicants</span>
+<button class="text-primary font-label-md hover:underline flex items-center gap-1">View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+<!-- Job Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md hover:shadow-md transition-shadow cursor-pointer">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-xl bg-surface-container-high flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-primary text-[24px]">electric_bolt</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Industrial Electrician (HT/LT)</h3>
+<p class="font-body-md text-on-surface-variant">Metro Power Grid • Thane West</p>
+</div>
+</div>
+<div class="flex flex-wrap gap-2">
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2.5 py-1 rounded-md">₹38,000/mo</span>
+<span class="bg-surface-container-low text-on-surface-variant font-label-sm px-2.5 py-1 rounded-md">Full-time</span>
+</div>
+<p class="font-body-sm text-on-surface-variant line-clamp-2">Panel wiring and substation maintenance. Industrial license required.</p>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-body-sm text-outline">Posted 2 days ago • 8 applicants</span>
+<button class="text-primary font-label-md hover:underline flex items-center gap-1">View Details <span class="material-symbols-outlined text-[16px]">chevron_right</span></button>
+</div>
+</div>
+</div>
+<!-- Right Column: Job Detail View & Application Pipeline Tracker (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<!-- Job Details Card -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex justify-between items-start">
+<div>
+<span class="bg-primary-container text-on-primary-container font-label-sm px-2.5 py-1 rounded-full">Selected Job</span>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-2">Commercial Solar Technician</h2>
+<p class="font-body-md text-on-surface-variant">GreenVolt Energy Solutions</p>
+</div>
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center shrink-0">
+<img class="w-8 h-8 rounded-full object-cover" data-alt="Corporate logo for GreenVolt Energy Solutions featuring a minimalist green solar panel and clean typography in a modern professional badge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCZ91lWJgFePyRMXzS7na2XZNc3TrXNSe6IpCaXhlLUWzaYnSsWpSR297jmXvnhLKG6bH1X_S-jOx5hVvEvawUyGQob9Ee5VeO3KCOCXsLdIcjOCu8NK6keW2QSIsQ4Ro5hj9gvFV4BKqWVCxMc9N9bg5isk2FTI83duo60Hcy0kBzDzAGtoRCdb2w0X15cwNjohn14-GlCaF94J-8crSFtR3tgPL_Lv-Dm_AzE5Gw"/>
+</div>
+</div>
+<!-- Key Metrics -->
+<div class="grid grid-cols-2 gap-space-sm bg-surface-container-low p-space-md rounded-xl">
+<div>
+<p class="font-body-sm text-outline">Compensation</p>
+<p class="font-headline-sm text-secondary">₹45,000 / mo</p>
+</div>
+<div>
+<p class="font-body-sm text-outline">Location</p>
+<p class="font-label-md text-on-surface">Andheri East (5.2 km)</p>
+</div>
+</div>
+<!-- Application Tracking Pipeline -->
+<div class="flex flex-col gap-space-sm bg-surface-container-low p-space-md rounded-xl">
+<p class="font-label-md text-on-surface">Application Pipeline Status</p>
+<div class="flex items-center justify-between relative mt-2">
+<div class="absolute top-1/2 left-0 right-0 h-1 bg-surface-container-high -translate-y-1/2 z-0"></div>
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold">✓</div>
+<span class="text-[10px] text-on-surface mt-1 font-medium">Applied</span>
+</div>
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-xs font-bold">✓</div>
+<span class="text-[10px] text-on-surface mt-1 font-medium">Viewed</span>
+</div>
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center text-xs font-bold">3</div>
+<span class="text-[10px] text-primary mt-1 font-bold">Shortlisted</span>
+</div>
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-outline flex items-center justify-center text-xs">4</div>
+<span class="text-[10px] text-outline mt-1">Interview</span>
+</div>
+<div class="flex flex-col items-center z-10">
+<div class="w-7 h-7 rounded-full bg-surface-container-high text-outline flex items-center justify-center text-xs">5</div>
+<span class="text-[10px] text-outline mt-1">Offer</span>
+</div>
+</div>
+</div>
+<!-- Responsibilities & Requirements -->
+<div class="flex flex-col gap-space-sm">
+<h4 class="font-label-md text-on-surface">Key Responsibilities</h4>
+<ul class="list-disc pl-5 font-body-sm text-on-surface-variant flex flex-col gap-1">
+<li>Mounting and securing solar PV panels on commercial rooftops.</li>
+<li>Wiring inverters, string combiners, and testing AC/DC output.</li>
+<li>Adhering strictly to OSHA safety guidelines and harness checks.</li>
+</ul>
+</div>
+<div class="flex flex-col gap-space-sm">
+<h4 class="font-label-md text-on-surface">Benefits &amp; Perks</h4>
+<div class="flex flex-wrap gap-2">
+<span class="bg-secondary-container text-on-secondary-container font-label-sm px-2.5 py-1 rounded-md">Accommodation Provided</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm px-2.5 py-1 rounded-md">Health Insurance</span>
+<span class="bg-secondary-container text-on-secondary-container font-label-sm px-2.5 py-1 rounded-md">Daily Meal Allowance</span>
+</div>
+</div>
+<!-- Easy Apply Action -->
+<button class="w-full bg-primary text-on-primary font-label-md py-3 rounded-xl shadow-sm hover:opacity-90 transition-opacity flex items-center justify-center gap-space-xs">
+<span>Easy Apply with WorkSays Profile</span>
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

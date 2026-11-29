@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Stats & Navigation Ribbon -->
+<div class="w-full bg-surface-container-lowest px-space-xl py-space-md shadow-sm mb-space-xl flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-lg">
+<div>
+<span class="text-label-sm text-outline uppercase tracking-wider block">Arbiter Workspace</span>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Escrow &amp; Dispute Hub</h1>
+</div>
+<div class="hidden md:flex items-center gap-space-sm bg-surface-container-low px-space-md py-space-sm rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<div>
+<span class="text-body-sm text-outline block">Active Security Bond</span>
+<span class="text-label-md text-on-surface font-bold">$1,240,500.00</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="flex bg-surface-container-low p-1 rounded-xl">
+<button class="px-space-md py-1.5 rounded-lg bg-primary text-on-primary text-label-md font-bold shadow-sm transition-all">Active Cases (14)</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant text-label-md hover:text-on-surface transition-all">Escrows Held</button>
+<button class="px-space-md py-1.5 rounded-lg text-on-surface-variant text-label-md hover:text-on-surface transition-all">Resolved</button>
+</div>
+<button class="flex items-center gap-space-xs bg-secondary text-on-secondary px-space-md py-2 rounded-xl text-label-md font-bold hover:opacity-95 transition-all shadow-sm">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+        New Arbitration
+      </button>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="w-full max-w-[1600px] mx-auto px-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl pb-space-xl">
+<!-- Left Column: Active Disputes Queue (4 Cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Dispute Queue</h2>
+<span class="text-label-sm bg-error-container text-on-error-container px-2.5 py-1 rounded-full font-bold">3 Urgent</span>
+</div>
+<!-- Dispute Card 1 (Active/Selected) -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-md ring-2 ring-primary/20 cursor-pointer transition-all hover:shadow-lg">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="text-label-sm font-bold text-primary bg-primary-fixed px-2 py-0.5 rounded">Case #ARB-8921</span>
+<span class="text-label-sm text-error font-bold flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-error animate-pulse"></span> 4h SLA Warning
+          </span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">HVAC Commercial Ductwork - Phase 3</h3>
+<p class="text-body-sm text-outline mb-space-md line-clamp-1">Dispute over thermal insulation compliance &amp; sealant curing.</p>
+<div class="flex items-center justify-between py-2 border-t border-surface-container border-b mb-space-md">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-label-sm font-bold">EM</div>
+<span class="text-body-md text-on-surface">Apex Industrial</span>
+</div>
+<span class="text-label-sm text-outline">vs</span>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-label-sm font-bold">TW</div>
+<span class="text-body-md text-on-surface">Apex HVAC Ltd</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-body-sm text-outline block">Escrow Locked</span>
+<span class="text-label-md font-bold text-on-surface">$14,500.00</span>
+</div>
+<span class="text-label-sm bg-tertiary-fixed text-on-tertiary-fixed px-3 py-1 rounded-full font-bold">Work Proof Review</span>
+</div>
+</div>
+<!-- Dispute Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm cursor-pointer transition-all hover:shadow-md hover:bg-surface-bright">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="text-label-sm font-bold text-outline bg-surface-container px-2 py-0.5 rounded">Case #ARB-8894</span>
+<span class="text-label-sm text-outline">Due in 2 days</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Structural Foundation Rebar Tie</h3>
+<p class="text-body-sm text-outline mb-space-md line-clamp-1">Employer claims grade deviation on north pillar tier.</p>
+<div class="flex items-center justify-between py-2 border-t border-surface-container border-b mb-space-md">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-label-sm font-bold">BC</div>
+<span class="text-body-md text-on-surface">BuildCorp Inc</span>
+</div>
+<span class="text-label-sm text-outline">vs</span>
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-label-sm font-bold">SM</div>
+<span class="text-body-md text-on-surface">Master Welders</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-body-sm text-outline block">Escrow Locked</span>
+<span class="text-label-md font-bold text-on-surface">$8,200.00</span>
+</div>
+<span class="text-label-sm bg-surface-container-high text-on-surface-variant px-3 py-1 rounded-full font-bold">Awaiting Evidence</span>
+</div>
+</div>
+<!-- Dispute Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm cursor-pointer transition-all hover:shadow-md hover:bg-surface-bright">
+<div class="flex items-center justify-between mb-space-sm">
+<span class="text-label-sm font-bold text-outline bg-surface-container px-2 py-0.5 rounded">Case #ARB-8872</span>
+<span class="text-label-sm text-secondary font-bold">Ready for Verdict</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">Electrical Subpanel Wiring &amp; Code</h3>
+<p class="text-body-sm text-outline mb-space-md line-clamp-1">Inspection passed conditionally; split disbursement requested.</p>
+<div class="flex items-center justify-between py-2 border-t border-surface-container border-b mb-space-md">
+<div class="flex items-center gap-2">
+<div class="w-7 h-7 rounded-full bg-surface-container-high flex items-center justify-center text-label-sm font-bold">SP</div>
+<span class="text-body-md text-on-surface">Metro Power</span>
+</div>
+<span class="text-label-sm text-outline">vs</span>
+<div class="flex items-center justify-between gap-2">
+<div class="w-7 h-7 rounded-full bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center text-label-sm font-bold">JE</div>
+<span class="text-body-md text-on-surface">J. Electric</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<span class="text-body-sm text-outline block">Escrow Locked</span>
+<span class="text-label-md font-bold text-on-surface">$22,000.00</span>
+</div>
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full font-bold">Arbitration Ready</span>
+</div>
+</div>
+</div>
+<!-- Right Column: Case Deep Dive & Interactive Arbiter Control (8 Cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Case Header Card -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-primary/5 via-transparent to-transparent rounded-full pointer-events-none"></div>
+<div class="flex flex-wrap items-center justify-between gap-space-md mb-space-md">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-label-sm font-bold bg-primary text-on-primary px-2 py-0.5 rounded">Case #ARB-8921</span>
+<span class="text-label-sm text-outline">• Opened 3 days ago</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">HVAC Commercial Ductwork - Phase 3 Milestone</h2>
+</div>
+<div class="text-right">
+<span class="text-body-sm text-outline block">Disputed Escrow Fund</span>
+<span class="font-headline-lg text-primary">$14,500.00</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md bg-surface-container-low p-space-md rounded-xl">
+<div>
+<span class="text-body-sm text-outline block">Employer (Client)</span>
+<span class="text-label-md font-bold text-on-surface flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-primary">business</span> Apex Industrial Corp
+            </span>
+</div>
+<div>
+<span class="text-body-sm text-outline block">Trade Worker (Contractor)</span>
+<span class="text-label-md font-bold text-on-surface flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-secondary">engineering</span> Apex HVAC &amp; Insulation Ltd
+            </span>
+</div>
+<div>
+<span class="text-body-sm text-outline block">Assigned Arbiter</span>
+<span class="text-label-md font-bold text-on-surface flex items-center gap-1.5 mt-0.5">
+<span class="material-symbols-outlined text-[16px] text-tertiary">gavel</span> You (Senior Arbiter)
+            </span>
+</div>
+</div>
+</div>
+<!-- Work Proof Photo Review Grid -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h3 class="font-headline-md text-headline-md text-on-surface">Work Proof Photo Verification</h3>
+<span class="text-label-sm text-outline">3 Uploaded Evidence Photos</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-space-lg">
+          Examine the high-resolution geotagged photos submitted by the trade worker against the employer's claim of incomplete thermal sealant wrapping on section 4B.
+        </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Photo 1 -->
+<div class="group relative rounded-xl overflow-hidden shadow-sm bg-surface-container-low border-0 cursor-pointer">
+<div class="w-full h-48 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" data-alt="High-resolution industrial photography showing commercial HVAC ductwork wrapped in foil-faced thermal insulation inside a concrete ceiling plenum. Bright LED work lighting reveals clean taped seams with minor scuffs on the exterior foil wrapper. Professional architectural framing with a clear timestamp overlay in the lower corner." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCiLq4M9q7J4XCN_2e9SKzJ0Js1x3VVndWh4s6Q2xW-M1_axHIMJpzwUPVx1XixYjCuYirsYlHx-NAZBz1jRh1fPZCh0-pezMgdkMgxBCcTvazbO-Ouj7Dy8YZGsSE9L3NFo0V5BDiuZs6Y_752O3Qs3A5mxaDZXu_tEZGr9qdpcUrV-FK8Si6Olk3L65pnpoKNf3Sh4KdY6a44K9L7Rndg_9M0mqj4up17miYM8qE')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-90 flex flex-col justify-end p-space-md">
+<span class="text-label-sm text-secondary-fixed font-bold">Verified Geotag &amp; Timestamp</span>
+<span class="text-body-sm text-inverse-on-surface">Photo_01_MainDuct_Seal.jpg</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest/90 backdrop-blur-sm p-1 rounded-full">
+<span class="material-symbols-outlined text-[18px] text-secondary">zoom_in</span>
+</div>
+</div>
+<!-- Photo 2 -->
+<div class="group relative rounded-xl overflow-hidden shadow-sm bg-surface-container-low border-0 cursor-pointer">
+<div class="w-full h-48 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" data-alt="Close-up inspection shot of HVAC duct joint with mastic sealant applied along the seam. The sealant shows slight surface cracking and uneven thickness near the corner bracket, which is the exact point of contention raised by the employer in the dispute filing." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBoLO7q34ZCgcPcJx2Cv1pYDBbP0scLpwHCh-8qi6G0f-TBvfjmDngwc6gqCfw4MYGsk4YbX64zhxzs5c2wr8rC-OVn6esz4fz-fBViMISYjAZsDCBRpR1MVygqZ1rxXwWhcRZ0sDMkzmZBid7WdhuTsYTT4-jsrQyaxAC4_PElzwY8hUkymUiIHIOZD8sos4oE61pEc-L3fCKTQpcXgvcKk1kzmBH5woS8WRSup8c')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-90 flex flex-col justify-end p-space-md">
+<span class="text-label-sm text-tertiary-fixed font-bold">Disputed Area (Corner 4B)</span>
+<span class="text-body-sm text-inverse-on-surface">Photo_02_Sealant_Detail.jpg</span>
+</div>
+<div class="absolute top-2 right-2 bg-error text-on-error p-1 rounded-full">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</div>
+</div>
+<!-- Photo 3 -->
+<div class="group relative rounded-xl overflow-hidden shadow-sm bg-surface-container-low border-0 cursor-pointer">
+<div class="w-full h-48 bg-cover bg-center transition-transform duration-300 group-hover:scale-105" data-alt="Wide environmental angle shot inside the commercial building floor plate showing completed runs of silver insulated ducting connected to VAV boxes. Clean working conditions with standard safety protocols observed." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAmVgyb-8wu-_9CHy0Js9MYLoRlPYEFEbGYyzfA6oURwdfqsQYvdjlpstDlKjZXSi5MmWi1vJIKlVcWelmZ-0MpS5FPDV6dERiF2tx5aLuipSB0jodmXuqiAmIXyeCeIAJ2ECHg2LqRIYy13ZbS3C70nioGvlLi7NcmFn6WiPstmtrA3t9HgdmmQsucBBOG6NKZqwCq43ZQb0I5ALDFi9oLDV3G-rIcvsR5QrnMVM8')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/80 via-transparent to-transparent opacity-90 flex flex-col justify-end p-space-md">
+<span class="text-label-sm text-secondary-fixed font-bold">General Progress View</span>
+<span class="text-body-sm text-inverse-on-surface">Photo_03_Overview.jpg</span>
+</div>
+<div class="absolute top-2 right-2 bg-surface-container-lowest/90 backdrop-blur-sm p-1 rounded-full">
+<span class="material-symbols-outlined text-[18px] text-secondary">zoom_in</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Dispute Argument Timeline & Claims -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-md">Evidence &amp; Statements Summary</h3>
+<div class="space-y-space-md">
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-error">report</span> Employer Statement
+              </span>
+<span class="text-label-sm text-outline">Oct 24, 09:14 AM</span>
+</div>
+<p class="text-body-md text-on-surface-variant">
+              "The trade worker failed to apply double-layer mastic sealant on the secondary expansion joints as required in Section 14.2 of the master services agreement. We demand a 30% holdback ($4,350) for remediation costs before releasing any funds."
+            </p>
+</div>
+<div class="p-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center justify-between mb-1">
+<span class="text-label-md font-bold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[18px] text-secondary">shield</span> Trade Worker Defense
+              </span>
+<span class="text-label-sm text-outline">Oct 24, 02:45 PM</span>
+</div>
+<p class="text-body-md text-on-surface-variant">
+              "Section 14.2 was verbally amended on-site with the site manager to use premium vapor-barrier tape instead of double mastic due to supply chain delays. Photo #1 and Photo #3 prove the installation meets all structural and thermal ratings."
+            </p>
+</div>
+</div>
+</div>
+<!-- Arbiter Verdict & Milestone Fund Release Terminal -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<h3 class="font-headline-md text-headline-md text-on-surface mb-space-sm">Arbiter Ruling &amp; Fund Disbursement</h3>
+<p class="text-body-md text-outline mb-space-lg">
+          Issue a binding resolution to release the escrow funds. You can allocate 100% to either party or assign a custom split based on evidence.
+        </p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-lg">
+<button class="flex flex-col items-center justify-center p-space-lg rounded-xl bg-surface-container-low hover:bg-primary-fixed hover:text-on-primary-fixed transition-all group text-left">
+<span class="text-label-sm text-outline group-hover:text-primary mb-1">Option A</span>
+<span class="font-headline-sm text-on-surface group-hover:text-primary mb-1">Release 100% to Worker</span>
+<span class="text-label-md font-bold text-secondary">$14,500.00</span>
+</button>
+<button class="flex flex-col items-center justify-center p-space-lg rounded-xl bg-primary text-on-primary shadow-md transition-all text-left ring-2 ring-primary">
+<span class="text-label-sm text-on-primary/80 mb-1">Option B (Recommended)</span>
+<span class="font-headline-sm text-on-primary mb-1">Split Disbursement</span>
+<span class="text-label-md font-bold text-secondary-fixed">85% Worker / 15% Refund</span>
+</button>
+<button class="flex flex-col items-center justify-center p-space-lg rounded-xl bg-surface-container-low hover:bg-error-container hover:text-on-error-container transition-all group text-left">
+<span class="text-label-sm text-outline group-hover:text-error mb-1">Option C</span>
+<span class="font-headline-sm text-on-surface group-hover:text-error mb-1">Refund 100% to Employer</span>
+<span class="text-label-md font-bold text-error">$14,500.00</span>
+</button>
+</div>
+<div class="mb-space-lg">
+<label class="text-label-md text-on-surface font-bold block mb-space-xs">Arbiter Rationale &amp; Binding Decision Notes</label>
+<textarea class="w-full bg-surface-container-low rounded-xl p-space-md text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary h-28 resize-none placeholder:text-outline" placeholder="Enter detailed professional rationale citing contract sections and photo evidence analysis..."></textarea>
+</div>
+<div class="flex items-center justify-between pt-space-md border-t border-surface-container">
+<div class="flex items-center gap-space-xs text-outline text-label-sm">
+<span class="material-symbols-outlined text-[18px]">lock</span>
+            Funds secured in multi-sig escrow vault
+          </div>
+<div class="flex items-center gap-space-md">
+<button class="px-space-lg py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-high transition-all text-label-md font-bold">Save Draft</button>
+<button class="px-space-xl py-2.5 rounded-xl bg-secondary text-on-secondary hover:opacity-95 transition-all text-label-md font-bold shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+              Sign &amp; Execute Ruling
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

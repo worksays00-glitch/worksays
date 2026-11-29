@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full">
+<!-- Outer Wrapper matching strict App Shell rules -->
+<div class="flex flex-row min-h-[calc(100vh-4rem)] w-full">
+<!-- Admin Sidebar Navigation -->
+<aside class="w-64 bg-surface-container-lowest flex flex-col shrink-0 border-r border-outline-variant/30 hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+<div class="p-space-lg pb-space-md">
+<div class="flex items-center gap-space-sm text-primary mb-1">
+<span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+<span class="font-headline-sm text-on-surface">Admin Control</span>
+</div>
+<p class="text-body-sm text-outline">WorkSays Enterprise Console</p>
+</div>
+<nav class="flex flex-col px-space-md gap-1 pb-space-xl">
+<div class="text-label-sm text-outline px-space-sm py-2 uppercase tracking-wider">Overview</div>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Company Approvals</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors relative" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Verification Queue</span>
+<span class="absolute right-3 bg-tertiary text-on-tertiary text-label-sm px-1.5 py-0.5 rounded-full text-[10px]">142</span>
+</a>
+<div class="text-label-sm text-outline px-space-sm pt-space-md pb-2 uppercase tracking-wider">Governance</div>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span>Dispute Resolution</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Revenue &amp; Subs</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span>Content Moderation</span>
+</a>
+<div class="text-label-sm text-outline px-space-sm pt-space-md pb-2 uppercase tracking-wider">System</div>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Platform Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-space-md m-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm mb-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-label-sm text-on-surface font-bold">System Status: Optimal</span>
+</div>
+<p class="text-body-sm text-outline mb-3">API Latency: 24ms • 99.98% Uptime</p>
+<button class="w-full py-1.5 bg-surface-container-lowest text-primary text-label-sm font-label-md rounded shadow-sm hover:bg-surface-container-high transition-colors">
+          Run Diagnostics
+        </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col min-w-0 p-space-lg lg:p-space-xl gap-space-xl">
+<!-- Top Header / Banner Area -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div>
+<div class="flex items-center gap-space-sm text-primary mb-1">
+<span class="text-label-sm uppercase tracking-wider font-bold">WorkSays Admin Console</span>
+<span class="text-outline">•</span>
+<span class="text-label-sm text-outline">Ref: WS-ADMIN-2025-A</span>
+</div>
+<h1 class="text-headline-lg text-on-surface">Platform Control Center</h1>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-primary-container text-on-primary-container text-label-md rounded-lg hover:opacity-90 transition-opacity" onclick="triggerBroadcastModal()">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+<span>Broadcast Alert</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-surface-container-high text-on-surface text-label-md rounded-lg hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Audit Logs</span>
+</button>
+</div>
+</div>
+<!-- 1. Top Metrics KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-lg">
+<!-- Card 1 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-125 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm text-outline uppercase tracking-wider">Total Registered Users</span>
+<span class="w-8 h-8 rounded-lg bg-primary-container/30 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">group</span>
+</span>
+</div>
+<div class="text-headline-lg text-on-surface">1.24M</div>
+</div>
+<div class="flex items-center gap-space-xs mt-4 text-secondary text-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-bold">+12%</span>
+<span class="text-outline font-normal">this month</span>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-secondary/10 rounded-full group-hover:scale-125 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm text-outline uppercase tracking-wider">Active Skilled Workers</span>
+<span class="w-8 h-8 rounded-lg bg-secondary-container/50 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">engineering</span>
+</span>
+</div>
+<div class="text-headline-lg text-on-surface">845K</div>
+</div>
+<div class="flex items-center gap-space-xs mt-4 text-secondary text-label-sm">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span class="font-bold">68%</span>
+<span class="text-outline font-normal">fully verified ID</span>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-tertiary/10 rounded-full group-hover:scale-125 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm text-outline uppercase tracking-wider">Employer Accounts</span>
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed/35 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">business_center</span>
+</span>
+</div>
+<div class="text-headline-lg text-on-surface">42.5K</div>
+</div>
+<div class="flex items-center gap-space-xs mt-4 text-secondary text-label-sm">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span class="font-bold">+450</span>
+<span class="text-outline font-normal">new enterprise</span>
+</div>
+</div>
+<!-- Card 4 -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between relative overflow-hidden group hover:shadow-md transition-shadow">
+<div class="absolute -right-6 -bottom-6 w-24 h-24 bg-primary/5 rounded-full group-hover:scale-125 transition-transform"></div>
+<div>
+<div class="flex items-center justify-between mb-2">
+<span class="text-label-sm text-outline uppercase tracking-wider">Monthly Revenue</span>
+<span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+</span>
+</div>
+<div class="text-headline-lg text-on-surface">₹48.2L</div>
+</div>
+<div class="flex items-center gap-space-xs mt-4 text-outline text-label-sm">
+<span class="text-on-surface font-bold">~$58K USD</span>
+<span>• Subscriptions &amp; Fees</span>
+</div>
+</div>
+</div>
+<!-- 4. Platform Analytics & Growth Chart Preview -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<h2 class="text-headline-md text-on-surface">Platform Growth &amp; Job Postings</h2>
+<p class="text-body-md text-outline">User acquisition trends versus active listings over the last 6 months.</p>
+</div>
+<div class="flex items-center gap-space-sm bg-surface-container-low p-1 rounded-lg">
+<button class="px-3 py-1 bg-surface-container-lowest text-on-surface text-label-sm font-label-md rounded shadow-xs">6 Months</button>
+<button class="px-3 py-1 text-outline text-label-sm font-label-md hover:text-on-surface">1 Year</button>
+<button class="px-3 py-1 text-outline text-label-sm font-label-md hover:text-on-surface">All-Time</button>
+</div>
+</div>
+<!-- Inline SVG Growth Chart Simulation -->
+<div class="w-full h-64 relative flex items-end">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 800 200">
+<!-- Grid Lines -->
+<line stroke="#e1e2ea" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="0" y2="0"></line>
+<line stroke="#e1e2ea" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="50" y2="50"></line>
+<line stroke="#e1e2ea" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="100" y2="100"></line>
+<line stroke="#e1e2ea" stroke-dasharray="4" stroke-width="1" x1="0" x2="800" y1="150" y2="150"></line>
+<!-- Area Gradient Fill for User Growth -->
+<defs>
+<lineargradient id="userGrowthGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0A66C2" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#0A66C2" stop-opacity="0.0"></stop>
+</lineargradient>
+<lineargradient id="jobPostGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#006d3c" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#006d3c" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- User Growth Area & Line -->
+<path d="M 0 140 Q 160 110 320 80 T 640 40 L 800 20 L 800 200 L 0 200 Z" fill="url(#userGrowthGrad)"></path>
+<path d="M 0 140 Q 160 110 320 80 T 640 40 L 800 20" fill="none" stroke="#0A66C2" stroke-width="3"></path>
+<!-- Job Postings Area & Line -->
+<path d="M 0 170 Q 160 150 320 120 T 640 85 L 800 70 L 800 200 L 0 200 Z" fill="url(#jobPostGrad)"></path>
+<path d="M 0 170 Q 160 150 320 120 T 640 85 L 800 70" fill="none" stroke="#006d3c" stroke-dasharray="6,4" stroke-width="3"></path>
+</svg>
+<!-- X-Axis Labels -->
+<div class="absolute bottom-[-24px] left-0 right-0 flex justify-between text-body-sm text-outline px-2">
+<span>Nov 2024</span>
+<span>Dec 2024</span>
+<span>Jan 2025</span>
+<span>Feb 2025</span>
+<span>Mar 2025</span>
+<span>Apr 2025</span>
+</div>
+</div>
+<div class="flex items-center justify-center gap-space-xl mt-8 pt-4 border-t border-outline-variant/20">
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-body-md text-on-surface-variant font-medium">Total Registered Users (1.24M)</span>
+</div>
+<div class="flex items-center gap-space-xs">
+<span class="w-3 h-3 rounded-full bg-secondary"></span>
+<span class="text-body-md text-on-surface-variant font-medium">Active Job Postings (84.2K)</span>
+</div>
+</div>
+</div>
+<!-- 2. User Management & Verification Queue Table -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden">
+<!-- Table Header & Filters -->
+<div class="p-space-lg flex flex-col md:flex-row md:items-center justify-between gap-space-md border-b border-outline-variant/20">
+<div>
+<h2 class="text-headline-md text-on-surface">User Management &amp; Verification Queue</h2>
+<p class="text-body-md text-outline">Review pending certifications, govern user accounts, and resolve suspensions.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-64">
+<span class="material-symbols-outlined text-outline text-[18px] mr-space-xs">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Filter by name, email, ID..." type="text"/>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-surface-container-low text-on-surface text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+<span>Filter</span>
+</button>
+</div>
+</div>
+<!-- Table Responsive Container -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-label-sm text-outline uppercase tracking-wider">
+<th class="py-3 px-space-lg font-medium">User Profile</th>
+<th class="py-3 px-space-md font-medium">Role Type</th>
+<th class="py-3 px-space-md font-medium">Verification Status</th>
+<th class="py-3 px-space-md font-medium">Account Status</th>
+<th class="py-3 px-space-lg font-medium text-right">Admin Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10 text-body-md">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-space-lg">
+<div class="flex items-center gap-space-md">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait photo of Vikram Sharma, a certified senior master electrician wearing professional work gear, smiling in a brightly lit industrial workspace." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ3lUob5pS1DTKs53CmpY_B_ott4_GdOtrCAgHvnmbIBhusQrqSBQq48yrI6pjrVh0xTCK-Z4m8jrF0FkxHzKgJi0omjHHkO6QKJ0Qnh68GOWO2iRGXegY6C6zQ0TH1xaSIpLWtLUBk1Ghb1b529pT53hqS73HnCXocL___ZjAi7ddkhR1AdeeKWpP5hjisBFYd9Ln1HuUicpSv8A4XuDm4h5eSwBsTkGvKH8Diek"/>
+<div>
+<div class="font-bold text-on-surface">Vikram Sharma</div>
+<div class="text-body-sm text-outline">vikram.s@worksays.io • Delhi, IN</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-label-sm font-medium">Skilled Worker</span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                    Govt ID Verified
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high transition-colors">Review</button>
+<button class="px-2.5 py-1 bg-error-container text-on-error-container text-label-sm rounded hover:opacity-80 transition-opacity">Suspend</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-space-lg">
+<div class="flex items-center gap-space-md">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Corporate headshot of Priya Nair, HR Director at Apex Engineering Solutions, wearing a modern navy blazer in an executive boardroom." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxY-qqwmD-JHwn9KvOKsYsZ7jAi7do2-pjgvd1q5DPEOMNIdvGa2X3ekFNRFipZeJfLhzWFfx9a_LFkr2pUENNd99x3nB2WQ1VEGD4uZwWBYbJmJl0r6yoKyf9uDLbRyj7JJKUy8Zov9W6YZPaV7smxRgaXcbcTodMhyhC55v2NJ-t6xgfG-Vi4uGAZY9g3LWGn_JaLTZztlRTwPmuJdn9WUs7NsoqYj4G77RO1GY"/>
+<div>
+<div class="font-bold text-on-surface">Priya Nair (Apex Corp)</div>
+<div class="text-body-sm text-outline">hr@apexeng.com • Mumbai, IN</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-tertiary-fixed/30 text-tertiary text-label-sm font-medium">Employer</span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-tertiary-fixed/40 text-on-tertiary-fixed text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">pending</span>
+                    Pending Review
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container text-on-surface-variant text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span>
+                    Pending
+                  </span>
+</td>
+<td class="py-4 px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1 bg-primary text-on-primary text-label-sm rounded hover:opacity-90 transition-opacity">Approve</button>
+<button class="px-2.5 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high transition-colors">Review</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-space-lg">
+<div class="flex items-center gap-space-md">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Profile photo of Marcus Vance, independent HVAC specialist wearing blue work overalls, standing outside a commercial building." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZbBcE__xoLgb3wXmBuKmJh_Po4FHJgF1UqTFxvcWK2n0YD7iktTouNwPOAJNNt-aVVINY9XJHRDXzS1FSb0ge8GVMPxFjASr06yWQUldPFDySgMIwFevnnbdS-fnT0UspLyu3onDjGK5NLFNuSKr21YET7SdljInvC3Ea9kLExMEFyEisHkHLE6uofatsxwUElkXLZUmtrQjkBLU7D9SWl1d65iPuS-kT35GXkPQ"/>
+<div>
+<div class="font-bold text-on-surface">Marcus Vance</div>
+<div class="text-body-sm text-outline">marcus.v@hvacpro.us • Austin, TX</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-primary/10 text-primary text-label-sm font-medium">Skilled Worker</span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                    Skill Cert Verified
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container text-on-error-container text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+                    Flagged
+                  </span>
+</td>
+<td class="py-4 px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high transition-colors">Review</button>
+<button class="px-2.5 py-1 bg-primary text-on-primary text-label-sm rounded hover:opacity-90 transition-opacity">Restore</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors">
+<td class="py-4 px-space-lg">
+<div class="flex items-center gap-space-md">
+<img class="w-10 h-10 rounded-full object-cover shrink-0" data-alt="Portrait photo of Ananya Roy, customer and residential property manager, smiling in front of a modern apartment complex." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCs9o_3gUR3_2G6hHY_6M6ME422N4e7wYDSNArA3Q3qHRunRH7UgHZEOBp9U8H7YTdEGA61Me7SZcptXDqLzL6p9UB28FrRBRw3mp3sT56RKJ5M2nyIt0FbMiCoDGH2cU9QSzgyOZvl5BPu7zrwE6PqyYxfc4AJDzhVJoiuu1mOT1A-h7EGetEARvKpb6JFcaL8fW7IDpNAmOOQ0-DwoxSE-OQj8kcUJzuSFGdAhPY"/>
+<div>
+<div class="font-bold text-on-surface">Ananya Roy</div>
+<div class="text-body-sm text-outline">ananya.r@gmail.com • Bengaluru, IN</div>
+</div>
+</div>
+</td>
+<td class="py-4 px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface-variant text-label-sm font-medium">Customer</span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-secondary/15 text-secondary text-label-sm font-medium">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+                    Govt ID Verified
+                  </span>
+</td>
+<td class="py-4 px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container text-label-sm font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+                    Active
+                  </span>
+</td>
+<td class="py-4 px-space-lg text-right">
+<div class="flex items-center justify-end gap-space-xs">
+<button class="px-2.5 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high transition-colors">Review</button>
+<button class="px-2.5 py-1 bg-error-container text-on-error-container text-label-sm rounded hover:opacity-80 transition-opacity">Suspend</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Pagination Footer -->
+<div class="p-space-lg flex items-center justify-between border-t border-outline-variant/20 bg-surface-container-low/30">
+<span class="text-body-sm text-outline">Showing 1-4 of 1,240,500 registered users</span>
+<div class="flex items-center gap-space-xs">
+<button class="px-3 py-1 bg-surface-container text-outline text-label-sm rounded opacity-50 cursor-not-allowed" disabled="">Previous</button>
+<button class="px-3 py-1 bg-primary text-on-primary text-label-sm rounded">1</button>
+<button class="px-3 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high">2</button>
+<button class="px-3 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high">3</button>
+<span class="text-outline px-1">...</span>
+<button class="px-3 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high">31,013</button>
+<button class="px-3 py-1 bg-surface-container text-on-surface text-label-sm rounded hover:bg-surface-container-high">Next</button>
+</div>
+</div>
+</div>
+<!-- 3. Reported Content & Dispute Management Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-space-lg">
+<!-- Flagged Posts -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-error-container flex items-center justify-center text-error">
+<span class="material-symbols-outlined text-[18px]">flag</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">Flagged Posts</h3>
+</div>
+<span class="px-2 py-0.5 bg-error-container text-on-error-container text-label-sm font-bold rounded-full">18 pending</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center justify-between text-body-sm text-outline mb-1">
+<span>Reported by 3 users</span>
+<span>2h ago</span>
+</div>
+<p class="text-body-md text-on-surface line-clamp-2">"Unverified contractor offering unlicensed electrical work outside certified jurisdiction..."</p>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center justify-between text-body-sm text-outline mb-1">
+<span>Reported by Spam Bot Filter</span>
+<span>5h ago</span>
+</div>
+<p class="text-body-md text-on-surface line-clamp-2">"Guaranteed visa sponsorship for unskilled overseas labor against WorkSays terms..."</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 bg-surface-container text-on-surface text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+            Review Flagged Queue
+          </button>
+</div>
+<!-- Worker Disputes -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed/40 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">gavel</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">Worker Disputes</h3>
+</div>
+<span class="px-2 py-0.5 bg-tertiary-fixed/30 text-on-tertiary-fixed text-label-sm font-bold rounded-full">7 active</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center justify-between text-body-sm text-outline mb-1">
+<span>Dispute #DSP-8912</span>
+<span class="text-tertiary font-medium">Escalated</span>
+</div>
+<p class="text-body-md text-on-surface font-medium">Plumbing Milestone Payment Withheld</p>
+<p class="text-body-sm text-outline mt-0.5">Employer claims incomplete pipe testing; worker provides proof.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 bg-surface-container text-on-surface text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+            Open Dispute Arbiter
+          </button>
+</div>
+<!-- Support Tickets -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">support_agent</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">Support Tickets</h3>
+</div>
+<span class="px-2 py-0.5 bg-primary-container text-on-primary-container text-label-sm font-bold rounded-full">34 open</span>
+</div>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex items-center justify-between text-body-sm text-outline mb-1">
+<span>Ticket #TICK-4402</span>
+<span class="text-primary font-medium">High Priority</span>
+</div>
+<p class="text-body-md text-on-surface font-medium">Enterprise SSO Integration Failure</p>
+<p class="text-body-sm text-outline mt-0.5">Apex Corp requesting immediate SAML metadata reset.</p>
+</div>
+</div>
+</div>
+<button class="w-full mt-4 py-2 bg-surface-container text-on-surface text-label-md rounded-lg hover:bg-surface-container-high transition-colors">
+            View All Support Tickets
+          </button>
+</div>
+</div>
+<!-- 5. Quick Admin Actions Toolbar -->
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<h3 class="text-headline-sm text-on-surface mb-space-md">Quick Admin Actions</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-low hover:bg-surface-container rounded-xl text-left transition-colors group" onclick="triggerBroadcastModal()">
+<span class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">campaign</span>
+</span>
+<div>
+<div class="font-bold text-on-surface text-label-md">Broadcast Announcement</div>
+<div class="text-body-sm text-outline">Push alert to all users</div>
+</div>
+</button>
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-low hover:bg-surface-container rounded-xl text-left transition-colors group" onclick="triggerExportAction()">
+<span class="w-10 h-10 rounded-lg bg-secondary text-on-secondary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</span>
+<div>
+<div class="font-bold text-on-surface text-label-md">Export Audit Logs</div>
+<div class="text-body-sm text-outline">Download CSV / JSON</div>
+</div>
+</button>
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-low hover:bg-surface-container rounded-xl text-left transition-colors group" onclick="triggerFeeModal()">
+<span class="w-10 h-10 rounded-lg bg-tertiary text-on-tertiary flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">percent</span>
+</span>
+<div>
+<div class="font-bold text-on-surface text-label-md">Update Fee Structure</div>
+<div class="text-body-sm text-outline">Modify commission tiers</div>
+</div>
+</button>
+<button class="flex items-center gap-space-md p-space-md bg-surface-container-low hover:bg-surface-container rounded-xl text-left transition-colors group" onclick="triggerSkillsModal()">
+<span class="w-10 h-10 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-[20px]">category</span>
+</span>
+<div>
+<div class="font-bold text-on-surface text-label-md">Manage Skill Categories</div>
+<div class="text-body-sm text-outline">Add or merge trades</div>
+</div>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Interactive Modal Overlay -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden" id="admin-modal">
+<div class="bg-surface-container-lowest w-full max-w-lg rounded-xl shadow-2xl p-space-xl flex flex-col gap-space-lg transform scale-95 transition-transform duration-200" id="modal-content">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[24px]" id="modal-icon">campaign</span>
+<h3 class="text-headline-sm text-on-surface" id="modal-title">Broadcast Announcement</h3>
+</div>
+<button class="text-outline hover:text-on-surface" onclick="closeModal()">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-md" id="modal-body">
+<p class="text-body-md text-outline">Configure your platform broadcast message. This will appear as an urgent banner for all active users.</p>
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface-variant font-medium">Message Title</label>
+<input class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" id="modal-input-title" type="text" value="Scheduled Maintenance Notice"/>
+</div>
+<div class="flex flex-col gap-1">
+<label class="text-label-sm text-on-surface-variant font-medium">Announcement Body</label>
+<textarea class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface resize-none" id="modal-input-body" rows="3">WorkSays platform servers will undergo brief scheduled optimization on Sunday from 02:00 to 03:00 IST.</textarea>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-md pt-2">
+<button class="px-4 py-2 bg-surface-container text-on-surface text-label-md rounded-lg hover:bg-surface-container-high" onclick="closeModal()">Cancel</button>
+<button class="px-4 py-2 bg-primary text-on-primary text-label-md rounded-lg hover:opacity-90" onclick="submitModal()">Publish Announcement</button>
+</div>
+</div>
+</div>
+<!-- Inline Script for Micro-interactions -->
+<script>
+    function triggerBroadcastModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').innerText = 'Broadcast Announcement';
+      document.getElementById('modal-icon').innerText = 'campaign';
+      modal.classList.remove('hidden');
+      setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function triggerFeeModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').innerText = 'Update Fee Structure';
+      document.getElementById('modal-icon').innerText = 'percent';
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-body-md text-outline">Modify global platform commission rates and subscription tiers.</p>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">Standard Commission (%)</label>
+          <input type="number" value="5.5" class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">Enterprise Monthly Tier (₹)</label>
+          <input type="number" value="4999" class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" />
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function triggerSkillsModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').innerText = 'Manage Skill Categories';
+      document.getElementById('modal-icon').innerText = 'category';
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-body-md text-outline">Add new professional trades or merge duplicate categories.</p>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">New Category Name</label>
+          <input type="text" placeholder="e.g. Solar Panel Technician" class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">Parent Trade Group</label>
+          <select class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface">
+            <option>Electrical & Power</option>
+            <option>Mechanical & HVAC</option>
+            <option>Civil & Construction</option>
+          </select>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function triggerExportAction() {
+      alert('Audit logs export initiated. File will be emailed to admin securely.');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      content.classList.add('scale-95');
+      setTimeout(() => modal.classList.add('hidden'), 150);
+    }
+
+    function submitModal() {
+      alert('Action completed successfully.');
+      closeModal();
+    }
+  </script>
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs z-50 flex items-center justify-center p-4" id="verification-review-modal"><div class="bg-surface-container-lowest w-full max-w-2xl rounded-xl shadow-2xl p-space-xl flex flex-col gap-space-lg transform transition-transform duration-200" id="verification-modal-content"><div class="flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[24px]">verified</span><h3 class="text-headline-sm text-on-surface">Verification Review: Priya Nair</h3></div><button class="text-outline hover:text-on-surface" onclick="document.getElementById('verification-review-modal').remove()"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-space-md"><div class="flex items-center gap-space-md p-space-sm bg-surface-container-low rounded-lg"><div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container font-bold text-headline-sm">PN</div><div><div class="font-bold text-on-surface">Priya Nair (Apex Corp)</div><div class="text-body-sm text-outline">hr@apexeng.com • Mumbai, IN</div><div class="text-label-sm text-tertiary mt-0.5">Pending Review • Submitted Govt ID &amp; Employer Docs</div></div></div><div class="grid grid-cols-2 gap-space-md"><div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-2"><span class="text-label-sm font-medium text-on-surface-variant">Govt ID (Passport / Aadhaar)</span><div class="h-28 bg-surface-container rounded flex items-center justify-center text-outline text-label-sm">[ID Document Preview]</div></div><div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-2"><span class="text-label-sm font-medium text-on-surface-variant">Employer Auth Letter</span><div class="h-28 bg-surface-container rounded flex items-center justify-center text-outline text-label-sm">[Authorization Letter Preview]</div></div></div><div class="flex flex-col gap-2"><span class="text-label-sm font-medium text-on-surface-variant">Verification Checklist</span><label class="flex items-center gap-2 text-body-md text-on-surface"><input checked="" class="rounded text-primary" type="checkbox"/> Govt ID Match &amp; Face Verification</label><label class="flex items-center gap-2 text-body-md text-on-surface"><input checked="" class="rounded text-primary" type="checkbox"/> Company Domain (apexeng.com) Active</label><label class="flex items-center gap-2 text-body-md text-on-surface"><input class="rounded text-primary" type="checkbox"/> Background Check Clearance</label></div></div><div class="flex items-center justify-between gap-space-md pt-2"><button class="px-4 py-2 bg-error-container text-on-error-container text-label-md rounded-lg hover:opacity-80" onclick="alert('Verification rejected with reason.'); document.getElementById('verification-review-modal').remove();">Reject with Reason</button><div class="flex items-center gap-space-sm"><button class="px-4 py-2 bg-surface-container text-on-surface text-label-md rounded-lg hover:bg-surface-container-high" onclick="alert('Resubmission requested.'); document.getElementById('verification-review-modal').remove();">Request Resubmission</button><button class="px-4 py-2 bg-primary text-on-primary text-label-md rounded-lg hover:opacity-90" onclick="alert('Verification Approved Successfully!'); document.getElementById('verification-review-modal').remove();">Approve Verification</button></div></div></div></div></div></main></body></html>

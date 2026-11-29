@@ -1,0 +1,280 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full">
+<!-- Outer Wrapper matching strict App Shell rules -->
+<div class="flex flex-row min-h-[calc(100vh-4rem)] w-full">
+<!-- Admin Sidebar Navigation -->
+<aside class="w-64 bg-surface-container-lowest flex flex-col shrink-0 border-r border-outline-variant/30 hidden lg:flex sticky top-16 h-[calc(100vh-4rem)] overflow-y-auto">
+<div class="p-space-lg pb-space-md">
+<div class="flex items-center gap-space-sm text-primary mb-1">
+<span class="material-symbols-outlined text-[24px]">admin_panel_settings</span>
+<span class="font-headline-sm text-on-surface">Admin Control</span>
+</div>
+<p class="text-body-sm text-outline">WorkSays Enterprise Console</p>
+</div>
+<nav class="flex flex-col px-space-md gap-1 pb-space-xl">
+<div class="text-label-sm text-outline px-space-sm py-2 uppercase tracking-wider">Overview</div>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span>Dashboard</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span>User Management</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Company Approvals</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors relative" href="#">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+<span>Verification Queue</span>
+<span class="absolute right-3 bg-tertiary text-on-tertiary text-label-sm px-1.5 py-0.5 rounded-full text-[10px]">142</span>
+</a>
+<div class="text-label-sm text-outline px-space-sm pt-space-md pb-2 uppercase tracking-wider">Governance</div>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">gavel</span>
+<span>Dispute Resolution</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span>Revenue &amp; Subs</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span>Content Moderation</span>
+</a>
+<div class="text-label-sm text-outline px-space-sm pt-space-md pb-2 uppercase tracking-wider">System</div>
+<a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface font-label-md transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+<span>Platform Settings</span>
+</a>
+</nav>
+<div class="mt-auto p-space-md m-space-md bg-surface-container-low rounded-xl">
+<div class="flex items-center gap-space-sm mb-2">
+<div class="w-2 h-2 rounded-full bg-secondary animate-pulse"></div>
+<span class="text-label-sm text-on-surface font-bold">System Status: Optimal</span>
+</div>
+<p class="text-body-sm text-outline mb-3">API Latency: 24ms • 99.98% Uptime</p>
+<button class="w-full py-1.5 bg-surface-container-lowest text-primary text-label-sm font-label-md rounded shadow-sm hover:bg-surface-container-high transition-colors">
+          Run Diagnostics
+        </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<div class="flex-1 flex flex-col min-w-0 p-space-lg lg:p-space-xl gap-space-xl"><div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div>
+<div class="flex items-center gap-space-sm text-primary mb-1">
+<span class="text-label-sm uppercase tracking-wider font-bold">WorkSays Master Control Center</span>
+<span class="text-outline">•</span>
+<span class="text-label-sm text-outline">Ref: WS-ADMIN-2025-MASTER</span>
+</div>
+<h1 class="text-headline-lg text-on-surface">Platform Enterprise Command &amp; Control</h1>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-primary-container text-on-primary-container text-label-md rounded-lg hover:opacity-90 transition-opacity" onclick="triggerBroadcastModal()">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+<span>Emergency Alert</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-2 bg-surface-container-high text-on-surface text-label-md rounded-lg hover:bg-surface-dim transition-colors">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export Master Logs</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary-container/40 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">web</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">Website Content &amp; Page Management</h3>
+</div>
+<span class="px-2.5 py-1 bg-secondary-container/40 text-on-secondary-container text-label-sm font-bold rounded-full">Live</span>
+</div>
+<p class="text-body-md text-outline mb-4">Manage static pages, site-wide announcement banners, and emergency headers.</p>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-bold text-on-surface">Global Maintenance Banner</div>
+<div class="text-body-sm text-outline">Status: Active • Target: All Users</div>
+</div>
+<button class="px-2.5 py-1 bg-primary text-on-primary text-label-sm rounded">Edit</button>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-bold text-on-surface">Landing Page Hero Copy</div>
+<div class="text-body-sm text-outline">Last updated 2 days ago</div>
+</div>
+<button class="px-2.5 py-1 bg-surface-container text-on-surface text-label-sm rounded">Configure</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-tertiary-fixed/40 flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[18px]">toggle_on</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">Platform Feature Toggles</h3>
+</div>
+<span class="px-2.5 py-1 bg-tertiary-fixed/30 text-on-tertiary-fixed text-label-sm font-bold rounded-full">Active &amp; Configured</span>
+</div>
+<p class="text-body-md text-outline mb-4">Global feature flags, maintenance mode switches, and trust &amp; safety controls.</p>
+<div class="space-y-3">
+<div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-bold text-on-surface">Maintenance Mode</div>
+<div class="text-body-sm text-outline">Locks platform for routine upgrades</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[24px]">toggle_off</span>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg flex items-center justify-between">
+<div>
+<div class="font-bold text-on-surface">Automatic ID Verification</div>
+<div class="text-body-sm text-outline">AI-powered Govt ID scanning</div>
+</div>
+<span class="material-symbols-outlined text-primary text-[24px]">toggle_on</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">campaign</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">Advertising &amp; Sponsored Content Control Center</h3>
+</div>
+<span class="px-2.5 py-1 bg-primary/10 text-primary text-label-sm font-bold rounded-full">12 Active Campaigns</span>
+</div>
+<p class="text-body-md text-outline mb-4">Manage ad budgets, target specific trades/regions (e.g. Electricians in NCR, Welders in Detroit), and review sponsored listings.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="text-label-sm text-outline uppercase">Campaign Target</div>
+<div class="font-bold text-on-surface mt-1">Electricians in NCR</div>
+<div class="text-body-sm text-secondary mt-1">₹45,000 Budget • 1.2M Impressions</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="text-label-sm text-outline uppercase">Campaign Target</div>
+<div class="font-bold text-on-surface mt-1">Welders in Detroit</div>
+<div class="text-body-sm text-secondary mt-1">$1,200 Budget • 850K Impressions</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col justify-center items-center">
+<button class="w-full py-2 bg-primary text-on-primary text-label-md rounded-lg">Create New Campaign</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-space-sm">
+<span class="w-8 h-8 rounded-lg bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">admin_panel_settings</span>
+</span>
+<h3 class="text-headline-sm text-on-surface">User Role &amp; Permissions Governance</h3>
+</div>
+<span class="px-2.5 py-1 bg-secondary/15 text-secondary text-label-sm font-bold rounded-full">Secure</span>
+</div>
+<p class="text-body-md text-outline mb-4">Assign and audit administrative roles: Super Admin, Trade Verifier, Content Moderator, and Billing Admin.</p>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="font-bold text-on-surface">Super Admin</div>
+<div class="text-body-sm text-outline mt-1">Full platform access</div>
+<div class="text-label-sm text-primary mt-2 font-medium">4 Admins Assigned</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="font-bold text-on-surface">Trade Verifier</div>
+<div class="text-body-sm text-outline mt-1">Approves skilled worker certificates</div>
+<div class="text-label-sm text-primary mt-2 font-medium">12 Admins Assigned</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="font-bold text-on-surface">Content Moderator</div>
+<div class="text-body-sm text-outline mt-1">Flagged posts &amp; disputes</div>
+<div class="text-label-sm text-primary mt-2 font-medium">8 Admins Assigned</div>
+</div>
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="font-bold text-on-surface">Billing Admin</div>
+<div class="text-body-sm text-outline mt-1">Revenue, subs &amp; fees</div>
+<div class="text-label-sm text-primary mt-2 font-medium">3 Admins Assigned</div>
+</div>
+</div>
+</div></div>
+</div>
+<!-- Interactive Modal Overlay -->
+<div class="fixed inset-0 bg-on-surface/40 backdrop-blur-xs z-50 flex items-center justify-center p-4 hidden" id="admin-modal"><div class="bg-surface-container-lowest w-full max-w-xl rounded-xl shadow-2xl p-space-xl flex flex-col gap-space-lg" id="modal-content"><div class="flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="material-symbols-outlined text-primary text-[24px]">toggle_on</span><h3 class="text-headline-sm text-on-surface">Configure Platform Feature Toggles</h3></div><button class="text-outline hover:text-on-surface" onclick="closeModal()"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="flex flex-col gap-space-md max-h-[60vh] overflow-y-auto pr-1"><div class="flex flex-col gap-1.5 p-3 bg-surface-container-low rounded-lg"><div class="font-bold text-on-surface">1. Maintenance Mode &amp; System Override</div><div class="text-body-sm text-outline">Toggle for full platform maintenance mode, scheduled downtime settings, and exceptions for verified trade workers.</div><div class="flex items-center justify-between mt-2"><span class="text-label-sm text-on-surface-variant">Enable Maintenance Mode</span><span class="material-symbols-outlined text-outline text-[24px]">toggle_off</span></div></div><div class="flex flex-col gap-1.5 p-3 bg-surface-container-low rounded-lg"><div class="font-bold text-on-surface">2. Automatic ID Verification</div><div class="text-body-sm text-outline">AI-powered Gov ID scanning sensitivity and biometric checks.</div><div class="flex flex-col gap-1 mt-2"><label class="text-label-sm text-on-surface-variant font-medium">Scanning Sensitivity</label><select class="bg-surface-container-lowest p-2 rounded border-none outline-none text-body-md text-on-surface"><option>Strict</option><option selected="">Balanced</option><option>Lenient</option></select></div></div><div class="flex flex-col gap-1.5 p-3 bg-surface-container-low rounded-lg"><div class="font-bold text-on-surface">3. Trade License Verification Rules</div><div class="text-body-sm text-outline">Strict cross-reference checks with state licensing boards and automatic suspension on expiration.</div><div class="flex items-center justify-between mt-2"><span class="text-label-sm text-on-surface-variant">Auto-Suspend on Expiration</span><span class="material-symbols-outlined text-secondary text-[24px]">toggle_on</span></div></div><div class="flex flex-col gap-1.5 p-3 bg-surface-container-low rounded-lg"><div class="font-bold text-on-surface">4. Escrow &amp; Milestone Auto-Release</div><div class="text-body-sm text-outline">Hold period configuration and dispute auto-arbitration triggers.</div><div class="flex flex-col gap-1 mt-2"><label class="text-label-sm text-on-surface-variant font-medium">Hold Period (Days)</label><input class="bg-surface-container-lowest p-2 rounded border-none outline-none text-body-md text-on-surface" type="number" value="14"></div></div></div><div class="flex items-center justify-end gap-space-md pt-2 border-t border-outline-variant/30"><button class="px-4 py-2 bg-surface-container text-on-surface text-label-md rounded-lg hover:bg-surface-container-high" onclick="closeModal()">Cancel</button><button class="px-4 py-2 bg-primary text-on-primary text-label-md rounded-lg hover:opacity-90" onclick="submitModal()">Save Feature Configurations</button></div></div></div>
+<!-- Inline Script for Micro-interactions -->
+<script>
+    function triggerBroadcastModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').innerText = 'Broadcast Announcement';
+      document.getElementById('modal-icon').innerText = 'campaign';
+      modal.classList.remove('hidden');
+      setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function triggerFeeModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').innerText = 'Update Fee Structure';
+      document.getElementById('modal-icon').innerText = 'percent';
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-body-md text-outline">Modify global platform commission rates and subscription tiers.</p>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">Standard Commission (%)</label>
+          <input type="number" value="5.5" class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">Enterprise Monthly Tier (₹)</label>
+          <input type="number" value="4999" class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" />
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function triggerSkillsModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      document.getElementById('modal-title').innerText = 'Manage Skill Categories';
+      document.getElementById('modal-icon').innerText = 'category';
+      document.getElementById('modal-body').innerHTML = `
+        <p class="text-body-md text-outline">Add new professional trades or merge duplicate categories.</p>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">New Category Name</label>
+          <input type="text" placeholder="e.g. Solar Panel Technician" class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface" />
+        </div>
+        <div class="flex flex-col gap-1">
+          <label class="text-label-sm text-on-surface-variant font-medium">Parent Trade Group</label>
+          <select class="bg-surface-container-low p-2.5 rounded-lg border-none outline-none text-body-md text-on-surface">
+            <option>Electrical & Power</option>
+            <option>Mechanical & HVAC</option>
+            <option>Civil & Construction</option>
+          </select>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      setTimeout(() => content.classList.remove('scale-95'), 10);
+    }
+
+    function triggerExportAction() {
+      alert('Audit logs export initiated. File will be emailed to admin securely.');
+    }
+
+    function closeModal() {
+      const modal = document.getElementById('admin-modal');
+      const content = document.getElementById('modal-content');
+      content.classList.add('scale-95');
+      setTimeout(() => modal.classList.add('hidden'), 150);
+    }
+
+    function submitModal() {
+      alert('Action completed successfully.');
+      closeModal();
+    }
+  </script>
+</div><div class="fixed top-20 right-4 z-50 bg-secondary text-on-secondary px-4 py-3 rounded-xl shadow-lg flex items-center gap-space-sm"><span class="material-symbols-outlined text-[20px]">check_circle</span><span class="text-label-md font-medium">Success: Platform feature configurations saved and deployed successfully across all nodes.</span></div></main>
+
+</body></html>

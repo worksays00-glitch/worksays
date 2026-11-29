@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full h-[calc(100vh-4rem)] overflow-hidden">
+<div class="flex flex-1 w-full h-full max-w-[1600px] mx-auto overflow-hidden">
+<!-- Left Pane: Conversations Sidebar -->
+<aside class="w-full lg:w-[380px] xl:w-[420px] flex flex-col bg-surface-container-lowest h-full z-10 shadow-[1px_0_0_0_rgba(0,0,0,0.04)]">
+<!-- Search & Header -->
+<div class="p-space-md pb-space-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<h1 class="text-headline-sm text-on-surface">Messaging</h1>
+<div class="flex items-center gap-space-xs">
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" title="Settings">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+<button class="w-8 h-8 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" title="New Message">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</div>
+</div>
+<div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-2">
+<span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search messages" type="text"/>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">tune</span>
+</button>
+</div>
+<!-- Filter Tabs -->
+<div class="flex items-center gap-space-xs pt-1 overflow-x-auto no-scrollbar">
+<button class="px-space-md py-1.5 rounded-full bg-primary-fixed/60 text-on-primary-fixed text-label-md font-medium transition-colors whitespace-nowrap">Focused</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-label-md transition-colors whitespace-nowrap">Other</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-label-md transition-colors whitespace-nowrap">Unread</button>
+<button class="px-space-md py-1.5 rounded-full bg-surface-container-low hover:bg-surface-container text-on-surface-variant text-label-md transition-colors whitespace-nowrap">Archived</button>
+</div>
+</div>
+<!-- Conversation List -->
+<div class="flex-1 overflow-y-auto divide-y divide-surface-container-low">
+<!-- Active Chat Item -->
+<div class="flex items-start gap-space-sm p-space-md bg-surface-container cursor-pointer relative transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Vikram Singh, a confident middle-aged Indian man with a neatly trimmed beard, wearing a high-visibility vest and professional shirt over a solar farm backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDiYsEVnDDWzFzsqfsAY08LDv2g86-NSKRd3vnYc_PcowD-H2enMkNlPcweIkd9qmYsNPv8RD5WU46cbuzLN3DmlGBJzMtRJGaTaQy7Y9E4XOPC2zXyU2RutgGQwEfaxNKMRKcE5MINzCqeUmVfXfRgqfVz-vKW4W0eEfJGbSX6EN3BkwpFVQ12dBj9K5b9XvQsJLQvDyiXz6eNv1reqOxF_prYchEa6a9mGrkH1AI"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-label-md text-on-surface truncate">Vikram Singh</h3>
+<span class="text-body-sm text-primary font-medium shrink-0">10:42 AM</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate mb-1">Senior Solar Contractor</p>
+<p class="text-body-sm text-on-surface font-medium truncate">Thanks for the quotation, let's finalize...</p>
+</div>
+<div class="flex flex-col items-end justify-center shrink-0 self-center">
+<span class="w-5 h-5 rounded-full bg-primary text-on-primary text-body-sm flex items-center justify-center font-bold">2</span>
+</div>
+</div>
+<!-- Chat Item 2 -->
+<div class="flex items-start gap-space-sm p-space-md hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Professional headshot of Ananya Sharma, an Indian woman engineer in a bright office environment, smiling warmly." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB4-R2WUbDIujB8NTzlBExN6uCWws0Uuv0zqasA0GrHRNHsycseifbby3OtQp0qT-eRZ09GHvPWToDJSMtx6MgkH4NzBftcev7vCtQcGL7fycEJUaUKHQVskajoqpW-gucnXCfcBTnPRr3MoU2Knlh5ZCbORN_Dw7NbMhuN86kxxPx6PLPgmvDw9o1_87BF81NN-ptAMUbw1EdUMDI7RQD7iG6j16wlZ6NBlxgEClM"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-label-md text-on-surface truncate">Ananya Sharma</h3>
+<span class="text-body-sm text-outline shrink-0">Yesterday</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate mb-1">Lead Project Manager at InfraCorp</p>
+<p class="text-body-sm text-on-surface-variant truncate">The site inspection report for Bandra...</p>
+</div>
+</div>
+<!-- Chat Item 3 -->
+<div class="flex items-start gap-space-sm p-space-md hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Rajesh Kumar, an experienced master electrician in safety gear looking dependable and skilled." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKopbRwyWweorm_TY51yCBmfiSqhNAic7WPDrRLi8ZoGk5I6rQXIfrbiiUzL4WzgMlue3ED09jmKVG4htxY58i4OuZDFMoYgt-UzaduOjTCc7Qlyc7cL3aMw1LNDwiFRER9Sv9qv-3Rnzx1dRjcp9Hs-LixYwZ3cNx4pZY7Cj5eWjQ1jMVFA7o1q7W_b9pMV-SReqVle8nrTbmpCoHv5EtzZEeMzCQoTfzJOllgwA"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-outline rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-label-md text-on-surface truncate">Manoj Patel</h3>
+<span class="text-body-sm text-outline shrink-0">Oct 24</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate mb-1">HVAC Maintenance Specialist</p>
+<p class="text-body-sm text-on-surface-variant truncate">Available for emergency wiring project?</p>
+</div>
+</div>
+<!-- Chat Item 4 -->
+<div class="flex items-start gap-space-sm p-space-md hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Priya Nair, corporate recruiter in a modern tech hub." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_mUqy5QA3uG1ytRx7I2u6pVE1M5Y2_PEr3gyiUaP5yT85ISSJEl4_lH3Dh1SwaPbDjhAB6-Xj4LfyhsEUgJGJVArYu6oTZspqMlCWSFx1PnQVIVnEcNHIZWL8KSnFCZ29GTkfmBnuA1MoxcFnKmbB5SD-EGhLHilx9RwWdenzjlK5Q6VRrBQyfBw3GEaELw4XxfbEcz8l_UM8goH3CtH_Mg2M7T1A-3xx3CMd7fE"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-label-md text-on-surface truncate">Priya Nair</h3>
+<span class="text-body-sm text-outline shrink-0">Oct 21</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate mb-1">Talent Acquisition Head, PowerGrid</p>
+<p class="text-body-sm text-on-surface-variant truncate">We loved your credential verification score!</p>
+</div>
+</div>
+<!-- Chat Item 5 -->
+<div class="flex items-start gap-space-sm p-space-md hover:bg-surface-container-low cursor-pointer transition-colors">
+<div class="relative shrink-0">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="Portrait of Suresh Rao, construction supervisor wearing a hardhat." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnnmEJqIIQYDybD7dvC4ujQ4w2j8SY9vXZFFsNSiLVdzdC3Jr3vDzJU0TTzbtYHw8c635JAB2lHjfVI9E0N3Ov8IuOfGZOPAsUwt27NRwQh_IsB4x1QHZKdZzhQmp_vNW3zvj_DpbyZHitTT6B3zfNNuSqUUeeqdDp7bp8K6R3S8Ip92SaEQ2exQVkHbpuGnvpimXIojbuP8f9rqjPS3DK6nZvwXEgLVqFcaAE4Ko"/>
+<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-outline rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-label-md text-on-surface truncate">Suresh Rao</h3>
+<span class="text-body-sm text-outline shrink-0">Oct 18</span>
+</div>
+<p class="text-body-sm text-on-surface-variant truncate mb-1">Civil Works Contractor</p>
+<p class="text-body-sm text-on-surface-variant truncate">Let's connect regarding the foundation casting.</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Right Pane: Active Chat View -->
+<section class="hidden lg:flex flex-1 flex-col h-full bg-surface relative">
+<!-- Chat Header -->
+<div class="h-18 px-space-lg bg-surface-container-lowest flex items-center justify-between shadow-[0_1px_3px_rgba(0,0,0,0.04)] z-20">
+<div class="flex items-center gap-space-md">
+<div class="relative">
+<img class="w-11 h-11 rounded-full object-cover" data-alt="Portrait of Vikram Singh, Senior Solar Contractor." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqjhlW4Kuj-qkqFuo8l9hkOrU0ar_I7CrrtVVMrh-j6zAR0ciUhqyXQZ-inogYq0PoqKhhxic330set4SdB2TOFoyM1DeKe-o5LxAIcT6uHFzHK_flCtYQ0voGsdms724d-tSLuZcPW2RaRX7KbJPdUynoiJhFFK9uJIuEa-kpE3Wh-VdsMQPwkEa4egS0YqFX_-bqD0KHVUdbMuBjYqHxhNSXgMVusVDvSB929Mc"/>
+<span class="absolute bottom-0 right-0 w-3 h-3 bg-secondary rounded-full ring-2 ring-surface-container-lowest"></span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h2 class="text-label-md font-bold text-on-surface">Vikram Singh</h2>
+<span class="bg-secondary-container text-on-secondary-container text-body-sm px-1.5 py-0.5 rounded font-medium">Verified Contractor</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Senior Solar Contractor • Andheri East, Mumbai</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-full border border-outline-variant text-on-surface hover:bg-surface-container text-label-md font-medium transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">person</span>
+            View Profile
+          </button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors" title="Call / Phone">
+<span class="material-symbols-outlined text-[20px]">call</span>
+</button>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center text-on-surface-variant transition-colors relative group" title="More options">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+<!-- Dropdown Menu Simulation -->
+<div class="absolute right-0 top-12 w-48 bg-surface-container-lowest rounded-xl shadow-xl py-2 hidden group-hover:block z-30">
+<a class="flex items-center gap-space-sm px-space-md py-2 text-body-md text-on-surface hover:bg-surface-container-low" href="#">
+<span class="material-symbols-outlined text-[18px]">volume_off</span> Mute Notifications
+              </a>
+<a class="flex items-center gap-space-sm px-space-md py-2 text-body-md text-on-surface hover:bg-surface-container-low" href="#">
+<span class="material-symbols-outlined text-[18px]">archive</span> Archive Chat
+              </a>
+<a class="flex items-center gap-space-sm px-space-md py-2 text-body-md text-error hover:bg-error-container/20" href="#">
+<span class="material-symbols-outlined text-[18px]">block</span> Block User
+              </a>
+<a class="flex items-center gap-space-sm px-space-md py-2 text-body-md text-error hover:bg-error-container/20" href="#">
+<span class="material-symbols-outlined text-[18px]">flag</span> Report
+              </a>
+</div>
+</button>
+</div>
+</div>
+<!-- Messages Area (Scrollable conversation thread) -->
+<div class="flex-1 overflow-y-auto p-space-lg flex flex-col gap-space-lg">
+<!-- Date Separator -->
+<div class="flex items-center justify-center my-2">
+<span class="px-space-md py-1 bg-surface-container-high text-on-surface-variant text-label-sm rounded-full font-medium">Today</span>
+</div>
+<!-- Incoming Message -->
+<div class="flex items-end gap-space-sm max-w-[75%]">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mb-1" data-alt="Vikram Singh avatar thumbnail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDF5uaRR7yqJUpWksV4N8HxPEwG9j9awYlbwNy3VK56LOYMifSb61g9TcKtgahR-rk9XHr4G2FDl3b4k9pkDPIAPPJRgMtg8DQWH9hx4DJATeKJYlpEgERaiyJxLPsFmbXxGmV1ChgNDoJ4FTWdH4Re0NYnqiw8utjcU7IsBGenpOW4qFOKCSofbiZ3WHNjTOgX2B8lNUWnuPe3qJEgsBzln2m_UFBF4AZj5XUJQpg"/>
+<div class="flex flex-col gap-1">
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm text-on-surface text-body-md">
+              Hello Rajesh, we reviewed your solar panel installation portfolio and would like to discuss a 500kW rooftop project in Andheri East.
+            </div>
+<span class="text-body-sm text-outline pl-1">10:15 AM</span>
+</div>
+</div>
+<!-- Outgoing Message -->
+<div class="flex items-end gap-space-sm max-w-[75%] self-end flex-row-reverse">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary text-body-sm font-bold shrink-0 mb-1">RK</div>
+<div class="flex flex-col gap-1 items-end">
+<div class="p-space-md bg-primary-container text-on-primary-container rounded-xl shadow-sm text-body-md">
+              Namaste Sir! Thank you for reaching out. I am available for site inspection tomorrow morning. Here is my certification.
+            </div>
+<span class="text-body-sm text-outline pr-1">10:30 AM</span>
+</div>
+</div>
+<!-- Attachment Card Preview inside chat -->
+<div class="flex items-end gap-space-sm max-w-[75%] self-end flex-row-reverse">
+<div class="w-8 h-8 opacity-0 shrink-0"></div>
+<div class="flex flex-col gap-1 items-end w-full max-w-sm">
+<div class="w-full bg-surface-container-lowest p-space-md rounded-xl shadow-sm border border-outline-variant/30 flex items-center gap-space-md cursor-pointer hover:bg-surface-container-low transition-colors">
+<div class="w-12 h-12 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">picture_as_pdf</span>
+</div>
+<div class="flex-1 min-w-0">
+<h4 class="text-label-md font-bold text-on-surface truncate">Master_Electrician_Certificate_NSDC.pdf</h4>
+<p class="text-body-sm text-outline">PDF • 2.4 MB • Verified Credential</p>
+</div>
+<button class="w-10 h-10 rounded-full hover:bg-surface-container flex items-center justify-center text-primary transition-colors" title="Download">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+</div>
+<span class="text-body-sm text-outline pr-1">10:31 AM</span>
+</div>
+</div>
+<!-- Incoming Message 2 -->
+<div class="flex items-end gap-space-sm max-w-[75%]">
+<img class="w-8 h-8 rounded-full object-cover shrink-0 mb-1" data-alt="Vikram Singh avatar thumbnail." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHjzK4PBIcPAJzPTaKXO5lXK-Vv971XzVBhIk-J6lrZMnjRvGESBJcMhrWAl1gNPoHESdSB46aKLQWkzB9c9nrsabHxWe-X_sTn8g2hooYKfZ_TX3X9m7AF2QFU9QBAu0tps-cNP7Av7hKhOSk5s_u8vVXI3pyQrK6D1BMhwqKwb1LIMT8sPMklEJ5M8WXE9hsxnZp3ns5oehL2oD8Mby0obbuuYbMFwn5QfZjeUw"/>
+<div class="flex flex-col gap-1">
+<div class="p-space-md bg-surface-container-lowest rounded-xl shadow-sm text-on-surface text-body-md">
+              Fantastic credentials! Thanks for the quotation, let's finalize the contract details once you finish the inspection tomorrow.
+            </div>
+<span class="text-body-sm text-outline pl-1">10:42 AM</span>
+</div>
+</div>
+<!-- Typing Indicator -->
+<div class="flex items-center gap-space-xs text-outline text-body-sm pl-10 italic">
+<span class="inline-flex gap-1 items-center bg-surface-container-high px-3 py-1.5 rounded-full text-on-surface-variant not-italic">
+<span class="w-1.5 h-1.5 bg-outline rounded-full animate-bounce"></span>
+<span class="w-1.5 h-1.5 bg-outline rounded-full animate-bounce [animation-delay:0.2s]"></span>
+<span class="w-1.5 h-1.5 bg-outline rounded-full animate-bounce [animation-delay:0.4s]"></span>
+<span class="ml-1 text-label-sm font-medium">Vikram Singh is typing...</span>
+</span>
+</div>
+</div>
+<!-- Message Input Footer -->
+<div class="p-space-md bg-surface-container-lowest shadow-[0_-1px_3px_rgba(0,0,0,0.04)] z-20">
+<div class="flex flex-col gap-space-sm bg-surface-container-low rounded-xl p-space-sm focus-within:ring-2 focus-within:ring-primary transition-all">
+<!-- Text Input Area -->
+<textarea class="bg-transparent border-none outline-none text-body-md text-on-surface resize-none placeholder:text-outline w-full px-space-xs" placeholder="Write a message..." rows="2"></textarea>
+<!-- Actions & Send -->
+<div class="flex items-center justify-between pt-1 border-t border-surface-container-high">
+<div class="flex items-center gap-space-xs text-on-surface-variant">
+<button class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center transition-colors" title="Attach photo or video">
+<span class="material-symbols-outlined text-[20px]">image</span>
+</button>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center transition-colors" title="Attach document or resume">
+<span class="material-symbols-outlined text-[20px]">attach_file</span>
+</button>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center transition-colors" title="Record voice message">
+<span class="material-symbols-outlined text-[20px]">mic</span>
+</button>
+<button class="w-9 h-9 rounded-full hover:bg-surface-container flex items-center justify-center transition-colors" title="Share location">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="text-body-sm text-outline hidden sm:inline">Press Enter to send</span>
+<button class="px-space-lg py-2 bg-primary hover:bg-primary/90 text-on-primary rounded-lg font-medium text-label-md flex items-center gap-space-xs shadow-sm transition-all active:scale-95">
+<span>Send</span>
+<span class="material-symbols-outlined text-[18px]">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+</div></main></body></html>

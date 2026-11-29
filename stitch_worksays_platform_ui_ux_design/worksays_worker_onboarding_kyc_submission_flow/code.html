@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full max-w-7xl mx-auto px-space-xl py-space-xl">
+<!-- Top Banner / Progress Overview -->
+<div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-space-lg mb-space-xl bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<div class="flex flex-col">
+<div class="flex items-center gap-space-xs text-primary font-label-sm uppercase tracking-wider mb-1">
+<span class="material-symbols-outlined text-[16px]">verified_user</span>
+<span>Credential Verification Protocol</span>
+</div>
+<h1 class="font-headline-lg text-on-surface">Worker Onboarding &amp; KYC Hub</h1>
+<p class="font-body-md text-on-surface-variant mt-1">Complete your verification steps to unlock high-tier enterprise jobs and instant payouts.</p>
+</div>
+<!-- Overall Progress Ring / Metric -->
+<div class="flex items-center gap-space-lg bg-surface-container-low p-space-md rounded-xl w-full lg:w-auto">
+<div class="relative w-16 h-16 flex items-center justify-center">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 36 36">
+<path class="text-surface-container-highest" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3.5"></path>
+<path class="text-secondary" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="50, 100" stroke-linecap="round" stroke-width="3.5"></path>
+</svg>
+<span class="absolute font-headline-sm text-on-surface text-sm">50%</span>
+</div>
+<div>
+<div class="font-label-md text-on-surface">2 of 4 Steps Complete</div>
+<div class="font-body-sm text-outline mt-0.5">Estimated time remaining: 4 mins</div>
+</div>
+</div>
+</div>
+<!-- Wizard Layout: Steps Sidebar + Dynamic Form Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Step Navigation Sidebar -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+<!-- Step 1 -->
+<div class="flex items-start gap-space-md p-space-sm rounded-lg bg-surface-container-low border-l-4 border-secondary">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">1. Government ID</span>
+<span class="text-[10px] font-label-sm text-secondary bg-secondary-container px-1.5 py-0.5 rounded">Verified</span>
+</div>
+<p class="font-body-sm text-outline mt-0.5">Passport or Driver's License uploaded.</p>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="flex items-start gap-space-md p-space-sm rounded-lg bg-surface-container-low border-l-4 border-secondary">
+<div class="w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center font-label-md shrink-0">
+<span class="material-symbols-outlined text-[18px]">check</span>
+</div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">2. Trade Licenses</span>
+<span class="text-[10px] font-label-sm text-secondary bg-secondary-container px-1.5 py-0.5 rounded">Approved</span>
+</div>
+<p class="font-body-sm text-outline mt-0.5">Electrical &amp; HVAC state licenses validated.</p>
+</div>
+</div>
+<!-- Step 3 (Active) -->
+<div class="flex items-start gap-space-md p-space-sm rounded-lg bg-surface-container border-l-4 border-primary">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-label-md shrink-0">
+            3
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-primary font-bold">3. Insurance Policy</span>
+<span class="text-[10px] font-label-sm text-on-primary-container bg-primary-container px-1.5 py-0.5 rounded">Current Step</span>
+</div>
+<p class="font-body-sm text-on-surface-variant mt-0.5">General Liability &amp; Workers' Comp docs.</p>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="flex items-start gap-space-md p-space-sm rounded-lg opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center font-label-md shrink-0">
+            4
+          </div>
+<div class="flex flex-col">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">4. Background Consent</span>
+<span class="text-[10px] font-label-sm text-outline bg-surface-container-highest px-1.5 py-0.5 rounded">Pending</span>
+</div>
+<p class="font-body-sm text-outline mt-0.5">Fast-track secure compliance check.</p>
+</div>
+</div>
+</div>
+<!-- Secure Encryption Trust Badge Card -->
+<div class="bg-gradient-to-br from-primary/5 via-surface-container-lowest to-surface-container-lowest rounded-xl p-space-lg shadow-sm flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-primary shrink-0">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+</div>
+<div>
+<h4 class="font-label-md text-on-surface">Bank-Grade 256-Bit Security</h4>
+<p class="font-body-sm text-on-surface-variant mt-0.5">All uploaded credentials are encrypted at rest and in transit according to ISO/IEC 27001 standards.</p>
+</div>
+</div>
+</div>
+<!-- Main Active Wizard Form Area -->
+<div class="lg:col-span-8 flex flex-col gap-space-lg">
+<!-- Step Content Container -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg">
+<div class="flex flex-col pb-space-md border-b border-surface-container">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-on-surface">Upload Insurance Policy Documents</h2>
+<span class="text-label-sm text-outline">Step 3 of 4</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-1">Provide certificates of insurance (COI) reflecting active general liability coverage (Minimum $1,000,000 per occurrence).</p>
+</div>
+<!-- Form Fields Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-on-surface">Insurance Provider Name</label>
+<input class="bg-surface-container-low px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all placeholder:text-outline" placeholder="e.g., State Farm Commercial" type="text" value="Liberty Mutual Business Insurance"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-on-surface">Policy Number</label>
+<input class="bg-surface-container-low px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all placeholder:text-outline" placeholder="POL-9982341-TX" type="text" value="LM-9948201-88"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-on-surface">Coverage Amount</label>
+<select class="bg-surface-container-low px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all">
+<option>$1,000,000 / $2,000,000 Aggregate</option>
+<option>$2,000,000 / $4,000,000 Aggregate</option>
+<option>$5,000,000+ Enterprise Tier</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-md text-on-surface">Policy Expiration Date</label>
+<input class="bg-surface-container-low px-space-md py-3 rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all" type="date" value="2025-11-30"/>
+</div>
+</div>
+<!-- Drag & Drop File Upload Zone -->
+<div class="flex flex-col gap-space-xs mt-2">
+<label class="font-label-md text-on-surface">Upload Certificate of Insurance (PDF or High-Res Image)</label>
+<div class="border-2 border-dashed border-outline-variant hover:border-primary transition-colors rounded-xl p-space-xl flex flex-col items-center justify-center text-center bg-surface-container-low cursor-pointer group">
+<div class="w-14 h-14 rounded-full bg-primary-fixed flex items-center justify-center text-primary mb-space-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[28px]">cloud_upload</span>
+</div>
+<h4 class="font-label-md text-on-surface">Click to upload or drag and drop</h4>
+<p class="font-body-sm text-outline mt-1">PDF, PNG, or JPG (max. 25MB)</p>
+<!-- Live Uploaded File Pill Preview -->
+<div class="mt-4 flex items-center gap-space-sm bg-surface-container-lowest px-space-md py-2 rounded-lg shadow-sm border border-surface-container-highest">
+<span class="material-symbols-outlined text-secondary text-[20px]">description</span>
+<span class="font-body-md text-on-surface">LibertyMutual_COI_2024_Final.pdf</span>
+<span class="text-xs font-label-sm text-secondary bg-secondary-container px-2 py-0.5 rounded ml-2">Validated (OCR)</span>
+<button class="text-outline hover:text-error ml-2"><span class="material-symbols-outlined text-[16px]">close</span></button>
+</div>
+</div>
+</div>
+<!-- Live Validation Status Box -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-secondary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified</span>
+</div>
+<div>
+<div class="font-label-md text-on-surface">Automated OCR &amp; Compliance Check Passed</div>
+<div class="font-body-sm text-on-surface-variant">Policy dates match requirements. Additional insured clause detected.</div>
+</div>
+</div>
+<span class="text-xs font-label-sm text-secondary font-bold uppercase tracking-wider">Ready to Proceed</span>
+</div>
+<!-- Navigation Buttons -->
+<div class="flex items-center justify-between pt-space-md border-t border-surface-container">
+<button class="px-space-lg py-3 rounded-lg border border-outline-variant text-on-surface font-label-md hover:bg-surface-container transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Back
+          </button>
+<div class="flex items-center gap-space-md">
+<button class="px-space-lg py-3 rounded-lg text-outline font-label-md hover:text-on-surface transition-colors">
+              Save &amp; Exit
+            </button>
+<button class="px-space-xl py-3 rounded-lg bg-primary text-on-primary font-label-md hover:bg-primary-container transition-colors flex items-center gap-space-xs shadow-md">
+              Save &amp; Continue
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Quick Support Help Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg flex items-center justify-between">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest text-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+</div>
+<div>
+<div class="font-label-md text-on-surface">Need help uploading your trade documents?</div>
+<div class="font-body-sm text-outline">Our onboarding compliance specialists are available via live chat.</div>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest text-primary font-label-md hover:bg-primary hover:text-on-primary transition-colors shadow-sm">
+          Contact Support
+        </button>
+</div>
+</div>
+</div>
+</div></main></body></html>

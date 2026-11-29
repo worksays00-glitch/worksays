@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-6">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Quick Profile Summary & Filter shortcuts (3 cols) -->
+<div class="hidden lg:block lg:col-span-3 space-y-4">
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm overflow-hidden relative">
+<div class="h-16 bg-gradient-to-r from-primary to-primary-container -mx-5 -mt-5 mb-10 flex items-end px-5 pb-3">
+<span class="text-on-primary text-label-sm font-bold uppercase tracking-wider">Notifications Hub</span>
+</div>
+<div class="absolute top-10 left-5 w-14 h-14 rounded-full border-2 border-surface-container-lowest bg-surface-container-highest overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Portrait of a professional skilled technician smiling with safety vest and hardhat, clean lighting, corporate style, high quality photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIvFwGkW9LxlZFvyR4W9yhhapwrpFc298JpeNPBYRge0des_hINL7D3fmd21G-vIKjvpMEQeik7HxF96AtGTTlm3ndEhtaH4YWoQrEj9JQ-XqlvLRGEDYbCTVsjUIowr4itL53ahtBp5_-GDSz4bb3Yi_D2V_MV8TSEBtBaS6JMnV9LGEeptpGBxVr4GxI2dqRXZE5wJfxcKBO7mNjHUvaRe-i9N2NVN4oscVB9X8"/>
+</div>
+<div class="mt-2">
+<h2 class="text-headline-sm text-on-surface font-bold">Marcus Vance</h2>
+<p class="text-body-sm text-outline mt-0.5">Senior Master Electrician &amp; Safety Lead</p>
+</div>
+<div class="mt-5 pt-4 space-y-3">
+<div class="flex justify-between items-center text-body-md">
+<span class="text-outline">Unread Alerts</span>
+<span class="bg-primary-container text-on-primary-container px-2 py-0.5 rounded-full text-label-sm font-bold">4 New</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-outline">Weekly Profile Views</span>
+<span class="text-on-surface font-bold">142</span>
+</div>
+<div class="flex justify-between items-center text-body-md">
+<span class="text-outline">Credential Score</span>
+<span class="text-secondary font-bold">98% Verified</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm">
+<h3 class="text-headline-sm text-on-surface mb-3">Quick Filters</h3>
+<div class="flex flex-col space-y-1">
+<button class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low text-left text-body-md text-on-surface transition-colors group">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-[20px]">verified</span> Verifications</span>
+<span class="text-outline text-label-sm group-hover:text-on-surface">12</span>
+</button>
+<button class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low text-left text-body-md text-on-surface transition-colors group">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-[20px]">work</span> Job Status</span>
+<span class="text-outline text-label-sm group-hover:text-on-surface">5</span>
+</button>
+<button class="flex items-center justify-between p-2 rounded-lg hover:bg-surface-container-low text-left text-body-md text-on-surface transition-colors group">
+<span class="flex items-center gap-2"><span class="material-symbols-outlined text-tertiary text-[20px]">forum</span> Mentions</span>
+<span class="text-outline text-label-sm group-hover:text-on-surface">8</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Center Column: Notifications Main Feed (6 cols) -->
+<div class="col-span-1 lg:col-span-6 space-y-4">
+<!-- Filter Tabs -->
+<div class="bg-surface-container-lowest rounded-xl p-2 shadow-sm flex items-center gap-1 overflow-x-auto">
+<button class="px-4 py-2 rounded-lg bg-primary text-on-primary text-label-md font-bold transition-all whitespace-nowrap">All</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-low text-on-surface-variant text-label-md font-medium transition-all whitespace-nowrap">My Posts</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-low text-on-surface-variant text-label-md font-medium transition-all whitespace-nowrap">Mentions</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-low text-on-surface-variant text-label-md font-medium transition-all whitespace-nowrap">Jobs</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-low text-on-surface-variant text-label-md font-medium transition-all whitespace-nowrap">Verifications</button>
+<button class="px-4 py-2 rounded-lg hover:bg-surface-container-low text-on-surface-variant text-label-md font-medium transition-all whitespace-nowrap">Interviews</button>
+</div>
+<!-- Notification List -->
+<div class="space-y-3" id="notification-list">
+<!-- Item 1: Unread Verification Approval -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow transition-shadow relative bg-gradient-to-r from-secondary/5 via-transparent to-transparent">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-secondary"></span>
+<span class="text-body-sm text-outline">15m ago</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Official badge verification icon graphic, blue and teal tones, crisp professional vector style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDkroyGjxCkARGdLXZY3gT8l813a6uPPMI3VRFnw3p_zULfeY7G94iXOYAYYZREYbfHlRqxhA8XNdmtnP1J3Pn_akuExchlq7SNBLuNt5yM3C6n2-eRbV8nxMJDe0tHEyRYaeoUJVAZTI8wxAV-pgde79iogASfO-YsHEpzNIHs4-Iq57r-zjVXgFtcRFcd72aVEjljGHnplmtCuy6a3IHdUFfSinOZu3ZHYZlZ3hk"/>
+</div>
+<div class="flex-1 min-w-0 pr-12">
+<p class="text-body-md text-on-surface">
+<span class="font-bold">National Safety Board &amp; OSHA Council</span> verified your High-Voltage Industrial Wiring credential submission. Your profile now shows active Tier-3 compliance badge.
+                </p>
+<div class="mt-3 flex items-center gap-3">
+<button class="px-4 py-1.5 bg-secondary text-on-secondary text-label-md rounded-lg font-bold hover:opacity-90 transition-opacity">View Credential</button>
+<button class="px-4 py-1.5 bg-surface-container-low text-on-surface text-label-md rounded-lg font-medium hover:bg-surface-container hover:text-on-surface transition-colors">Dismiss</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 2: Unread Skill Endorsement -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow transition-shadow relative bg-gradient-to-r from-primary/5 via-transparent to-transparent">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<span class="text-body-sm text-outline">2h ago</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of a female construction supervisor wearing protective eyewear, natural lighting, sharp focus" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaL-zDKgJbsIBE3lSs84OD6yFYZctBgwo5bbSdgXPcwibNfFCBuxoJDz5ArUNglGhH03xzYE9sBj50mrkf6JLtdvp0ueJe5Qls-DG4auqX2VBcBlqDgWA3mKEww24cKNwbWzvyZGrSVfxwzjQ5KvOSxb0zeTWueoFOijJgdUKiVDCQWqQD4V6rQnDfemBTBY33Qq-vBAct_UoDoEaJQB8iaNtQPREq-q0UiQTSYw4"/>
+</div>
+<div class="flex-1 min-w-0 pr-12">
+<p class="text-body-md text-on-surface">
+<span class="font-bold">Elena Rostova</span> and <span class="font-bold">3 others</span> endorsed your skill in <span class="text-primary font-medium">Substation Maintenance &amp; Transformer Rigging</span>.
+                </p>
+<div class="mt-3 flex items-center gap-3">
+<button class="px-4 py-1.5 bg-primary text-on-primary text-label-md rounded-lg font-bold hover:opacity-90 transition-opacity flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px]">thumb_up</span> Endorse Back
+                  </button>
+<button class="px-4 py-1.5 bg-surface-container-low text-on-surface text-label-md rounded-lg font-medium hover:bg-surface-container transition-colors">See Profile</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 3: Job Application Update -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow transition-shadow relative">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="text-body-sm text-outline">Yesterday</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-lg bg-surface-container-high flex items-center justify-center flex-shrink-0 text-primary font-bold text-headline-sm">
+                TX
+              </div>
+<div class="flex-1 min-w-0 pr-12">
+<p class="text-body-md text-on-surface">
+<span class="font-bold">Apex Turbine Energy</span> updated your application status for <span class="font-bold">Lead Wind Farm Technician</span> to <span class="text-secondary font-bold">Interview Scheduled</span>.
+                </p>
+<div class="mt-3 bg-surface-container-low p-3 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-2 text-body-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-primary">event</span>
+<span>Tomorrow, 10:00 AM EST (Video Call)</span>
+</div>
+<button class="px-3 py-1 bg-primary text-on-primary text-label-sm font-bold rounded">Join Link</button>
+</div>
+<div class="mt-3 flex items-center gap-3">
+<button class="px-4 py-1.5 bg-primary text-on-primary text-label-md rounded-lg font-bold hover:opacity-90">View Application</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 4: Customer Review Submission -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow transition-shadow relative">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="text-body-sm text-outline">2d ago</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of commercial real estate executive in modern office, professional lighting, friendly demeanor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3MCE-K4jgGsVx1N4EpH_rwK6KCLNcUnwOFpHrewYylJhzL7UWKarsFlWhiOTl-tsOSS0MlVa38Dncpas5CO3aZFYUHj3E07w0nYvWc3QCxmIQeG9Z86Mtcedfk59lVmh7HUJoBmWwCtR_oEw5VWF9SwqPoIdcpYjAqTsl712ItnJOTkf1lGvmW89lZA1XLRnZTdbCiB9Bl-Su42wuPzKPD3Wm-6SO8KEW_BkDpSM"/>
+</div>
+<div class="flex-1 min-w-0 pr-12">
+<p class="text-body-md text-on-surface">
+<span class="font-bold">David K. Chen</span> left a 5-star review on your project completion: <span class="italic">"Marcus diagnosed our facility power fluctuation in under an hour. Outstanding expertise and clean work."</span>
+</p>
+<div class="mt-2 flex items-center gap-1 text-amber-500">
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-[16px]" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="mt-3 flex items-center gap-3">
+<button class="px-4 py-1.5 bg-surface-container-low text-on-surface text-label-md rounded-lg font-medium hover:bg-surface-container transition-colors">Reply to Review</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Item 5: Connection Request -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm hover:shadow transition-shadow relative">
+<div class="absolute top-4 right-4 flex items-center gap-2">
+<span class="text-body-sm text-outline">3d ago</span>
+</div>
+<div class="flex items-start gap-4">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of industrial engineer wearing high-visibility gear on factory floor, professional photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8I6Fv-CKqtWTImBWfd2TaMrtqnX1gnqc4ZjhP9gQYOYK-M3pXgM7By0Ep8cUkzrMnYX-j9JZcBLkvEpWQY1EJrpRt6FiH7-QiuyMNlQBjBS5Qy2rea3O_FCisSMolI5nkPDhm5HlGxgzxAlzU0zUpdR0SwWVHLzsKvco20fv-va2ulanmcoj7bUWqvggAXrG9ekfxpZHKS3AIR3jDhPWdk1qOCvf9zz72fZ5CdME"/>
+</div>
+<div class="flex-1 min-w-0 pr-12">
+<p class="text-body-md text-on-surface">
+<span class="font-bold">Sarah Jenkins</span> (Project Manager at BuildCorp) sent you a connection request.
+                </p>
+<p class="text-body-sm text-outline mt-1">"We are bidding on the Metro Transit Substation upgrade and need top-tier electrical leads."</p>
+<div class="mt-3 flex items-center gap-3">
+<button class="px-4 py-1.5 bg-primary text-on-primary text-label-md rounded-lg font-bold hover:opacity-90">Accept</button>
+<button class="px-4 py-1.5 bg-surface-container-low text-on-surface text-label-md rounded-lg font-medium hover:bg-surface-container transition-colors">Decline</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings & Premium Insights (3 cols) -->
+<div class="col-span-1 lg:col-span-3 space-y-4">
+<!-- Notification Settings Card -->
+<div class="bg-surface-container-lowest rounded-xl p-5 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-headline-sm text-on-surface font-bold">Preferences</h3>
+<span class="material-symbols-outlined text-outline cursor-pointer hover:text-on-surface">settings</span>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div>
+<p class="text-body-md font-medium text-on-surface">Push Alerts</p>
+<p class="text-body-sm text-outline">Real-time instant pings</p>
+</div>
+<div class="w-10 h-6 bg-primary rounded-full relative cursor-pointer flex items-center p-0.5">
+<div class="w-5 h-5 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-body-md font-medium text-on-surface">Job Match Radar</p>
+<p class="text-body-sm text-outline">High-salary alerts</p>
+</div>
+<div class="w-10 h-6 bg-primary rounded-full relative cursor-pointer flex items-center p-0.5">
+<div class="w-5 h-5 bg-on-primary rounded-full ml-auto shadow-sm"></div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div>
+<p class="text-body-md font-medium text-on-surface">Weekly Digest</p>
+<p class="text-body-sm text-outline">Summary email report</p>
+</div>
+<div class="w-10 h-6 bg-surface-container-highest rounded-full relative cursor-pointer flex items-center p-0.5">
+<div class="w-5 h-5 bg-on-surface rounded-full mr-auto shadow-sm"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- WorkSays Premium Banner -->
+<div class="bg-gradient-to-br from-primary-container via-primary to-surface-tint rounded-xl p-5 text-on-primary shadow-md relative overflow-hidden">
+<div class="absolute -right-6 -bottom-6 w-32 h-32 bg-white/10 rounded-full blur-xl pointer-events-none"></div>
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-[20px] text-amber-300" style="font-variation-settings: 'FILL' 1;">workspace_premium</span>
+<span class="text-label-sm font-bold uppercase tracking-wider text-amber-200">WorkSays Pro Insights</span>
+</div>
+<h4 class="text-headline-sm font-bold text-white mb-2">See who's viewing your verification badge</h4>
+<p class="text-body-sm text-on-primary-container mb-4">Unlock contractor analytics, salary comparison benchmarks, and direct recruiter messaging.</p>
+<button class="w-full py-2 bg-surface-container-lowest text-primary rounded-lg text-label-md font-bold hover:bg-surface-bright transition-colors shadow-sm">
+            Try Free for 30 Days
+          </button>
+</div>
+<!-- Mini Recommendation Box -->
+<div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm text-center">
+<p class="text-body-sm text-outline mb-1">Need help with verification documents?</p>
+<a class="text-body-md font-bold text-primary hover:underline" href="#">Visit Support Center →</a>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

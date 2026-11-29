@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full max-w-7xl mx-auto px-space-xl py-space-xl">
+<!-- Top Intro / Context -->
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-xl gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs text-primary text-label-sm font-bold uppercase tracking-wider mb-space-xs">
+<span class="material-symbols-outlined text-[16px]">work_history</span>
+        Employer Dashboard • Job Creation Studio
+      </div>
+<h1 class="text-headline-lg text-on-surface font-headline-lg tracking-tight">Post a Verified Trade Position</h1>
+<p class="text-body-lg text-on-surface-variant mt-1">Create high-compliance contracts for specialized trades, contractors, and field technicians.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2 bg-surface-container-highest text-on-surface rounded-lg text-label-md font-medium hover:bg-surface-container-high transition-colors flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+        Save Draft
+      </button>
+<button class="px-space-md py-2 bg-primary text-on-primary rounded-lg text-label-md font-medium hover:bg-primary-container transition-colors shadow-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+        Quick Template
+      </button>
+</div>
+</div>
+<!-- Wizard Container -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-start">
+<!-- Left Column: Steps Indicator / Sidebar Navigation -->
+<div class="lg:col-span-4 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<h2 class="text-headline-sm text-on-surface font-headline-sm mb-space-lg">Creation Steps</h2>
+<div class="flex flex-col gap-space-md relative before:absolute before:left-4 before:top-4 before:bottom-4 before:w-0.5 before:bg-surface-container-highest">
+<!-- Step 1 Indicator -->
+<div class="relative flex items-center gap-space-md cursor-pointer group" onclick="switchStep(1)">
+<div class="w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-md font-bold z-10 transition-colors shadow-sm" id="step-ind-1">
+              1
+            </div>
+<div>
+<div class="text-label-sm text-primary font-bold">Step 1</div>
+<div class="text-body-md text-on-surface font-medium group-hover:text-primary transition-colors">Basic Details &amp; Category</div>
+</div>
+</div>
+<!-- Step 2 Indicator -->
+<div class="relative flex items-center gap-space-md cursor-pointer group" onclick="switchStep(2)">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center text-label-md font-bold z-10 transition-colors" id="step-ind-2">
+              2
+            </div>
+<div>
+<div class="text-label-sm text-outline font-medium" id="step-sub-2">Step 2</div>
+<div class="text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Licensing &amp; Compliance</div>
+</div>
+</div>
+<!-- Step 3 Indicator -->
+<div class="relative flex items-center gap-space-md cursor-pointer group" onclick="switchStep(3)">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center text-label-md font-bold z-10 transition-colors" id="step-ind-3">
+              3
+            </div>
+<div>
+<div class="text-label-sm text-outline font-medium" id="step-sub-3">Step 3</div>
+<div class="text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Compensation &amp; Milestones</div>
+</div>
+</div>
+<!-- Step 4 Indicator -->
+<div class="relative flex items-center gap-space-md cursor-pointer group" onclick="switchStep(4)">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center text-label-md font-bold z-10 transition-colors" id="step-ind-4">
+              4
+            </div>
+<div>
+<div class="text-label-sm text-outline font-medium" id="step-sub-4">Step 4</div>
+<div class="text-body-md text-on-surface-variant group-hover:text-on-surface transition-colors">Review &amp; Publish</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Compliance Trust Card -->
+<div class="bg-surface-container-low rounded-xl p-space-lg">
+<div class="flex items-start gap-space-sm">
+<div class="p-2 bg-secondary/10 text-secondary rounded-lg">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<h3 class="text-body-lg text-on-surface font-bold">WorkSays Escrow Guarantee</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">All milestone funds are securely locked in smart contracts prior to contractor mobilization, ensuring guaranteed payouts upon verification.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Wizard Form Steps -->
+<div class="lg:col-span-8">
+<!-- STEP 1: Basic Details & Trade Category -->
+<div class="wizard-panel bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="wizard-step-1">
+<div class="border-b border-surface-container-highest pb-space-md">
+<h2 class="text-headline-md text-on-surface font-headline-md">Job Details &amp; Classification</h2>
+<p class="text-body-md text-on-surface-variant mt-0.5">Specify the core requirements, category, and physical site location.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Job Title</label>
+<input class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none" placeholder="e.g. Master Plumber for Industrial Facility Retrofit" type="text" value="Senior Commercial Electrician - 400A Panel Upgrade"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Trade Category</label>
+<select class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none">
+<option selected="">Electrical</option>
+<option>Plumbing</option>
+<option>HVAC &amp; Refrigeration</option>
+<option>Carpentry &amp; Framing</option>
+<option>Welding &amp; Structural</option>
+</select>
+</div>
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Employment Type</label>
+<select class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none">
+<option>Full-time Staff</option>
+<option selected="">Contract / Subcontractor</option>
+<option>Hourly Technician</option>
+<option>Project Milestone Based</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Number of Openings</label>
+<input class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none" type="number" value="3"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Work Location Model</label>
+<select class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none">
+<option selected="">On-site Job Location</option>
+<option>Hybrid / Field Travel</option>
+<option>Remote Engineering</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Site Street Address &amp; Details</label>
+<input class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none" type="text" value="742 Evergreen Terrace, Industrial Sector 4, Austin, TX 78701"/>
+</div>
+<div>
+<label class="block text-label-md text-on-surface font-medium mb-space-xs">Scope of Work Summary</label>
+<textarea class="w-full px-space-md py-2.5 bg-surface-container-low rounded-lg text-body-md text-on-surface outline-none focus:ring-2 focus:ring-primary transition-all border-none resize-none" rows="4">Looking for certified commercial electricians to lead a 400A main service panel upgrade and sub-panel integration for a newly expanded warehouse facility. Must bring standard hand tools and personal PPE.</textarea>
+</div>
+</div>
+<div class="flex justify-end pt-space-md border-t border-surface-container-highest">
+<button class="px-space-xl py-2.5 bg-primary text-on-primary rounded-lg text-label-md font-bold hover:bg-primary-container transition-colors shadow-sm flex items-center gap-space-xs" onclick="switchStep(2)">
+            Next: Licensing &amp; Compliance
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 2: Licensing & Compliance Prerequisites -->
+<div class="wizard-panel hidden bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="wizard-step-2">
+<div class="border-b border-surface-container-highest pb-space-md">
+<h2 class="text-headline-md text-on-surface font-headline-md">Licensing &amp; Compliance Prerequisites</h2>
+<p class="text-body-md text-on-surface-variant mt-0.5">Define mandatory certifications and minimum insurance thresholds to filter applicants.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- License Checkbox Item -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-start gap-space-md">
+<input checked="" class="mt-1 w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<div class="flex items-center justify-between">
+<span class="text-body-lg text-on-surface font-bold">Mandatory State Trade License</span>
+<span class="px-2 py-0.5 bg-secondary/10 text-secondary text-label-sm rounded font-bold">Strict Enforcement</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Requires verified active state license number prior to contract dispatch.</p>
+<div class="mt-space-sm flex items-center gap-space-md">
+<select class="px-space-sm py-1.5 bg-surface-container-lowest rounded text-body-sm text-on-surface border-none outline-none">
+<option selected="">Master Electrician License</option>
+<option>Journeyman Electrician License</option>
+</select>
+<input class="px-space-sm py-1.5 bg-surface-container-lowest rounded text-body-sm text-on-surface border-none outline-none w-48" type="text" value="TX-LIC-998234-EL"/>
+</div>
+</div>
+</div>
+<!-- Insurance Minimums -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-start gap-space-md">
+<input checked="" class="mt-1 w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-body-lg text-on-surface font-bold">General Liability Insurance Policy</span>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Minimum coverage required to protect against site property damage.</p>
+<div class="mt-space-sm flex items-center gap-space-md">
+<select class="px-space-sm py-1.5 bg-surface-container-lowest rounded text-body-sm text-on-surface border-none outline-none">
+<option selected="">$1,000,000 / occurrence minimum</option>
+<option>$2,000,000 / occurrence minimum</option>
+<option>$500,000 / occurrence minimum</option>
+</select>
+</div>
+</div>
+</div>
+<!-- OSHA Certification Level -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-start gap-space-md">
+<input checked="" class="mt-1 w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-body-lg text-on-surface font-bold">OSHA Safety Certification Level</span>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Federal safety compliance standard for commercial work sites.</p>
+<div class="mt-space-sm flex items-center gap-space-md">
+<select class="px-space-sm py-1.5 bg-surface-container-lowest rounded text-body-sm text-on-surface border-none outline-none">
+<option selected="">OSHA-30 Certified</option>
+<option>OSHA-10 Certified</option>
+<option>None Required</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Background Check -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-start gap-space-md">
+<input checked="" class="mt-1 w-5 h-5 accent-primary rounded cursor-pointer" type="checkbox"/>
+<div class="flex-1">
+<span class="text-body-lg text-on-surface font-bold">Mandatory Criminal Background Check</span>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Required for secure facilities, government buildings, and corporate campuses.</p>
+</div>
+</div>
+</div>
+<div class="flex justify-between pt-space-md border-t border-surface-container-highest">
+<button class="px-space-md py-2.5 bg-surface-container-highest text-on-surface rounded-lg text-label-md font-medium hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" onclick="switchStep(1)">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Previous
+          </button>
+<button class="px-space-xl py-2.5 bg-primary text-on-primary rounded-lg text-label-md font-bold hover:bg-primary-container transition-colors shadow-sm flex items-center gap-space-xs" onclick="switchStep(3)">
+            Next: Compensation &amp; Milestones
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 3: Compensation & Milestones -->
+<div class="wizard-panel hidden bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="wizard-step-3">
+<div class="border-b border-surface-container-highest pb-space-md">
+<h2 class="text-headline-md text-on-surface font-headline-md">Compensation &amp; Milestone Terms</h2>
+<p class="text-body-md text-on-surface-variant mt-0.5">Select hourly range or configure stage-by-stage milestone escrow disbursements.</p>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Rate Type Selector Tabs -->
+<div class="grid grid-cols-2 gap-space-sm p-1 bg-surface-container-low rounded-lg">
+<button class="py-2.5 px-space-md bg-surface-container-lowest text-on-surface font-bold rounded-md shadow-sm text-label-md flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px] text-primary">account_balance_wallet</span>
+              Milestone Fixed Price (Escrow)
+            </button>
+<button class="py-2.5 px-space-md text-on-surface-variant font-medium rounded-md text-label-md flex items-center justify-center gap-space-xs hover:text-on-surface">
+<span class="material-symbols-outlined text-[18px]">schedule</span>
+              Hourly Rate Range
+            </button>
+</div>
+<!-- Milestone Breakdown Section -->
+<div class="flex flex-col gap-space-sm mt-space-sm">
+<div class="flex items-center justify-between">
+<span class="text-label-md text-on-surface font-bold">Milestone Payment Breakdown (Total Budget: $12,500)</span>
+<button class="text-primary text-label-sm font-bold flex items-center gap-0.5 hover:underline">
+<span class="material-symbols-outlined text-[16px]">add</span> Add Milestone
+              </button>
+</div>
+<!-- Milestone 1 -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-label-md font-bold">1</div>
+<div>
+<input class="bg-transparent font-bold text-body-md text-on-surface border-none outline-none w-64" type="text" value="Milestone 1: Materials &amp; Setup"/>
+<p class="text-body-sm text-on-surface-variant">Site survey, permits, and initial conduit rough-in.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="text-right">
+<span class="text-body-lg text-on-surface font-bold">30% ($3,750)</span>
+<p class="text-body-sm text-secondary font-medium">Escrow Locked</p>
+</div>
+<button class="text-outline hover:text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-label-md font-bold">2</div>
+<div>
+<input class="bg-transparent font-bold text-body-md text-on-surface border-none outline-none w-64" type="text" value="Milestone 2: Rough-in &amp; Panel Mount"/>
+<p class="text-body-sm text-on-surface-variant">400A panel installation and municipal rough inspection.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="text-right">
+<span class="text-body-lg text-on-surface font-bold">40% ($5,000)</span>
+<p class="text-body-sm text-outline font-medium">Pending Release</p>
+</div>
+<button class="text-outline hover:text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</div>
+<!-- Milestone 3 -->
+<div class="p-space-md bg-surface-container-low rounded-xl flex items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-8 h-8 rounded-full bg-primary/10 text-primary flex items-center justify-center text-label-md font-bold">3</div>
+<div>
+<input class="bg-transparent font-bold text-body-md text-on-surface border-none outline-none w-64" type="text" value="Milestone 3: Final Sign-off &amp; Testing"/>
+<p class="text-body-sm text-on-surface-variant">System testing, load balancing, and final sign-off.</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md">
+<div class="text-right">
+<span class="text-body-lg text-on-surface font-bold">30% ($3,750)</span>
+<p class="text-body-sm text-outline font-medium">Pending Release</p>
+</div>
+<button class="text-outline hover:text-error"><span class="material-symbols-outlined text-[20px]">delete</span></button>
+</div>
+</div>
+</div>
+<!-- Escrow Notice -->
+<div class="p-space-md bg-secondary/10 rounded-xl flex items-center gap-space-md text-secondary mt-space-sm">
+<span class="material-symbols-outlined text-[24px]">lock</span>
+<div class="text-body-sm font-medium">
+              Funds are held securely in WorkSays Milestone Escrow and released automatically upon contractor task verification and employer sign-off.
+            </div>
+</div>
+</div>
+<div class="flex justify-between pt-space-md border-t border-surface-container-highest">
+<button class="px-space-md py-2.5 bg-surface-container-highest text-on-surface rounded-lg text-label-md font-medium hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" onclick="switchStep(2)">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Previous
+          </button>
+<button class="px-space-xl py-2.5 bg-primary text-on-primary rounded-lg text-label-md font-bold hover:bg-primary-container transition-colors shadow-sm flex items-center gap-space-xs" onclick="switchStep(4)">
+            Next: Review &amp; Publish
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- STEP 4: Review & Publish -->
+<div class="wizard-panel hidden bg-surface-container-lowest rounded-xl p-space-xl shadow-sm flex flex-col gap-space-lg" id="wizard-step-4">
+<div class="border-b border-surface-container-highest pb-space-md">
+<h2 class="text-headline-md text-on-surface font-headline-md">Review &amp; Publish Job Posting</h2>
+<p class="text-body-md text-on-surface-variant mt-0.5">Verify all contract specifications, compliance prerequisites, and milestone terms before broadcasting.</p>
+</div>
+<div class="flex flex-col gap-space-lg">
+<!-- Summary Card -->
+<div class="p-space-lg bg-surface-container-low rounded-xl flex flex-col gap-space-md">
+<div class="flex items-start justify-between">
+<div>
+<span class="px-2 py-0.5 bg-primary/10 text-primary rounded text-label-sm font-bold uppercase tracking-wider">Electrical • Contract</span>
+<h3 class="text-headline-sm text-on-surface font-headline-sm mt-1">Senior Commercial Electrician - 400A Panel Upgrade</h3>
+<p class="text-body-sm text-on-surface-variant flex items-center gap-1 mt-0.5">
+<span class="material-symbols-outlined text-[16px]">location_on</span> 742 Evergreen Terrace, Industrial Sector 4, Austin, TX
+                </p>
+</div>
+<div class="text-right">
+<span class="text-headline-md text-on-surface font-headline-md">$12,500</span>
+<p class="text-body-sm text-on-surface-variant">3 Milestones in Escrow</p>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md pt-space-md border-t border-surface-container-highest">
+<div>
+<div class="text-label-sm text-on-surface-variant">Required License</div>
+<div class="text-body-md text-on-surface font-bold mt-0.5 flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified</span> Master Electrician (TX-LIC)
+                </div>
+</div>
+<div>
+<div class="text-label-sm text-on-surface-variant">Insurance Minimum</div>
+<div class="text-body-md text-on-surface font-bold mt-0.5">$1,000,000 General Liability</div>
+</div>
+<div>
+<div class="text-label-sm text-on-surface-variant">Safety Standard</div>
+<div class="text-body-md text-on-surface font-bold mt-0.5">OSHA-30 Certified</div>
+</div>
+</div>
+</div>
+<!-- Publish Checklist -->
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-body-md text-on-surface font-medium">All contractor license verification rules are active.</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-body-md text-on-surface font-medium">Milestone escrow agreement initialized for secure payout.</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="text-body-md text-on-surface font-medium">Broadcast enabled for top-tier verified skilled professionals in Austin, TX.</span>
+</div>
+</div>
+</div>
+<div class="flex justify-between pt-space-md border-t border-surface-container-highest">
+<button class="px-space-md py-2.5 bg-surface-container-highest text-on-surface rounded-lg text-label-md font-medium hover:bg-surface-container-high transition-colors flex items-center gap-space-xs" onclick="switchStep(3)">
+<span class="material-symbols-outlined text-[18px]">arrow_back</span>
+            Previous
+          </button>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-2.5 bg-surface-container-highest text-on-surface rounded-lg text-label-md font-medium hover:bg-surface-container-high transition-colors">
+              Save Draft
+            </button>
+<button class="px-space-xl py-2.5 bg-secondary text-on-secondary rounded-lg text-label-md font-bold hover:bg-secondary/90 transition-colors shadow-sm flex items-center gap-space-xs" onclick="alert('Job successfully posted and broadcasted to verified professionals!');">
+<span class="material-symbols-outlined text-[18px]">publish</span>
+              Publish Job Posting
+            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+    function switchStep(step) {
+      // Hide all panels
+      document.querySelectorAll('.wizard-panel').forEach(el => {
+        el.classList.add('hidden');
+      });
+      // Show target panel
+      document.getElementById('wizard-step-' + step).classList.remove('hidden');
+
+      // Reset indicators
+      for (let i = 1; i <= 4; i++) {
+        const ind = document.getElementById('step-ind-' + i);
+        const sub = document.getElementById('step-sub-' + i);
+        if (i === step) {
+          ind.className = "w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center text-label-md font-bold z-10 transition-colors shadow-sm";
+          if (sub) sub.className = "text-label-sm text-primary font-bold";
+        } else if (i < step) {
+          ind.className = "w-8 h-8 rounded-full bg-secondary text-on-secondary flex items-center justify-center text-label-md font-bold z-10 transition-colors shadow-sm";
+          if (sub) sub.className = "text-label-sm text-secondary font-medium";
+        } else {
+          ind.className = "w-8 h-8 rounded-full bg-surface-container-highest text-outline flex items-center justify-center text-label-md font-bold z-10 transition-colors";
+          if (sub) sub.className = "text-label-sm text-outline font-medium";
+        }
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</div></main></body></html>

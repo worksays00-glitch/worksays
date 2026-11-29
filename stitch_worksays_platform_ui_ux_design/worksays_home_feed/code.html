@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a aria-current="page" class="flex flex-col items-center justify-center h-full px-space-xs transition-colors border-b-2 border-on-surface font-bold text-on-surface" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1200px] mx-auto w-full px-space-md lg:px-space-xl py-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Sidebar (3 Columns on Desktop) -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- User Card -->
+<div class="bg-surface-container-lowest rounded-xl overflow-hidden shadow-sm flex flex-col">
+<div class="relative h-20 bg-cover bg-center" data-alt="Industrial solar panel farm installation under bright Mumbai sunlight with high contrast blue photovoltaic cells and clear skies." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCy4V8yDpVCYGn5tkUyQcc_trUhCLI_JZVuqOb-IhewJHXIn5ZjdUIuI_yVoeTc1RwgoCOsO0FmpQOVQtTYY1kF-OLGqlnWtbIyFWrZfjC_Nl0WRRlcmuWnT0L0d5_5oMYbE91X1tiA3Mm6m-13oQcrfeUWYF6o0Y0H-buPWK-fN_ddbV7E6GuNibn59283QMiKPkJxDkpWnW9esR43ypNKmk850oiyBpXyMznxLgA')">
+<div class="absolute -bottom-8 left-1/2 -translate-x-1/2 w-16 h-16 rounded-full border-2 border-surface-container-lowest overflow-hidden bg-primary flex items-center justify-center">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of Rajesh Kumar smiling in high visibility work gear and hard hat against an urban backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDFjZiiv94kzZh3AoW6QuaZjodFZwP1_2YqnAeDCsM4q-HRX7e9qUJ32UpUQOHIjbu-CxjYjt03pQgx_2CawACaddbFtIQP9j-b7yjBHDYiisQZY-Ze601A3b2tk7_6FgWV59rD8MKTmaL65iJ56sI469m0WZecMmRDF0LVc8OAQTJDFg9eHk4A9z86QdoOwKf_gbDrMw9IEawXXAl-ex2SyrNDCgqJ2OQDaVUpKUk"/>
+</div>
+</div>
+<div class="pt-10 pb-space-md px-space-md flex flex-col items-center text-center">
+<a class="font-headline-sm text-on-surface hover:underline flex items-center gap-1" href="#">
+            Rajesh Kumar
+            <span class="material-symbols-outlined text-secondary text-[18px]" style="font-variation-settings: 'FILL' 1;" title="Verified Master">verified</span>
+</a>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Master Electrician &amp; Solar Technician</p>
+<span class="text-label-sm text-outline mt-1">Mumbai, Maharashtra</span>
+<div class="mt-space-sm bg-secondary-container text-on-secondary-container px-space-sm py-1 rounded-full text-label-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">work_outline</span>
+            Open to Work
+          </div>
+</div>
+<div class="border-t border-outline-variant/30 py-space-sm px-space-md flex flex-col gap-2 text-body-sm">
+<div class="flex justify-between items-center text-on-surface-variant hover:text-on-surface cursor-pointer">
+<span>Profile views</span>
+<span class="text-primary font-medium">1,420</span>
+</div>
+<div class="flex justify-between items-center text-on-surface-variant hover:text-on-surface cursor-pointer">
+<span>Post impressions</span>
+<span class="text-primary font-medium">8,920</span>
+</div>
+</div>
+<div class="border-t border-outline-variant/30 py-space-sm px-space-md flex flex-col gap-1 text-body-sm">
+<a class="flex items-center gap-space-sm py-1 text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[18px]">bookmark</span>
+<span>Saved items</span>
+</a>
+<a class="flex items-center gap-space-sm py-1 text-on-surface-variant hover:text-on-surface" href="#">
+<span class="material-symbols-outlined text-[18px]">handyman</span>
+<span>My services</span>
+</a>
+</div>
+</div>
+<!-- Quick Shortcuts / Community -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm">
+<span class="text-label-sm text-outline uppercase tracking-wider">Recent Hubs</span>
+<div class="flex flex-col gap-1">
+<a class="text-body-sm text-on-surface-variant hover:text-primary py-1 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">tag</span> Mumbai Electricians Union
+          </a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary py-1 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">tag</span> Solar Installers India
+          </a>
+<a class="text-body-sm text-on-surface-variant hover:text-primary py-1 flex items-center gap-2" href="#">
+<span class="material-symbols-outlined text-[16px]">tag</span> Safety Standards 2025
+          </a>
+</div>
+</div>
+</aside>
+<!-- Center Feed (6 Columns on Desktop) -->
+<main class="lg:col-span-6 flex flex-col gap-space-md">
+<!-- Start a Post Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of Rajesh Kumar smiling in high visibility work gear and hard hat against an urban backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYBc9QMdOlg0Rm9cAHzLiOuo4P_hhIgIb1-oyNWAOy43K5D-cjgVXvLbauy8nPjnU27amh0z84Uz0WJDT-v8rX8i2fiANKDs_uIDdmioVENqg74W9Gift1VAu54hnxHCE8nbeYGpOjSgf9yJITAIO2aZfUf7-DcxaPphbCaeSXvnyKlGLRUXlrzDc_GUfdbJrzDuja-bc-ChMz-lY85yGyZApP9sp-h1PlLoeE-tM"/>
+</div>
+<button class="flex-1 bg-surface-container-low hover:bg-surface-container text-left text-on-surface-variant py-3 px-space-md rounded-full text-body-md transition-colors font-medium" onclick="openPostModal()">
+            Start a post, share before-and-after work...
+          </button>
+</div>
+<div class="flex items-center justify-between pt-1 border-t border-outline-variant/20 overflow-x-auto">
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:bg-surface-container-low px-space-sm py-2 rounded-lg text-body-sm transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px] text-primary">photo_camera</span>
+<span>Photo</span>
+</button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:bg-surface-container-low px-space-sm py-2 rounded-lg text-body-sm transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px] text-secondary">videocam</span>
+<span>Video</span>
+</button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:bg-surface-container-low px-space-sm py-2 rounded-lg text-body-sm transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px] text-tertiary-container">compare</span>
+<span>Before &amp; After</span>
+</button>
+<button class="flex items-center gap-space-xs text-on-surface-variant hover:bg-surface-container-low px-space-sm py-2 rounded-lg text-body-sm transition-colors whitespace-nowrap">
+<span class="material-symbols-outlined text-[20px] text-primary-container">work</span>
+<span>Job Post</span>
+</button>
+</div>
+</div>
+<!-- Feed Sorting Bar -->
+<div class="flex items-center justify-between px-space-xs">
+<div class="h-[1px] bg-outline-variant/40 flex-1 mr-space-md"></div>
+<div class="flex items-center gap-2 text-label-sm text-on-surface-variant">
+<span>Sort by:</span>
+<select class="bg-surface-container-lowest border border-outline-variant/50 rounded px-2 py-1 text-on-surface font-medium outline-none">
+<option>Top</option>
+<option>Latest</option>
+<option>Recommended</option>
+</select>
+</div>
+</div>
+<!-- Post 1: Amit Sharma (Plumber) -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<!-- Header -->
+<div class="p-space-md pb-space-sm flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Amit Sharma, a senior plumber with 15 years experience, wearing a blue collared shirt and tool belt." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgrDgN3LzizeAg2jQ8iNJCy-TugekpQ_-XDLpKWmISo5XUMxP6mV4Fl1KMZ_1s-hqdphc3sDB6ih2hY9joPQlt9-LT036mKkdWs7rmK8NrgdD3QeMBkIQgI8jPXL4Yj8GBx3enCM7c80nqHJyvvlsItbnJLk_w38NelZH1cnIOgly11U0tUGLUP-SHzt-kAF4nPOhfVTI8m99ze4rtF7NPoSj8Z96a8a2UksNjuQ0"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<a class="font-label-md text-on-surface hover:underline" href="#">Amit Sharma</a>
+<span class="text-label-sm text-outline">• 2h</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Senior Plumber &amp; Pipe Specialist at Apex Builders</p>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<!-- Content -->
+<div class="px-space-md text-body-md text-on-surface">
+<p>Completed a complex luxury bathroom piping installation in South Mumbai today. High-pressure copper lines tested successfully with zero leakage. Clean lines and precision routing make all the difference!</p>
+<div class="flex gap-1 mt-1">
+<a class="text-primary font-medium hover:underline" href="#">#Plumbing</a>
+<a class="text-primary font-medium hover:underline" href="#">#MumbaiPlumbers</a>
+<a class="text-primary font-medium hover:underline" href="#">#MasterCraftsman</a>
+</div>
+</div>
+<!-- Before-After Media Grid -->
+<div class="mt-space-sm grid grid-cols-2 gap-1 bg-surface-container">
+<div class="relative group">
+<div class="absolute top-2 left-2 bg-surface/90 text-on-surface px-2 py-0.5 rounded text-label-sm font-bold">BEFORE</div>
+<div class="w-full h-64 bg-cover bg-center" data-alt="Raw brick wall with tangled old rusted iron water pipes prior to renovation in a heritage Mumbai apartment." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC62MSgbwgGZzJ_gzQ1LJC1CK9156ABbVplG_g69UfZwWGmxsI_7bXdMB9FsnHTYSuFOjlAwKfFYKBjUNw35hdo3Tz6fkVg9Nxe6SGI3ixUAUOssTBhFWo5IpRHFWAhGsW3U4ciM7v97OhewX9BQvOPQ7hDB0_IKXGcywd7euNwJxg6Piu7tt8RqmJTYngHYYGS9pHg3ufxGCPZ-ttaxhN6uByVO_s9yCNvBm-d_v0')"></div>
+</div>
+<div class="relative group">
+<div class="absolute top-2 left-2 bg-secondary text-on-secondary px-2 py-0.5 rounded text-label-sm font-bold">AFTER</div>
+<div class="w-full h-64 bg-cover bg-center" data-alt="Pristine newly installed copper pipes neatly clamped and insulated against a freshly plastered bathroom wall." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA-pO3NggIxMT5ohXbOVZV6LfFhmtGbmTnHg3fPBPFgeYllCDXDQAuT2UXLBPjouxFaN7l0MT6m5FZLPWxKK1RlyXk5xocD7heqbAKcLh0O7ASZm2v4MCaLEoSRGbkLx4qcqEh7RR_DRr8zvsDpgEWYWUI_hmDlu78NqReL3cvRzmJ8z8fbhVBNy1yS4t2UXp3AUFtn0UUFfzKCNFhfUoH4gz2U1HBGsk_ArTtJzDg')"></div>
+</div>
+</div>
+<!-- Engagement stats -->
+<div class="px-space-md py-2 flex items-center justify-between text-body-sm text-outline border-b border-outline-variant/30">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span class="material-symbols-outlined text-secondary text-[16px]" style="font-variation-settings: 'FILL' 1;">favorite</span>
+<span>142</span>
+</div>
+<div class="flex gap-3">
+<span>24 comments</span>
+<span>8 reposts</span>
+</div>
+</div>
+<!-- Action buttons -->
+<div class="grid grid-cols-4 py-1 px-space-sm text-on-surface-variant text-label-md">
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> Like
+          </button>
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span> Celebrate
+          </button>
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> Comment
+          </button>
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">repeat</span> Repost
+          </button>
+</div>
+<!-- Comment thread preview -->
+<div class="bg-surface-container-low p-space-md flex flex-col gap-space-sm">
+<div class="flex gap-space-sm">
+<div class="w-8 h-8 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Profile picture of Rajesh Kumar reviewing work." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDNYBQ2JgXU0w05g9u3fhIcYHej3yZntm5HA6ZfTVz3vP3fK8faB1CXqC0kUu3yhdLQAfZ2-aCdlF763lluEgZ95GshzkKK9TExohLvW0WDWhHqUQ66q5xc1uAtSScSvS5JhnoVESM4Q7qZouXK9qX3t0-j5iNTHyC2lxpz9tTy4Zjt762hQQzLub2v7UgK5BO2kdlZmi29Lbpwp2KCffQJh3R-LHDgB8VU3C6cjaA"/>
+</div>
+<div class="flex-1 bg-surface-container-lowest p-space-sm rounded-lg shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-on-surface">Rajesh Kumar</span>
+<span class="text-body-sm text-outline">1h</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Immaculate copper alignment Amit! That soldering work is textbook quality.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Post 2: Sunita Patel (HVAC Contractor) Hiring Call -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-space-md pb-space-sm flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Sunita Patel, HVAC contractor and business owner in professional attire." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAY0j64BI5_PWxs3vGDywV6kTc8_O55K42TFHhgjQRD7cveCgyr3R37OoU7vncoq7-nD7ApkNG0sbtYfLbiNKlwfmWGMhoCUwH5nZ-T0iMz4KjFVGOYbvU2t19At9XvDzuURzqFnhYEyLClxt_QdYDwJh6ADrqX_Mnxaj8gteOQBiKej4LrJV36bg8esrjZtxv85tAzy8p8n27ZpHPsHRQ9ZPuPy7vklkj4qTF380s"/>
+</div>
+<div>
+<div class="flex items-center gap-1">
+<a class="font-label-md text-on-surface hover:underline" href="#">Sunita Patel</a>
+<span class="text-label-sm text-outline">• 4h</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Director at CoolAir Systems India</p>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="px-space-md text-body-md text-on-surface">
+<p>🚨 <strong>URGENT HIRING:</strong> We are looking for 5 certified AC Technicians for immediate deployment in Andheri East, Mumbai. Residential &amp; Commercial VRF systems experience required.</p>
+<div class="mt-space-sm bg-primary-fixed/30 p-space-md rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-space-md">
+<div>
+<div class="font-headline-sm text-primary text-body-lg font-bold">AC Technicians (VRF Specialist)</div>
+<p class="text-body-sm text-on-surface-variant">Andheri East, Mumbai • Full-time</p>
+<div class="mt-1 font-medium text-secondary text-body-md">₹35,000 - ₹45,000 / month + travel allowance</div>
+</div>
+<button class="bg-primary text-on-primary font-medium px-space-md py-2 rounded-full text-body-md hover:bg-primary-container transition-colors shadow-sm">
+              Easy Apply
+            </button>
+</div>
+</div>
+<div class="px-space-md py-2 mt-space-sm flex items-center justify-between text-body-sm text-outline border-b border-outline-variant/30">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-primary text-[16px]" style="font-variation-settings: 'FILL' 1;">thumb_up</span>
+<span>89</span>
+</div>
+<div class="flex gap-3">
+<span>12 applicants</span>
+<span>4 shares</span>
+</div>
+</div>
+<div class="grid grid-cols-4 py-1 px-space-sm text-on-surface-variant text-label-md">
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">thumb_up</span> Like
+          </button>
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">favorite</span> Celebrate
+          </button>
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat_bubble_outline</span> Comment
+          </button>
+<button class="flex items-center justify-center gap-1 py-2 hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[18px]">share</span> Share
+          </button>
+</div>
+</div>
+<!-- Post 3: WorkSays Skill Academy Webinar -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col">
+<div class="p-space-md pb-space-sm flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary flex items-center justify-center shrink-0 text-on-primary font-bold">
+              WS
+            </div>
+<div>
+<div class="flex items-center gap-1">
+<a class="font-label-md text-on-surface hover:underline" href="#">WorkSays Skill Academy</a>
+<span class="text-label-sm text-outline">• Promoted</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Official Certification Partner</p>
+</div>
+</div>
+<button class="text-outline hover:text-on-surface">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</div>
+<div class="px-space-md text-body-md text-on-surface">
+<p>Join our free live certification webinar this Saturday: <strong>Solar Panel Installation &amp; Safety Standards</strong>. Get government-recognized digital badge upon completion.</p>
+</div>
+<div class="mt-space-sm relative h-48 bg-cover bg-center" data-alt="Solar energy engineer holding a tablet inspecting rooftop solar panels with safety harness and helmet during golden hour." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDEVWLZ-GXTACFik5rxRh_nQiRjoV5Q3Ji5gum380q-1IS82VOmhpKd0H-5eE4HwQrjnsA_LlwEKfcyPhh6R6dVmmYAEsB6E_dONFfKwg4px7N6t24t00uxZiJSP5EkDKpCahBz013yFY4y7km041SglWCthYb-CH9zba_fR2XjzBHUp_haTLNOBcTTCPgQyDi90JyA501Kp0y2n2I5cJa37lBdI9cUbF5cfHwVQlM')">
+<div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-space-md">
+<span class="text-secondary-fixed text-label-sm font-bold uppercase tracking-wider">Free Live Webinar</span>
+<span class="text-white font-headline-md text-body-lg">Mastering Rooftop Solar Grid Integration</span>
+</div>
+</div>
+<div class="p-space-md flex items-center justify-between bg-surface-container-low">
+<div class="text-body-sm text-on-surface-variant">
+            📅 Saturday, 10:00 AM IST • 1.4k registered
+          </div>
+<button class="bg-secondary text-on-secondary px-space-md py-1.5 rounded-lg text-label-md font-medium hover:bg-secondary/90 transition-colors">
+            Register Free
+          </button>
+</div>
+</div>
+</main>
+<!-- Right Sidebar (3 Columns on Desktop) -->
+<aside class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Add to your feed -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface">Add to your feed</span>
+<span class="material-symbols-outlined text-[16px] text-outline">info</span>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Suggestion 1 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Vikram Singh, master welder with safety glasses." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCuhDK9EuZnT3AoAmzegIt8omrp2xd66k3H2seEevQelfxujmF_2c8dUkJvceQYEaVcPYOlv3GSjI1QZWpLAJ7z15iKxZJVQGj8yd6buH4LZwuXeHknIpWmofSnONz5k8nSZYcRdrtTWN1NpWa8uE2aXiZJw3uzsa1BwYUnV9aCrCtE8TpbVCN_UO19N9MhqwPXJ_BBQ3eBsKWHFQBl9TLRQsoYjSWQ1cF0JSAajHY"/>
+</div>
+<div class="flex-1 min-w-0">
+<a class="font-label-md text-on-surface truncate block hover:underline" href="#">Vikram Singh</a>
+<p class="text-body-sm text-on-surface-variant truncate">Master Welder &amp; Fabricator</p>
+<button class="mt-space-xs border border-outline text-on-surface font-medium px-space-md py-1 rounded-full text-label-sm hover:border-on-surface transition-colors">
+                + Connect
+              </button>
+</div>
+</div>
+<!-- Suggestion 2 -->
+<div class="flex items-start gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Priya Sharma, interior designer holding blueprints." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUEoj_hdUVLVKpDUJ3JTpN-ScHXEADl_SQFU_nme4jRNTHuDPXU-VrhTvKevo-hxUPH3FrCu8OOEg7ZIzHLq9Qw2yQ8zHmcBhtmzc1por5beKag7iJNNQOGF3fqdc0hbJgfZXgEfwZ3h-hqpNUloYGZUqchMU51NA5mbAdCpwDfecaSvN-5jGiaixFF5kXiviqVp2nYTQChdWAfs-F-RyUugC-_Icy8uyF01SHRXw"/>
+</div>
+<div class="flex-1 min-w-0">
+<a class="font-label-md text-on-surface truncate block hover:underline" href="#">Priya Sharma</a>
+<p class="text-body-sm text-on-surface-variant truncate">Interior Designer &amp; Architect</p>
+<button class="mt-space-xs border border-outline text-on-surface font-medium px-space-md py-1 rounded-full text-label-sm hover:border-on-surface transition-colors">
+                + Connect
+              </button>
+</div>
+</div>
+</div>
+<a class="text-primary text-label-md font-medium flex items-center gap-1 hover:underline mt-1" href="#">
+          View all recommendations <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+<!-- Jobs Near You Widget -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-md text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-primary">near_me</span> Jobs Near You
+          </span>
+<span class="text-label-sm text-secondary font-medium">Mumbai</span>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg flex flex-col gap-1">
+<a class="font-label-md text-on-surface hover:underline" href="#">Electrician Needed (Commercial)</a>
+<p class="text-body-sm text-on-surface-variant">Powai • 2km away from your location</p>
+<span class="text-secondary font-medium text-body-sm mt-1">₹40,000 / mo</span>
+</div>
+</div>
+<!-- Trending Skills Widget -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm">
+<span class="font-label-md text-on-surface flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px] text-tertiary-container">trending_up</span> Trending Skills
+        </span>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-full text-label-sm font-medium hover:bg-surface-container cursor-pointer">#SolarInstallation</span>
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-full text-label-sm font-medium hover:bg-surface-container cursor-pointer">#EVCharging</span>
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-full text-label-sm font-medium hover:bg-surface-container cursor-pointer">#CCTVRepair</span>
+<span class="bg-surface-container-low text-on-surface px-2.5 py-1 rounded-full text-label-sm font-medium hover:bg-surface-container cursor-pointer">#VRFhvac</span>
+</div>
+</div>
+<!-- Sponsored Ad Card -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm p-space-md flex flex-col gap-space-sm border-t-4 border-primary">
+<div class="flex justify-between items-center">
+<span class="text-label-sm text-outline uppercase tracking-wider">Sponsored Ad</span>
+<span class="material-symbols-outlined text-[16px] text-outline">ads_click</span>
+</div>
+<div class="relative h-32 rounded-lg bg-cover bg-center overflow-hidden" data-alt="High-end professional power tools set neatly organized in a heavy-duty yellow and black contractor case." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDv_QF2VpcSRnc8PWPRvGlpV8B2ucUth9ovlu5-eBHvo0t8Wt6Hd69qamUoiFoMjJifY8N7Zpp1vP_kx2i48dyk8DfvtUU0gcpawbyfFWK9iaW374Oc69KydUa4k-7DIB5EQ2YuAylEu9SLt9qZ0ehKRgzqsfVChSMtiK9BAEUu1tL6k75eWFl2liiOww7p3rKx5hdA1Lwi7-y23eU3Ne3gW8HE58MD8UTfoI3KzuQ')"></div>
+<div class="font-headline-sm text-on-surface text-body-md font-bold">WorkSays Pro Tools &amp; Safety Gear</div>
+<p class="text-body-sm text-on-surface-variant">Equip yourself with BIS-certified insulated tools and safety gear. Special discounts for verified members.</p>
+<button class="bg-primary text-on-primary py-2 rounded-lg text-label-md font-medium hover:bg-primary-container transition-colors mt-1">
+          Explore Store
+        </button>
+</div>
+</aside>
+</div>
+<!-- Post Creation Modal Placeholder (Hidden by default, can be toggled via JS) -->
+<div class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center p-space-md" id="postModal">
+<div class="bg-surface-container-lowest rounded-xl max-w-lg w-full p-space-xl shadow-2xl flex flex-col gap-space-md">
+<div class="flex justify-between items-center">
+<span class="font-headline-md text-on-surface">Create a Post</span>
+<button class="text-outline hover:text-on-surface" onclick="closePostModal()">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-full overflow-hidden bg-primary">
+<img class="w-full h-full object-cover" data-alt="Rajesh Kumar profile image" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhxwApuqPgpqNqdBmC9w3hqLEITWyv6r3yncEr_wgjJOoj5EBt4RgvVdmdenGNK56H_4q0m4uCYyrdbc4cTqbMQ-5JjJ5iq7AzWqT1AOOsmf7jRl-IB2H9eiyCZGWHNaUulh9cX2JQpQbGMzzxxDx8yieF6iGRMeVQbaPd70-erIiJElykA8r70iN6RIPykWNFlKShsi4AyHpMRIqwSK8Z2UC-BkRd-iXC1BBdoLY"/>
+</div>
+<div>
+<span class="font-label-md text-on-surface">Rajesh Kumar</span>
+<span class="text-label-sm text-outline block">Posting to Public</span>
+</div>
+</div>
+<textarea class="w-full bg-surface-container-low p-space-sm rounded-lg border-none outline-none resize-none text-body-md text-on-surface placeholder:text-outline" placeholder="What do you want to talk about? Share your project or ask the community..." rows="4"></textarea>
+<div class="flex items-center justify-between pt-2 border-t border-outline-variant/30">
+<div class="flex gap-2 text-primary">
+<span class="material-symbols-outlined cursor-pointer">image</span>
+<span class="material-symbols-outlined cursor-pointer">videocam</span>
+<span class="material-symbols-outlined cursor-pointer">compare</span>
+<span class="material-symbols-outlined cursor-pointer">work</span>
+</div>
+<button class="bg-primary text-on-primary px-space-lg py-2 rounded-full text-label-md font-medium hover:bg-primary-container" onclick="closePostModal()">
+          Post
+        </button>
+</div>
+</div>
+</div>
+<script>
+    function openPostModal() {
+      document.getElementById('postModal').classList.remove('hidden');
+    }
+    function closePostModal() {
+      document.getElementById('postModal').classList.add('hidden');
+    }
+  </script>
+</div></main></body></html>

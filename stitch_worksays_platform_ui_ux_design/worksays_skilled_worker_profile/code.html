@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a aria-current="page" class="flex flex-col items-center justify-center h-full px-space-xs transition-colors border-b-2 border-on-surface font-bold text-on-surface" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full pb-24">
+<!-- Cover Photo Header -->
+<div class="relative w-full h-80 bg-surface-container-highest overflow-hidden">
+<div class="absolute inset-0 bg-cover bg-center" data-alt="An expansive panoramic photograph of a massive commercial solar farm installation with thousands of gleaming photovoltaic panels stretching toward a clear blue sky under bright golden sunlight, professional corporate editorial style, deep blue and emerald green color grading." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqq3jI5q5HRuyehudvefsGjF9v9Etw9WalPOY_-YNHDvoPcTb00xW2oGET9WMfp90MArOVX6Abqz0Ez_7UFTx3GXxyaJAoYRI84qfiJ4b8iKPZFKcSYcHs6PRf5okB1btjpHod48ZYUm6qOqLAMyNxAkkEpDKSURFZNg8mcMVrwdcboyuhMPsiDC159eUAtjerCN0FFSevOTQppCywKHbZQu87cBN8jlC1-hKDhHk')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/60 via-transparent to-transparent"></div>
+<!-- Floating Badge on Cover -->
+<div class="absolute top-space-lg right-space-xl hidden md:flex items-center gap-space-sm bg-surface/90 backdrop-blur-md px-space-md py-space-xs rounded-full shadow-md">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-label-md text-on-surface">Govt. Certified Master Electrician &amp; Solar Specialist</span>
+</div>
+</div>
+<!-- Profile Main Info Section -->
+<div class="max-w-7xl mx-auto w-full px-space-xl relative -mt-24 z-10">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg bg-surface-container-lowest p-space-xl rounded-xl shadow-xl">
+<!-- Left: Avatar & Bio -->
+<div class="flex flex-col md:flex-row items-start md:items-end gap-space-lg">
+<!-- Avatar with Green Frame -->
+<div class="relative -mt-16 md:-mt-20">
+<div class="w-36 h-36 md:w-44 md:h-44 rounded-full p-1 bg-secondary-fixed shadow-lg">
+<img class="w-full h-full object-cover rounded-full" data-alt="A professional headshot portrait of Rajesh Kumar, a confident middle-aged Indian master electrician with a friendly smile, wearing a high-visibility vest and safety helmet over a collared shirt, studio lighting against a blurred industrial background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCoCpnlyV3cqe_rVc7YP3tmmDa_fP5e80EdgpL3dsHJ1bc9VEkOQEQo6jEQ1uR5G5rIq6r_oBH7DvhTuVoUf3accFLXHwTr3VV_ohtnBDG9X1c9Vx371ZhYRGLG3mt8Nyu1qDUENL01GJs-ro_Wj8sLj9Csdl0jN9F5md_ci9V9ynnzBD2gq2x61jp67Ll8cPwn-rzIcF98_08V2_fyQHwe54PUZjSmkBFkasgWpng"/>
+</div>
+<div class="absolute bottom-2 right-2 bg-secondary text-on-secondary text-xs px-2.5 py-1 rounded-full font-bold shadow-md flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+<span>Open to Work</span>
+</div>
+</div>
+<!-- Name & Headline -->
+<div class="flex flex-col">
+<div class="flex items-center gap-space-sm flex-wrap">
+<h1 class="text-headline-lg text-on-surface">Rajesh Kumar</h1>
+<span class="bg-primary-container text-on-primary-container text-label-sm px-2.5 py-0.5 rounded-full font-bold">Top Rated</span>
+</div>
+<p class="text-body-lg text-on-surface-variant mt-1">Master Electrician &amp; Solar Grid Installation Specialist</p>
+<div class="flex items-center gap-space-md text-body-md text-outline mt-2 flex-wrap">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">location_on</span> New Delhi, NCR (Available for travel)</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[18px]">schedule</span> ₹800/hr · Project rates available</span>
+<span class="flex items-center gap-1 text-secondary font-bold"><span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span> 4.9 (142 reviews)</span>
+</div>
+</div>
+</div>
+<!-- Right: Action Buttons -->
+<div class="flex items-center gap-space-sm flex-wrap w-full md:w-auto">
+<button class="bg-primary text-on-primary px-space-md py-2.5 rounded-xl font-label-md flex items-center gap-2 shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">person_add</span> Connect
+        </button>
+<button class="bg-secondary text-on-secondary px-space-md py-2.5 rounded-xl font-label-md flex items-center gap-2 shadow-sm hover:opacity-90 transition-opacity">
+<span class="material-symbols-outlined text-[18px]">handshake</span> Hire Me
+        </button>
+<button class="bg-surface-container-high text-on-surface px-space-md py-2.5 rounded-xl font-label-md flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-[18px]">chat</span> Message
+        </button>
+<button class="bg-surface-container-high text-on-surface px-space-md py-2.5 rounded-xl font-label-md flex items-center gap-2 hover:bg-surface-container-highest transition-colors" onclick="alert('Quote Request Form Opened')">
+<span class="material-symbols-outlined text-[18px]">request_quote</span> Request Quote
+        </button>
+<button class="bg-surface-container-high text-on-surface p-2.5 rounded-xl hover:bg-surface-container-highest transition-colors" title="Download Digital Skill Card">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="max-w-7xl mx-auto w-full px-space-xl mt-space-xl grid grid-cols-1 lg:grid-cols-3 gap-space-xl">
+<!-- Left 2 Columns -->
+<div class="lg:col-span-2 flex flex-col gap-space-xl">
+<!-- Verification Center Card -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="text-headline-md text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span> Verification Center
+          </h2>
+<span class="text-body-sm text-secondary font-bold">100% Verified Profile</span>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-space-md">
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">smartphone</span>
+</div>
+<div>
+<h4 class="text-label-md text-on-surface">Mobile Verified</h4>
+<p class="text-body-sm text-outline">+91 98765 XXXXX</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">badge</span>
+</div>
+<div>
+<h4 class="text-label-md text-on-surface">Govt. ID Verified</h4>
+<p class="text-body-sm text-outline">Aadhaar &amp; PAN Confirmed</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">workspace_premium</span>
+</div>
+<div>
+<h4 class="text-label-md text-on-surface">Skill Certificate</h4>
+<p class="text-body-sm text-outline">Certified Master Electrician (NSDC)</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md p-space-md rounded-xl bg-surface-container-low">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">work_history</span>
+</div>
+<div>
+<h4 class="text-label-md text-on-surface">Employment Verified</h4>
+<p class="text-body-sm text-outline">3 Past Corporate Contracts Checked</p>
+</div>
+</div>
+</div>
+</div>
+<!-- About Section -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<h2 class="text-headline-md text-on-surface mb-space-md">About</h2>
+<p class="text-body-lg text-on-surface-variant leading-relaxed">
+          Dedicated and highly skilled Master Electrician with over 12 years of hands-on expertise managing complex residential, commercial, and industrial electrical grid installations. Specializing in high-capacity solar panel integration, commercial inverter maintenance, automated control panel rewiring, and stringent industrial safety protocols. Committed to delivering zero-defect execution, energy-efficient power distribution, and reliable maintenance services across North India.
+        </p>
+</div>
+<!-- Skills & Endorsements -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="text-headline-md text-on-surface">Skills &amp; Endorsements</h2>
+<button class="text-primary text-label-md hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">add</span> Endorse Skill
+          </button>
+</div>
+<div class="flex flex-wrap gap-space-sm">
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-sm rounded-xl w-full sm:w-[48%]">
+<span class="text-body-md text-on-surface font-medium">Electrical Wiring &amp; Panel Setup</span>
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-bold">128 Endorsements</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-sm rounded-xl w-full sm:w-[48%]">
+<span class="text-body-md text-on-surface font-medium">Solar Panel Installation</span>
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-bold">114 Endorsements</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-sm rounded-xl w-full sm:w-[48%]">
+<span class="text-body-md text-on-surface font-medium">Inverter Maintenance &amp; Testing</span>
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-bold">95 Endorsements</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-sm rounded-xl w-full sm:w-[48%]">
+<span class="text-body-md text-on-surface font-medium">Industrial Safety &amp; Compliance</span>
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-bold">88 Endorsements</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-low px-space-md py-space-sm rounded-xl w-full sm:w-[48%]">
+<span class="text-body-md text-on-surface font-medium">AC Repair &amp; HVAC Electrical</span>
+<span class="bg-primary/10 text-primary px-2.5 py-1 rounded-full text-label-sm font-bold">72 Endorsements</span>
+</div>
+</div>
+</div>
+<!-- Experience & Work Portfolio (Before-and-After) -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<h2 class="text-headline-md text-on-surface mb-space-md">Work Portfolio &amp; Case Studies</h2>
+<div class="flex flex-col gap-space-xl">
+<!-- Item 1 -->
+<div class="border-b border-outline-variant pb-space-xl last:border-none">
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="text-headline-sm text-on-surface">Industrial Control Panel Rewiring</h3>
+<span class="text-body-sm text-outline">Gurugram Industrial Hub · 2023</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-space-md">Complete overhaul of a hazardous, unlabelled 440V factory distribution board. Re-engineered for maximum safety, clear wire-tracing, and thermal efficiency.</p>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<div class="relative rounded-xl overflow-hidden shadow-sm group">
+<div class="w-full h-48 bg-cover bg-center" data-alt="A chaotic industrial electrical control panel with messy, tangled colored wires and outdated analog meters, dusty and unorganized, dramatic workshop lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB4OtqiHWi81uSVDiuX7ftCC7Z97XkY-vZ7DcHgImzriL5iAWeDsFRlDXGycnRZSz9-dns3QIx2Ce3JtxpaaAOONKsU7wMYxvEjqO2ba61pxTDW_5xb7yFCtM8QQMdWR_42vrxh_Vqu-BHKMLLlt9Hbfm3us_K8SKtUYutGgpDT1xOw4vMawlv1JCcKkGUa3TEG6wNpB0RXbLbMAh6RVobvGjt5P6hNLD0g4En4lrE')"></div>
+<div class="absolute bottom-2 left-2 bg-error text-on-error px-2 py-0.5 rounded text-label-sm font-bold">BEFORE (Hazardous)</div>
+</div>
+<div class="relative rounded-xl overflow-hidden shadow-sm group">
+<div class="w-full h-48 bg-cover bg-center" data-alt="A pristine, professionally organized industrial electrical control panel with neatly zip-tied wiring bundles, clear digital readouts, modern circuit breakers, and safety labelling, bright professional lighting." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyTHEiF8uJFqdnL2HgEbwXk3NmKx6QY9RuIsfUM_6n5kmhcibcTA0w6VSCOkt6fchCzT_EBhwLJnK0f1r0hs1GhyI05vcZhZUsdS0wSPiQnxwTbjsbT6VFBQO0iPg38B2SZU9l6IDUmICBhWZ1yZRcIyCR2s-ncajDFx1DKHbXq-tauvE1R18kXmXMUQyog52SQGW_Y71FIWaNYlv0goJAHhdjfYiJ-DMu0uQ3ejw')"></div>
+<div class="absolute bottom-2 left-2 bg-secondary text-on-secondary px-2 py-0.5 rounded text-label-sm font-bold">AFTER (Optimized &amp; Certified)</div>
+</div>
+</div>
+</div>
+<!-- Item 2 -->
+<div>
+<div class="flex items-center justify-between mb-space-sm">
+<h3 class="text-headline-sm text-on-surface">Commercial Rooftop Solar Farm Integration</h3>
+<span class="text-body-sm text-outline">Noida Sector 62 · 2022</span>
+</div>
+<p class="text-body-md text-on-surface-variant mb-space-md">Installation and grid-synchronization of a 150kW commercial solar plant with dual high-capacity string inverters.</p>
+<div class="relative rounded-xl overflow-hidden shadow-sm">
+<div class="w-full h-64 bg-cover bg-center" data-alt="A large commercial rooftop solar array installation under bright blue skies, with technicians in safety gear inspecting the high-efficiency solar modules and cable trays." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAtWeoGGdIf3-FKfazbDa9Ww86zVzj_iKn2q6CBVes0dUGWwqMDFuKjWCjyaLm_pyL9sZKwJJKtAAeNYf5dhksHdlxINV06pQPc9dX47YcAaEL7HQ7DHor66DihOq9hUVfKLSTPclUKKOfLiclly-dw6QD-tE4QIqcVCJCc9Pshf9LMYEWkeu8kIKvnWJUcsNMlwMmTC9Uc1OAgrcCjFOPsAhjuC23iePutnwHzjFg')"></div>
+<div class="absolute bottom-3 left-3 bg-secondary text-on-secondary px-3 py-1 rounded-md text-label-md font-bold shadow-md">Completed Project (150kW Grid-Tied)</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Verified Customer Reviews -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h2 class="text-headline-md text-on-surface">Verified Customer Reviews</h2>
+<p class="text-body-md text-outline mt-1">Based on 142 completed enterprise and residential projects</p>
+</div>
+<div class="flex items-center gap-1 bg-surface-container-low px-4 py-2 rounded-xl">
+<span class="material-symbols-outlined text-secondary text-[24px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-headline-md text-on-surface">4.9</span>
+<span class="text-body-sm text-outline">/ 5.0</span>
+</div>
+</div>
+<!-- Rating Breakdown Bars -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-xl p-space-md bg-surface-container-low rounded-xl">
+<div class="flex flex-col">
+<div class="flex justify-between text-body-md mb-1"><span class="text-on-surface">Work Quality</span><span class="font-bold text-on-surface">4.9 / 5.0</span></div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden"><div class="bg-secondary h-full rounded-full" style="width: 98%;"></div></div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between text-body-md mb-1"><span class="text-on-surface">Punctuality</span><span class="font-bold text-on-surface">4.8 / 5.0</span></div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden"><div class="bg-secondary h-full rounded-full" style="width: 96%;"></div></div>
+</div>
+<div class="flex flex-col">
+<div class="flex justify-between text-body-md mb-1"><span class="text-on-surface">Safety Practices</span><span class="font-bold text-on-surface">5.0 / 5.0</span></div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden"><div class="bg-secondary h-full rounded-full" style="width: 100%;"></div></div>
+</div>
+</div>
+<!-- Review List -->
+<div class="flex flex-col gap-space-lg">
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-container text-on-primary-container font-bold flex items-center justify-center">AS</div>
+<div>
+<h4 class="text-label-md text-on-surface">Anil Sharma <span class="text-body-sm text-outline font-normal">(Facility Manager, Apex Tech Park)</span></h4>
+<div class="flex items-center text-secondary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<span class="text-body-sm text-outline">2 weeks ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-2">"Rajesh is an absolute professional. He rewired our entire commercial server room distribution panel over the weekend with zero downtime to our operations. Highly knowledgeable and strict with safety."</p>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center justify-between mb-space-xs">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-tertiary-container text-on-tertiary-container font-bold flex items-center justify-center">PV</div>
+<div>
+<h4 class="text-label-md text-on-surface">Priya Verma <span class="text-body-sm text-outline font-normal">(Homeowner)</span></h4>
+<div class="flex items-center text-secondary text-[14px]">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+</div>
+</div>
+<span class="text-body-sm text-outline">1 month ago</span>
+</div>
+<p class="text-body-md text-on-surface-variant mt-2">"Installed our 10kW residential solar inverter system flawlessly. Clean work, explained all maintenance procedures clearly, and arrived right on schedule."</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar -->
+<div class="flex flex-col gap-space-xl">
+<!-- Pricing Card -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<h3 class="text-headline-sm text-on-surface mb-space-md">Rates &amp; Availability</h3>
+<div class="flex items-center justify-between p-space-md bg-surface-container-low rounded-xl mb-space-md">
+<div>
+<span class="text-body-sm text-outline">Hourly Rate</span>
+<div class="text-headline-md text-primary font-bold">₹800 <span class="text-body-md font-normal text-outline">/ hr</span></div>
+</div>
+<span class="bg-secondary/10 text-secondary text-label-sm px-2.5 py-1 rounded-full font-bold">Available Now</span>
+</div>
+<div class="flex flex-col gap-space-xs text-body-md text-on-surface-variant mb-space-lg">
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span>Project Estimation</span>
+<span class="font-medium text-on-surface">Free Site Visit</span>
+</div>
+<div class="flex items-center justify-between py-1 border-b border-outline-variant">
+<span>Emergency Callout</span>
+<span class="font-medium text-on-surface">₹1,200 fixed</span>
+</div>
+<div class="flex items-center justify-between py-1">
+<span>Response Time</span>
+<span class="font-medium text-secondary">Within 30 mins</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-label-md text-center shadow-sm hover:opacity-90 transition-opacity">
+          Book Consultation
+        </button>
+</div>
+<!-- Certifications Card -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<h3 class="text-headline-sm text-on-surface mb-space-md">Licenses &amp; Badges</h3>
+<div class="flex flex-col gap-space-md">
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[24px]">verified</span>
+<div>
+<h4 class="text-label-md text-on-surface">Licensed Master Electrician</h4>
+<p class="text-body-sm text-outline">Govt. of NCT Delhi (Lic #EL-99420)</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[24px]">solar_power</span>
+<div>
+<h4 class="text-label-md text-on-surface">Solar PV Installer Certified</h4>
+<p class="text-body-sm text-outline">National Institute of Solar Energy</p>
+</div>
+</div>
+<div class="flex items-start gap-space-md">
+<span class="material-symbols-outlined text-secondary text-[24px]">security</span>
+<div>
+<h4 class="text-label-md text-on-surface">Industrial Safety Grade A</h4>
+<p class="text-body-sm text-outline">OSHA &amp; Factory Compliance Training</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Languages & Location -->
+<div class="bg-surface-container-lowest p-space-xl rounded-xl shadow-md">
+<h3 class="text-headline-sm text-on-surface mb-space-md">Languages &amp; Service Area</h3>
+<div class="flex flex-col gap-space-md">
+<div>
+<h4 class="text-label-md text-on-surface mb-1">Languages Spoken</h4>
+<p class="text-body-md text-on-surface-variant">English, Hindi, Punjabi</p>
+</div>
+<div>
+<h4 class="text-label-md text-on-surface mb-1">Service Coverage</h4>
+<p class="text-body-md text-on-surface-variant">New Delhi, Gurugram, Noida, Faridabad, Ghaziabad</p>
+</div>
+<div class="w-full h-36 bg-cover bg-center rounded-xl mt-space-sm" data-location="New Delhi, India" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDhIby6qcQFCzMCkpuMlx0-grIBkdVgzJ6ys16edVlbMkVidAjfkdGZQVvxKbXJv9VwV8Mt_vaxgPfgjuV5yj3XEaQBg-SLRXVAkys27zR-0dcC1H6so859ogUdNcMQx95PVTPv1So6mr0nh60F4h9Zsbu4kbGopp_WqUkvM7LQcUg1qXmZooQdWjeQPnKyqGZSBCVAwp49ADkZx-KQvQ1tlGKVa2oD22QqrN_guCk')"></div>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

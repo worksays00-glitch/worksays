@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full pb-24">
+<!-- Top Banner / Metrics Overview -->
+<div class="w-full bg-primary text-on-primary px-space-xl py-space-xl shadow-md relative overflow-hidden">
+<div class="absolute -right-12 -bottom-12 w-96 h-96 bg-surface-tint/20 rounded-full blur-3xl pointer-events-none"></div>
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-start md:items-center gap-space-lg relative z-10">
+<div>
+<div class="flex items-center gap-2 mb-2">
+<span class="text-label-sm uppercase tracking-wider bg-primary-container text-on-primary-container px-2.5 py-1 rounded-full font-label-sm">Enterprise View</span>
+<span class="text-secondary-fixed flex items-center gap-1 text-label-sm font-label-sm"><span class="material-symbols-outlined text-[16px]">verified</span> Verified Contractor Account #884-TX</span>
+</div>
+<h1 class="font-headline-lg text-on-primary">Apex Construction &amp; Engineering</h1>
+<p class="text-body-md text-primary-fixed mt-1">Managing 4 active commercial sites • 18 verified contractors on-site • $142,500 in active escrow</p>
+</div>
+<div class="flex items-center gap-space-md">
+<button class="bg-surface text-on-surface px-space-lg py-3 rounded-lg font-label-md hover:bg-surface-bright transition-all shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">add_circle</span> Post New Contract Job
+        </button>
+<button class="bg-primary-container text-on-primary-container px-space-lg py-3 rounded-lg font-label-md hover:bg-primary-container/80 transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">badge</span> Bulk License Audit
+        </button>
+</div>
+</div>
+</div>
+<!-- Main Content Grid -->
+<div class="max-w-7xl mx-auto w-full px-space-xl mt-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Column: Active Job Listings & Applicant Pipelines (8 cols) -->
+<div class="lg:col-span-8 flex flex-col gap-space-xl">
+<!-- Metrics Row -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md">
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-label-sm">Active Openings</span>
+<span class="material-symbols-outlined text-primary text-[24px]">work</span>
+</div>
+<div class="mt-4">
+<div class="font-headline-lg text-on-surface">12</div>
+<div class="text-body-sm text-success flex items-center gap-1 mt-1"><span class="material-symbols-outlined text-[14px]">trending_up</span> 4 filled this week</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-label-sm">Pending Verification</span>
+<span class="material-symbols-outlined text-tertiary text-[24px]">verified_user</span>
+</div>
+<div class="mt-4">
+<div class="font-headline-lg text-on-surface">28</div>
+<div class="text-body-sm text-outline mt-1">OSHA-30 &amp; State Licenses</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col justify-between">
+<div class="flex items-center justify-between text-outline">
+<span class="text-label-sm uppercase tracking-wider text-on-surface-variant font-label-sm">Escrow Status</span>
+<span class="material-symbols-outlined text-secondary text-[24px]">account_balance_wallet</span>
+</div>
+<div class="mt-4">
+<div class="font-headline-lg text-on-surface">98.4%</div>
+<div class="text-body-sm text-outline mt-1">Milestones funded on time</div>
+</div>
+</div>
+</div>
+<!-- Active Job Listings with Applicant Pipelines -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-lg">
+<div>
+<h2 class="font-headline-md text-on-surface">Active Job Listings &amp; Pipelines</h2>
+<p class="text-body-md text-on-surface-variant">Review candidates filtered by mandatory compliance badges.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 bg-surface-container text-on-surface rounded-lg text-label-sm font-label-sm">All Sites</button>
+<button class="px-3 py-1.5 text-on-surface-variant hover:bg-surface-container rounded-lg text-label-sm font-label-sm">Austin Metro</button>
+<button class="px-3 py-1.5 text-on-surface-variant hover:bg-surface-container rounded-lg text-label-sm font-label-sm">Dallas Hub</button>
+</div>
+</div>
+<!-- Job Item 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md mb-space-md">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm">Full-Time Contract</span>
+<span class="text-body-sm text-outline">Posted 3 days ago • Ref #AUS-8821</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mt-1">Lead High-Voltage Electrician (Commercial Tower)</h3>
+<p class="text-body-md text-on-surface-variant">Downtown Austin Site Alpha • $55 - $65/hr + Per Diem</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-primary-container text-on-primary-container text-label-sm px-3 py-1 rounded-full font-label-sm">14 Applicants</span>
+<button class="text-primary hover:bg-surface-container p-2 rounded-lg"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Applicant Pipeline Row -->
+<div class="pt-space-md grid grid-cols-1 md:grid-cols-3 gap-4">
+<!-- Candidate 1 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a professional skilled trade worker in a hard hat and high visibility vest smiling confidently at a construction site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAkWbNd3jo2Uyraw-_x5Q4DN_ANCN4mxID83XaPHzag90pz28X323LL4jTG2fDIerr3cTBNncc1iigvGdR43nhC5jY4QbpYv8pvmjZZFcyjuOZ9aV6mzUPUWM275sfreJPLyH5nxfdnxLnsW0ag9kp8gumwIiLTEEzcV5-rAzNFRkNOKLrXATG8_XzRDw501UEUimscfu3SNMOF7axh3Trf90Nx4BZLI5h9qtTfGlU"/>
+</div>
+<div>
+<div class="font-label-md text-on-surface">Marcus Vance</div>
+<div class="text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span> Master Electrician
+                  </div>
+</div>
+</div>
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-label-sm">OSHA-30</span>
+</div>
+<!-- Candidate 2 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a certified female electrician wearing safety glasses and protective gear on a commercial job site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7IJ6_bsByZJJm9Mz2Qy-UhG24TdSBUUEfi8JVIHfZ6jvLMQxK2ZShcaoZt3MP0--B49g3mON_3XBztYzL18buPDowGcJcZoAzuH9v-arRa-NdKB3glGfgHv3jPKGGBTnugT66HrmxTZjwsiCLpYPXZ2VYSDXIJ-17H_Z-gBKSz1QkyXQiC9FY5ULnbv10oqDkxyqwCnZPeNALpU9OpKEBl21OOay6U5n-P1C9vYE"/>
+</div>
+<div>
+<div class="font-label-md text-on-surface">Elena Rostova</div>
+<div class="text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span> Master Electrician
+                  </div>
+</div>
+</div>
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-label-sm">OSHA-30</span>
+</div>
+<!-- Candidate 3 -->
+<div class="bg-surface-container-lowest p-3 rounded-lg flex items-center justify-between border border-primary/20">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a focused construction worker with high visibility gear and clipboard in a modern industrial setting." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0HzUTsRNk13Gl5jtS6aRxHSO8lS9X8aKL35CIV_ZadZ4f9Cw3SzdcctlqO35i0OLjUSLUMh4b16jFo1noFRcc5RxyphPkvIJK54CJxnWrZK4KClOnLRcEXzNzDQApDOWEL7DjphMDWISyZCURLYfPrfZL6ap7gwUtXAEq0HgurQj3nYiKGiBSDCgFGiWqvXHgcfRiS6hqjTxh1duJCKMtbk-JUvAiiKUFla3Bdh8"/>
+</div>
+<div>
+<div class="font-label-md text-on-surface">David Chen</div>
+<div class="text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span> Journeyman
+                  </div>
+</div>
+</div>
+<span class="text-label-sm bg-error-container text-on-error-container px-2 py-1 rounded font-label-sm">OSHA-10 (Exp.)</span>
+</div>
+</div>
+</div>
+<!-- Job Item 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 pb-4 border-b border-outline-variant/30">
+<div>
+<div class="flex items-center gap-2">
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-sm">Subcontractor Team</span>
+<span class="text-body-sm text-outline">Posted 5 days ago • Ref #DAL-9104</span>
+</div>
+<h3 class="font-headline-sm text-on-surface mt-1">Structural Steel Welding Crew (5-10 Workers)</h3>
+<p class="text-body-md text-on-surface-variant">Dallas Logistics Park Phase II • $75 - $90/hr per tech</p>
+</div>
+<div class="flex items-center gap-2">
+<span class="bg-primary-container text-on-primary-container text-label-sm px-3 py-1 rounded-full font-label-sm">8 Crews Applied</span>
+<button class="text-primary hover:bg-surface-container p-2 rounded-lg"><span class="material-symbols-outlined">chevron_right</span></button>
+</div>
+</div>
+<!-- Applicant Pipeline Row -->
+<div class="pt-space-md grid grid-cols-1 md:grid-cols-2 gap-4">
+<div class="bg-surface-container-lowest p-3 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a welding crew supervisor wearing a welding mask pushed up on his forehead, smiling in an industrial warehouse." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw4UCQ2wDl538F3PPl9_mBvRu8xGOsTd-ix5TIQSKBTbSqW1WS2VupsYDZ57zWg_i4iEP4J9Gfr6BN5MO5sPiyTdu81CDa2JE1-kwutFLCaOaM_tqge6FwJtw_WQWlWpBEDxKeZB9EKah_UvXZrpvcJR0DQLSS1FxCEWJf8FMdyU-9sS6JqoZXz3ZqJL_IbSvXuz91vxDTdsmd6CDkO_Yyin_ZD5JVqgNghmcmp2g"/>
+</div>
+<div>
+<div class="font-label-md text-on-surface">Ironclad Welding LLC (Lead: T. Miller)</div>
+<div class="text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span> AWS Certified Welders (6G)
+                  </div>
+</div>
+</div>
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-label-sm">OSHA-30 All</span>
+</div>
+<div class="bg-surface-container-lowest p-3 rounded-lg flex items-center justify-between">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-bold text-primary">
+<img class="w-10 h-10 rounded-full object-cover" data-alt="Portrait of a certified heavy machinery welder and contractor looking at blueprints outdoors." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBLjEeEF7eb8q3TfN9fmtWskolGGvuptKUnRqbPyw578vQh7gRzK4o3j1BSLV2A4YB9V1Sx1HAD9huYSXmxPy3PKZk2NYbcSA_wqMylkt2xPUTUQKfvx60D4nwjCRi0mrD6m2AwdNcEoSjtzyK_oHFXeZPxf-hcihQgNogWygXrPZb-pVxVfEy-4TX-KEGrQanV6fIMnj2ICWy4LlTB7MiCpkqM-kO4YmFLu7rx42o"/>
+</div>
+<div>
+<div class="font-label-md text-on-surface">Lone Star Fab &amp; Weld (Lead: J. Garza)</div>
+<div class="text-body-sm text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified</span> AWS Certified Welders (4G)
+                  </div>
+</div>
+</div>
+<span class="text-label-sm bg-secondary-container text-on-secondary-container px-2 py-1 rounded font-label-sm">OSHA-30 All</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Quick Escrow Milestones & Bulk Worker Search (4 cols) -->
+<div class="lg:col-span-4 flex flex-col gap-space-xl">
+<!-- Quick Escrow Milestone Management -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<h2 class="font-headline-md text-on-surface">Escrow Milestones</h2>
+<span class="text-label-sm text-primary font-label-sm cursor-pointer hover:underline">View All Ledger</span>
+</div>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Instant milestone release &amp; compliance audit triggers.</p>
+<div class="flex flex-col gap-3">
+<!-- Milestone 1 -->
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-on-surface">Foundation Pour &amp; Inspection</span>
+<span class="text-label-sm text-secondary font-bold">$48,000</span>
+</div>
+<div class="text-body-sm text-outline mb-3">Site Alpha • Subcontractor: Titan Concrete</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden mb-3">
+<div class="bg-secondary h-full w-full"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm text-secondary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">check_circle</span> Milestone Verified</span>
+<button class="bg-primary text-on-primary px-3 py-1 rounded text-label-sm font-label-sm hover:bg-primary/90">Release Funds</button>
+</div>
+</div>
+<!-- Milestone 2 -->
+<div class="p-3 bg-surface-container-low rounded-lg">
+<div class="flex justify-between items-center mb-1">
+<span class="font-label-md text-on-surface">Rough-In Electrical Inspection</span>
+<span class="text-label-sm text-on-surface font-bold">$34,500</span>
+</div>
+<div class="text-body-sm text-outline mb-3">Tower B • Subcontractor: VoltEdge Inc.</div>
+<div class="w-full bg-surface-container-highest h-2 rounded-full overflow-hidden mb-3">
+<div class="bg-primary h-full w-3/4"></div>
+</div>
+<div class="flex items-center justify-between">
+<span class="text-body-sm text-tertiary flex items-center gap-1"><span class="material-symbols-outlined text-[14px]">pending</span> Pending OSHA Signoff</span>
+<button class="bg-surface-container text-on-surface px-3 py-1 rounded text-label-sm font-label-sm hover:bg-surface-container-high">Inspect</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Bulk Worker Search & License Verification -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<h2 class="font-headline-md text-on-surface mb-2">Instant Worker Search</h2>
+<p class="text-body-sm text-on-surface-variant mb-space-md">Query pre-vetted contractors by license and certification.</p>
+<div class="flex flex-col gap-3">
+<div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-2">
+<span class="material-symbols-outlined text-outline text-[20px] mr-2">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Skill, license #, or trade..." type="text" value="Master Electrician"/>
+</div>
+<div class="flex flex-wrap gap-2 pt-1">
+<span class="bg-primary-container text-on-primary-container text-label-sm px-2.5 py-1 rounded-full font-label-sm flex items-center gap-1">OSHA-30 <span class="material-symbols-outlined text-[14px]">close</span></span>
+<span class="bg-primary-container text-on-primary-container text-label-sm px-2.5 py-1 rounded-full font-label-sm flex items-center gap-1">Texas State License <span class="material-symbols-outlined text-[14px]">close</span></span>
+<span class="bg-surface-container text-on-surface text-label-sm px-2.5 py-1 rounded-full font-label-sm">+ Add Filter</span>
+</div>
+<!-- Quick Results Preview -->
+<div class="mt-2 flex flex-col gap-2">
+<div class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary text-label-sm">
+                  JD
+                </div>
+<div>
+<div class="font-label-md text-on-surface">James Dalton</div>
+<div class="text-body-sm text-outline">Master Electrician • 12 yrs exp</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;" title="Verified Credentials">verified</span>
+</div>
+<div class="flex items-center justify-between p-2.5 bg-surface-container-low rounded-lg">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center font-bold text-primary text-label-sm">
+                  SR
+                </div>
+<div>
+<div class="font-label-md text-on-surface">Sarah Ramirez</div>
+<div class="text-body-sm text-outline">Commercial HVAC Lead • 9 yrs exp</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings: 'FILL' 1;" title="Verified Credentials">verified</span>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-3 rounded-lg font-label-md hover:bg-primary/90 transition-all mt-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">group_add</span> Launch Bulk Hire Wizard
+          </button>
+</div>
+</div>
+</div>
+</div>
+</div></main></body></html>

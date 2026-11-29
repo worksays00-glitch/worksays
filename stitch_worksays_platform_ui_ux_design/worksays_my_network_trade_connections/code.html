@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed-deutsch": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="relative flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network-trade-connections" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span><span class="absolute top-3 right-0 bg-error text-on-error text-[10px] font-bold px-1.5 py-0.2 rounded-full min-w-[16px] text-center">3</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1280px] mx-auto w-full px-space-md lg:px-space-xl py-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Left Sidebar: Network Management -->
+<div class="lg:col-span-3 flex flex-col gap-space-md">
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<h2 class="font-headline-sm text-on-surface mb-space-md">Manage my network</h2>
+<nav class="flex flex-col gap-space-xs">
+<a class="flex items-center justify-between py-2 px-space-sm rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors font-label-md" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">group</span>
+<span>Connections</span>
+</div>
+<span class="text-label-sm font-bold text-on-surface-variant">1,482</span>
+</a>
+<a class="flex items-center justify-between py-2 px-space-sm rounded-lg bg-surface-container-low text-primary font-label-md" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">how_to_reg</span>
+<span>Invitations</span>
+</div>
+<span class="bg-error text-on-error text-label-sm px-2 py-0.5 rounded-full font-bold">3</span>
+</a>
+<a class="flex items-center justify-between py-2 px-space-sm rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors font-label-md" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">diversity_3</span>
+<span>Trade Groups</span>
+</div>
+<span class="text-label-sm text-outline">12</span>
+</a>
+<a class="flex items-center justify-between py-2 px-space-sm rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors font-label-md" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">event</span>
+<span>Events</span>
+</div>
+<span class="text-label-sm text-outline">4</span>
+</a>
+<a class="flex items-center justify-between py-2 px-space-sm rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors font-label-md" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">storefront</span>
+<span>Trade Pages</span>
+</div>
+</a>
+<a class="flex items-center justify-between py-2 px-space-sm rounded-lg hover:bg-surface-container-low text-on-surface-variant hover:text-on-surface transition-colors font-label-md" href="#">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-outline">tag</span>
+<span>Hashtags</span>
+</div>
+</a>
+</nav>
+</div>
+<!-- Promotional Banner Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm relative overflow-hidden">
+<div class="absolute top-0 right-0 w-24 h-24 bg-primary-fixed/20 rounded-full blur-xl pointer-events-none"></div>
+<span class="text-label-sm uppercase tracking-wider text-outline mb-1 block">WorkSays Premium</span>
+<h3 class="font-headline-sm text-on-surface mb-space-sm">Unlock Trade Leads &amp; Verification</h3>
+<p class="text-body-sm text-on-surface-variant mb-space-md">See who viewed your license credentials and connect directly with enterprise contractors.</p>
+<button class="w-full bg-primary-container text-on-primary-container font-label-md py-2 px-space-md rounded-lg hover:opacity-90 transition-opacity text-center flex items-center justify-center gap-space-xs">
+<span>Try Free for 30 Days</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Main Content Area -->
+<div class="lg:col-span-6 flex flex-col gap-space-lg">
+<!-- Invitations Section -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-on-surface flex items-center gap-space-sm">
+<span>Pending Invitations</span>
+<span class="bg-primary/10 text-primary text-label-sm px-2 py-0.5 rounded-full">3 pending</span>
+</h2>
+<a class="text-primary font-label-md hover:underline" href="#">See all</a>
+</div>
+<div class="flex flex-col gap-space-md">
+<!-- Invite 1 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of Marcus Vance, a confident middle-aged master electrician with safety glasses around his neck, smiling warmly against a bright industrial jobsite background." src="https://lh3.googleusercontent.com/aida-public/AB6AXuApWXL7FP_MZ1IkUipxdK_ve00RcO2LIiEi6rcFCt5je8i3dsSQ-qI_0-iZbBANJxd_F3W6MtUc9Hv83liGx7vK__UWr9LmJhJZM2IiFa0ICLI_Pc0F-4NVtx-qQNLrTH2osdYEV8LrLYY4ypZszLS9NUkW_jj7XOEDXC9t3nnFUtK-yeouvE0a7b0aXECjAAmCquzVtKAskuKhAE6V5uCTFOFXo5Qn36P0jyzBu_Q"/>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h4 class="font-label-md text-on-surface font-bold">Marcus Vance</h4>
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">verified</span> Verified
+                  </span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Master Electrician at VoltCorp Industrial Systems</p>
+<p class="text-body-sm text-outline mt-0.5">12 mutual connections • OSHA-30 Certified</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md transition-colors">Ignore</button>
+<button class="px-space-md py-1.5 rounded-full bg-[#0A66C2] text-on-primary font-label-md hover:opacity-90 transition-opacity">Accept</button>
+</div>
+</div>
+<!-- Invite 2 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional portrait of Sarah Jenkins, an HVAC Lead technician wearing a navy blue work polo and holding a digital diagnostic tablet, standing outdoors near a commercial rooftop unit." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOTFYTvnOEqKiIqw31ojx9AVejfmX20WWbHGd3hLzFUMYDS3UWi59K55ZX7MN6ft1OjR4XXoRcj6EhMBUXewZqFZcjf6vLmujz2ayUCNlP6KCk8M-Z0iDom9HqYpVzo2EHwBPq4ewyRUex7J-QTsiS1b7ijcR2lWA5GMUJ17k_XAGEH4BRjgB8K2gMblq57wRgw-pwyMFAs89DhNA_gsEWJWMHH7vAtH-CCuSCr3g"/>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h4 class="font-label-md text-on-surface font-bold">Sarah Jenkins</h4>
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">verified</span> Verified
+                  </span>
+</div>
+<p class="text-body-sm text-on-surface-variant">HVAC Lead &amp; Mechanical Systems Specialist</p>
+<p class="text-body-sm text-outline mt-0.5">5 mutual connections • State EPA Universal</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md transition-colors">Ignore</button>
+<button class="px-space-md py-1.5 rounded-full bg-[#0A66C2] text-on-primary font-label-md hover:opacity-90 transition-opacity">Accept</button>
+</div>
+</div>
+<!-- Invite 3 -->
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-14 h-14 rounded-full bg-surface-container-highest overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Professional headshot of David O'Connor, a veteran commercial plumber with tool belt straps visible, smiling against a clean grey studio backdrop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN4fltZinJbTlLbbP62HlyGV-t-xweJrg9sGoXHlct6UuM0YadhqlpEWJDen3WOndCS2NN-qw_KeHFEaN_UBZltz0-JyGMKNUxyWlh50DyDr6Vj7zENlLpj2SeCadGE3w3FuFiJpSp5C6gciqLZlH8OrIe8VhpY0KunHoL1MRvMST6fZ6-O5UKV4acEj2Y8wH3JJR56pE8qE_tsvGPVk_jlYhyAH7WSid8N10NBRw"/>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h4 class="font-label-md text-on-surface font-bold">David O'Connor</h4>
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold flex items-center gap-0.5">
+<span class="material-symbols-outlined text-[12px]">verified</span> Verified
+                  </span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Commercial Plumber &amp; Pipefitter Foreman</p>
+<p class="text-body-sm text-outline mt-0.5">8 mutual connections • Master Plumber License</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="px-space-md py-1.5 rounded-full border border-outline-variant text-on-surface-variant hover:bg-surface-container font-label-md transition-colors">Ignore</button>
+<button class="px-space-md py-1.5 rounded-full bg-[#0A66C2] text-on-primary font-label-md hover:opacity-90 transition-opacity">Accept</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Manage My Connections Section -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-on-surface">Manage My Connections</h2>
+<span class="text-label-sm text-outline font-bold">1,482 Total</span>
+</div>
+<!-- Search and Filters -->
+<div class="flex flex-col gap-space-md mb-space-lg">
+<div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-2">
+<span class="material-symbols-outlined text-outline mr-space-xs">search</span>
+<input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search by name, trade, or certification..." type="text"/>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-3 py-1 rounded-full bg-primary text-on-primary text-label-sm font-bold">All Trades</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm font-medium transition-colors">Electrical</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm font-medium transition-colors">HVAC</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm font-medium transition-colors">Plumbing</button>
+<button class="px-3 py-1 rounded-full bg-surface-container-low text-on-surface-variant hover:bg-surface-container text-label-sm font-medium transition-colors">Construction</button>
+</div>
+</div>
+<!-- Active Connections List -->
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Friendly portrait of Elena Rostova, a certified structural welder wearing protective gear and smiling in a modern fabrication shop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYyYUg4zzYgBnkrurr-5vbbEaYlRZ_Uqk3HdFIl2x7arQGcaT1B4HgCwNDgDgUX5OsvUiMjoFAPPUbPJ0z4AbLVdnugP8vSNaRHb-U5Jd8CmZUJrbFSgxNxztufMqLw466QW-uydM-kC1Is1naF_2q4DrZglIpQmZaXBsz7b3FBRsoIFhZBzJ7ZVkgzWeLN64DgmSl8-UBy5kunZ5JrcpukO5tlPRCm7KfsFzYolA"/>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h4 class="font-label-md text-on-surface font-bold">Elena Rostova</h4>
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold">AWS Certified</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Lead Structural Welder at Apex Steel</p>
+<p class="text-body-sm text-outline mt-0.5">Connected 2 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="Message">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="More options">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+<div class="flex items-center justify-between p-space-sm rounded-lg hover:bg-surface-container-low transition-colors">
+<div class="flex items-center gap-space-md">
+<div class="w-12 h-12 rounded-full bg-surface-container-highest overflow-hidden relative flex-shrink-0">
+<img class="w-full h-full object-cover" data-alt="Portrait of Thomas Miller, a licensed general contractor wearing a hard hat and high-visibility vest on a sunny residential building site." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIa_yFBTUmS4YRP_XJHDnXRqBwKxbOLSW2-tJ-nF6UkZnRY5ePbFLEIgCGv4ToSJTi8grEtbX9vjPzMee-OdzFcWZ4I4M7cYl92hoc25CpOXfxW10Gf0BGezmHImaeEWwuNuFX5RTlo3jpyriJx1goahwmPGp_bvU_BovxYcs5dYPiEII1XZqFM2NUu_h819qs-NJWjJHcw5JCuUFK3jx5Bj4a-TkUQMAtlDFKtts"/>
+</div>
+<div>
+<div class="flex items-center gap-space-xs">
+<h4 class="font-label-md text-on-surface font-bold">Thomas Miller</h4>
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold">General Contractor</span>
+</div>
+<p class="text-body-sm text-on-surface-variant">Owner, Miller Construction &amp; Design</p>
+<p class="text-body-sm text-outline mt-0.5">Connected 1 week ago</p>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<button class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="Message">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+</button>
+<button class="p-2 rounded-full hover:bg-surface-container text-on-surface-variant transition-colors" title="More options">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Trade Groups & Local Chapters -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<div class="flex items-center justify-between mb-space-md">
+<h2 class="font-headline-sm text-on-surface">Trade Groups &amp; Local Chapters</h2>
+<a class="text-primary font-label-md hover:underline" href="#">Explore all</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-md">
+<!-- Group 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between">
+<div>
+<div class="w-full h-24 rounded-lg bg-cover bg-center mb-space-md relative overflow-hidden" data-alt="A brightly lit industrial workshop filled with electrical panels, conduit pipes, and technicians collaborating around blueprints." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjFvcueIUfLh2nRXl4XKb4v2NE1pfxlRpkJXI7g3Yo0IdoFdEekt5dznsSkFTfI0kIBl4E9NYXjCe1up2zvGVVCU4LFv8YJjvqS-iY1vHdR4MsoT2IWN8Ar6XrG1C7Q3He8_ak15LyQaEIEn50d6g_GJcLSenZNjY0GsCQLiujzNvCqJ9Prv9Ysnkt4utSN5MmR4mGgEEkJ4c4zZOyWh4KgpSF9LMKASUMSoGNr34')">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-space-sm">
+<span class="text-on-secondary text-label-sm font-bold">Electrical Guild</span>
+</div>
+</div>
+<h3 class="font-label-md text-on-surface font-bold">Midwest Master Electricians Guild</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Professional network for licensed electricians sharing NEC code updates and commercial contracts.</p>
+</div>
+<div class="flex items-center justify-between mt-space-md pt-space-sm border-t border-outline-variant/30">
+<span class="text-label-sm text-outline">4.2k members</span>
+<button class="px-space-md py-1 rounded-full bg-[#0A66C2] text-on-primary font-label-md hover:opacity-90 transition-opacity">Join</button>
+</div>
+</div>
+<!-- Group 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col justify-between">
+<div>
+<div class="w-full h-24 rounded-lg bg-cover bg-center mb-space-md relative overflow-hidden" data-alt="Modern commercial skyline at sunset with a crane working on a high-rise tower, representing commercial construction professionals." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAUlEZ7H1OMRi9jvbK64RKtYQSkonAO2A9puOPgVFi3BLRSt2rLDhkYLRw1-VmOYZhD7K8gDG_xH-ZYvPzwVxgaLD7RkHPIRyEuV-SoFtXkzrJQXANb8sW40Dvx56-5qLKGpY-mLTuJydDLZdWrWM5klr8GxOdqbmOE28FIpVAXa6H-9Ch4WlLtFqMgyh5zAnGPgu9LUZwVQvHr20H1Sn04R5R2bcdTIcXTYYFRE3M')">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-space-sm">
+<span class="text-on-secondary text-label-sm font-bold">Construction Forum</span>
+</div>
+</div>
+<h3 class="font-label-md text-on-surface font-bold">Austin Commercial Contractors Forum</h3>
+<p class="text-body-sm text-on-surface-variant mt-1">Local builders, project managers, and trade subcontractors connecting on large-scale builds.</p>
+</div>
+<div class="flex items-center justify-between mt-space-md pt-space-sm border-t border-outline-variant/30">
+<span class="text-label-sm text-outline">8.9k members</span>
+<button class="px-space-md py-1 rounded-full bg-[#0A66C2] text-on-primary font-label-md hover:opacity-90 transition-opacity">Join</button>
+</div>
+</div>
+</div>
+</div>
+<!-- People You May Know in Your Area -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<h2 class="font-headline-sm text-on-surface mb-space-md">People You May Know in Your Area</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Person 1 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center text-center justify-between">
+<div class="flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-highest overflow-hidden mb-space-sm relative">
+<img class="w-full h-full object-cover" data-alt="Portrait of Carlos Mendez, a professional HVAC specialist smiling in front of industrial cooling equipment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnQOa80V66qr0eN0v34efvDaH7jkYw3ku-jJVThULDPO9wukeY1HTfZUk3uLSEEkqmQzhrMMuuNQGdJ9-xt2I7XjzUb9GmOdEbeOPmoQ957dFQJLZgaOfyRHqqsVYBJo6zFyv8m1pRt-Tq34W4oQHslVDwOUMF7iK6XM24hz08RNg1hsOp8Y_qcbqda9Y7jpOg_O28DLi-jJgA-yHzTw8-AMu9m8h3HxFmU58d60Q"/>
+</div>
+<h4 class="font-label-md text-on-surface font-bold">Carlos Mendez</h4>
+<p class="text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">HVAC Technician at ClimateControl Pros</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold">OSHA-30</span>
+</div>
+<p class="text-body-sm text-outline mt-2">3 mutual connections</p>
+</div>
+<button class="w-full mt-space-md py-1.5 rounded-full border border-[#0A66C2] text-[#0A66C2] hover:bg-primary-fixed/20 font-label-md transition-colors flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Connect</span>
+</button>
+</div>
+<!-- Person 2 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center text-center justify-between">
+<div class="flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-highest overflow-hidden mb-space-sm relative">
+<img class="w-full h-full object-cover" data-alt="Portrait of Jessica Taylor, a structural engineer wearing a yellow hard hat and high-visibility vest." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYXbP6Hc8oZYRCc1Meqn1XfZQIYAh36uKPXSzyKTwjPs7afd-pstMZphSBHXMqow3Po680sObbdtvH7e7hEmZ4ILS7FL0kLc8TlN5S42ORAK5vsmhx9iemMRhs6bceoeCJ0rP2UdONxqE0SlU1HiGtTENwXBtCZqHcKnGbkDdSVkYdgY3qke_nRqPfbxcqr7CiwHBuyToWt0yh2R3qlld7a-T7Jhhm5XSTG_kvWAs"/>
+</div>
+<h4 class="font-label-md text-on-surface font-bold">Jessica Taylor</h4>
+<p class="text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">Structural Engineer at BuildSafe Engineering</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold">PE Licensed</span>
+</div>
+<p class="text-body-sm text-outline mt-2">7 mutual connections</p>
+</div>
+<button class="w-full mt-space-md py-1.5 rounded-full border border-[#0A66C2] text-[#0A66C2] hover:bg-primary-fixed/20 font-label-md transition-colors flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Connect</span>
+</button>
+</div>
+<!-- Person 3 -->
+<div class="bg-surface-container-low rounded-xl p-space-md flex flex-col items-center text-center justify-between">
+<div class="flex flex-col items-center">
+<div class="w-20 h-20 rounded-full bg-surface-container-highest overflow-hidden mb-space-sm relative">
+<img class="w-full h-full object-cover" data-alt="Portrait of Robert Fox, a master carpenter holding a framing square in a wood workshop." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxG8yCibOEMWcd9uK2FSUE_9cSzutSHjKqFYylpD_frlYccfJSQaww4SZFKIYpjyDhp9GZ8DDd7eXZNp7pmJHA6mjH8Otm0B-x0pZtPjDBbZHcPzWoTKCGfMT1G-d-asfjNpeWoRyfM9LN5G9VNxmABg1SU62rxeiB2Yt83xEO_Fc9xQkv1KQai2KIkk4cF7fMgqdQifPKQR0w22Yx5X5B-W20OC6IvPkc3uF5MmU"/>
+</div>
+<h4 class="font-label-md text-on-surface font-bold">Robert Fox</h4>
+<p class="text-body-sm text-on-surface-variant mt-0.5 line-clamp-2">Master Carpenter &amp; Finish Specialist</p>
+<div class="flex items-center gap-1 mt-1">
+<span class="bg-[#057642] text-on-secondary text-[10px] px-1.5 py-0.2 rounded font-bold">Verified</span>
+</div>
+<p class="text-body-sm text-outline mt-2">2 mutual connections</p>
+</div>
+<button class="w-full mt-space-md py-1.5 rounded-full border border-[#0A66C2] text-[#0A66C2] hover:bg-primary-fixed/20 font-label-md transition-colors flex items-center justify-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">person_add</span>
+<span>Connect</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Sidebar: Network Insights & Tips -->
+<div class="lg:col-span-3 flex flex-col gap-space-md">
+<!-- Network Insights Card -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<h3 class="font-headline-sm text-on-surface mb-space-md flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">trending_up</span>
+<span>Network Insights</span>
+</h3>
+<div class="flex flex-col gap-space-md">
+<div>
+<div class="flex justify-between items-center mb-1">
+<span class="text-body-sm text-on-surface-variant">Weekly Connection Growth</span>
+<span class="text-label-sm font-bold text-[#057642]">+24%</span>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 75%;"></div>
+</div>
+</div>
+<div class="bg-surface-container-low p-space-sm rounded-lg">
+<span class="text-label-sm font-bold text-on-surface block mb-1">Profile Visibility</span>
+<p class="text-body-sm text-on-surface-variant">Your verified license badges increased profile views by <strong>3.4x</strong> this month among general contractors.</p>
+</div>
+</div>
+</div>
+<!-- Trade Networking Tips -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm">
+<h3 class="font-headline-sm text-on-surface mb-space-md flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-primary">lightbulb</span>
+<span>Networking Tips</span>
+</h3>
+<div class="flex flex-col gap-space-md">
+<div class="flex gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0 mt-0.5">verified</span>
+<div>
+<h4 class="font-label-md text-on-surface font-bold">Verify Your Certifications</h4>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Tradespeople with verified OSHA and state licenses get 4x more connection requests.</p>
+</div>
+</div>
+<div class="flex gap-space-sm">
+<span class="material-symbols-outlined text-primary text-[20px] flex-shrink-0 mt-0.5">group_add</span>
+<div>
+<h4 class="font-label-md text-on-surface font-bold">Join Local Guilds</h4>
+<p class="text-body-sm text-on-surface-variant mt-0.5">Engage in regional trade forums to discover upcoming commercial projects early.</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Links -->
+<div class="px-space-sm text-center">
+<div class="flex flex-wrap justify-center gap-x-space-md gap-y-1 text-label-sm text-outline mb-space-sm">
+<a class="hover:underline" href="#">About</a>
+<a class="hover:underline" href="#">Accessibility</a>
+<a class="hover:underline" href="#">Help Center</a>
+<a class="hover:underline" href="#">Privacy &amp; Terms</a>
+<a class="hover:underline" href="#">Ad Choices</a>
+</div>
+<p class="text-body-sm text-outline">WorkSays Corporation © 2025</p>
+</div>
+</div>
+</div>
+</div></main></body></html>

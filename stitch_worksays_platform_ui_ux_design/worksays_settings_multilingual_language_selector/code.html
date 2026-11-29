@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-fixed": "#97f7b6", "on-surface": "#191c21", "outline": "#727783", "on-error-container": "#93000a", "on-tertiary-fixed": "#331200", "text-muted": "#707070", "on-secondary": "#ffffff", "on-error": "#ffffff", "surface-container-highest": "#e1e2ea", "on-primary": "#ffffff", "on-secondary-fixed": "#00210e", "outline-variant": "#c1c6d4", "on-surface-variant": "#414752", "surface": "#f9f9ff", "inverse-on-surface": "#eff0f9", "on-primary-container": "#dbe6ff", "tertiary-fixed-dim": "#ffb68e", "on-tertiary-container": "#ffe0d1", "surface-container-lowest": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#007440", "error": "#ba1a1a", "background": "#f9f9ff", "surface-container-low": "#f2f3fb", "on-background": "#191c21", "secondary": "#006d3c", "inverse-surface": "#2e3037", "secondary-fixed-dim": "#7cda9b", "tertiary-container": "#a94b00", "on-secondary-fixed-variant": "#00522c", "primary-fixed-dim": "#a8c8ff", "tertiary": "#833900", "inverse-primary": "#a8c8ff", "surface-tint": "#005eb5", "surface-dim": "#d8dae2", "primary-fixed": "#d6e3ff", "surface-bright": "#f9f9ff", "tertiary-fixed": "#ffdbca", "on-primary-fixed-variant": "#00468a", "surface-variant": "#e1e2ea", "text-main": "#000000", "surface-bg": "#F3F2EF", "on-tertiary-fixed-variant": "#773300", "on-primary-fixed": "#001b3d", "surface-container": "#ecedf6", "secondary-container": "#97f7b6", "surface-container-high": "#e6e8f0", "on-tertiary": "#ffffff", "primary": "#004e99", "primary-container": "#0a66c2" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "margin": "1.5rem", "space-xl": "2rem", "space-lg": "1.5rem", "gutter": "1rem", "space-md": "1rem", "space-sm": "0.5rem", "space-xs": "0.25rem" }, "fontFamily": { "body-lg": [ "Inter" ], "label-sm": [ "Inter" ], "body-md": [ "Inter" ], "headline-md": [ "Inter" ], "headline-sm": [ "Inter" ], "label-md": [ "Inter" ], "headline-lg": [ "Inter" ], "body-sm": [ "Inter" ] }, "fontSize": { "body-lg": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "label-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "500" } ], "body-md": [ "14px", { "lineHeight": "20px", "fontWeight": "400" } ], "headline-md": [ "24px", { "lineHeight": "32px", "fontWeight": "600" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "500" } ], "label-md": [ "14px", { "lineHeight": "20px", "fontWeight": "500" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "fontWeight": "600" } ], "body-sm": [ "12px", { "lineHeight": "16px", "fontWeight": "400" } ] } } } }</script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/></head><body class="bg-surface-bg font-body-md text-on-surface"><header class="fixed top-0 left-0 right-0 h-16 bg-surface-container-lowest shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-50 flex items-center justify-between px-space-xl"><div class="flex items-center gap-space-md"><img alt="WorkSays Logo" class="h-8 w-auto object-contain" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBWEQ8dvKhtiKR9hUezL_mkgN2-DF5Zbew6kgJIANY596ITJ4bUWN75pynSqIBfjRdD8Pj_RR9HxCx07fBMQMJLwbd0ocqvUrS2meN5uRN0kAC8ZQLOpu9DR9rTGFjc8CThPuBjBKj-PnYJ66OG_FBhQiAThJ-Fn2tKyrBx4ULghiiYNHgirb9CzJUo-vNH9Nz1OusiW9MvlQaKZYg73wUVGvOyDoBZvODasSTU6Zg"/><div class="relative flex items-center bg-surface-container-low rounded-lg px-space-sm py-1.5 w-72"><span class="material-symbols-outlined text-outline text-[20px] mr-space-xs">search</span><input class="bg-transparent border-none outline-none text-body-md text-on-surface w-full placeholder:text-outline" placeholder="Search workers, jobs..." type="text"/></div></div><nav class="hidden lg:flex items-center h-full gap-space-lg" data-active-classes="border-b-2 border-on-surface font-bold text-on-surface"><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="home-feed" href="#"><span class="material-symbols-outlined text-[24px]">home</span><span class="text-label-sm mt-0.5">Home</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="my-network" href="#"><span class="material-symbols-outlined text-[24px]">group</span><span class="text-label-sm mt-0.5">My Network</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="jobs-portal" href="#"><span class="material-symbols-outlined text-[24px]">work</span><span class="text-label-sm mt-0.5">Jobs</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="messaging" href="#"><span class="material-symbols-outlined text-[24px]">chat</span><span class="text-label-sm mt-0.5">Messaging</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="notifications" href="#"><span class="material-symbols-outlined text-[24px]">notifications</span><span class="text-label-sm mt-0.5">Notifications</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="skilled-worker-profile" href="#"><span class="material-symbols-outlined text-[24px]">account_circle</span><span class="text-label-sm mt-0.5">Me</span></a><a class="flex flex-col items-center justify-center h-full px-space-xs text-on-surface-variant hover:text-on-surface transition-colors" data-path="settings-multilingual" href="#"><span class="material-symbols-outlined text-[24px]">settings</span><span class="text-label-sm mt-0.5">Settings</span></a></nav><div class="flex items-center gap-space-md"><div class="hidden xl:flex items-center gap-space-xs text-on-surface-variant text-label-sm border-l border-outline-variant pl-space-md"><a class="hover:text-on-surface" data-path="admin-portal" href="#">For Business</a><span class="material-symbols-outlined text-[16px]">arrow_drop_down</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface-bg min-h-screen"><div class="flex flex-col w-full bg-surface-bg min-h-screen text-on-surface">
+<div class="max-w-7xl mx-auto w-full px-space-xl py-space-xl grid grid-cols-1 lg:grid-cols-12 gap-space-xl">
+<!-- Left Settings Navigation Sidebar -->
+<aside class="lg:col-span-3 flex flex-col gap-space-xs">
+<div class="bg-surface-container-lowest rounded-xl p-space-md shadow-sm mb-space-md">
+<div class="flex items-center gap-space-md mb-space-md">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary text-headline-sm">
+            WS
+          </div>
+<div>
+<h2 class="text-headline-sm text-on-surface font-bold">WorkSays Settings</h2>
+<p class="text-body-sm text-text-muted">Manage your account preferences</p>
+</div>
+</div>
+</div>
+<nav class="bg-surface-container-lowest rounded-xl p-space-sm shadow-sm flex flex-col gap-1">
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">person</span>
+<span class="text-body-md font-medium">Personal Information</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">security</span>
+<span class="text-body-md font-medium">Login &amp; Security</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg bg-primary text-on-primary shadow-sm font-semibold transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">translate</span>
+<span class="text-body-md">Multilingual &amp; Localization</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="text-body-md font-medium">Notifications &amp; Push</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+<span class="text-body-md font-medium">Privacy &amp; Visibility</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="text-body-md font-medium">Messaging &amp; Contacts</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">dark_mode</span>
+<span class="text-body-md font-medium">Dark Mode &amp; Accessibility</span>
+</a>
+<a class="flex items-center gap-space-md px-space-md py-3 rounded-lg text-error hover:bg-error-container/20 transition-colors mt-space-md" href="#">
+<span class="material-symbols-outlined text-[20px]">download</span>
+<span class="text-body-md font-medium">Data &amp; Deactivation</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="lg:col-span-9 flex flex-col gap-space-xl">
+<!-- Header -->
+<div class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm relative overflow-hidden">
+<div class="absolute right-0 top-0 bottom-0 w-1/3 bg-gradient-to-l from-primary-fixed/20 to-transparent pointer-events-none"></div>
+<div class="flex items-center gap-space-sm mb-2 text-primary font-bold text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[16px]">globe</span>
+          Global &amp; Indian Scheduled Languages
+        </div>
+<h1 class="text-headline-lg font-bold text-on-surface mb-2">Language &amp; Regional Localization</h1>
+<p class="text-body-lg text-text-muted max-w-3xl">
+          Choose your preferred language across 22 Indian scheduled languages and global dialects, configure auto-translation, and manage regional formats.
+        </p>
+</div>
+<!-- Section 1: Primary Platform Language Selector -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-lg">
+<div>
+<h2 class="text-headline-md font-bold text-on-surface">Primary Platform Language</h2>
+<p class="text-body-md text-text-muted">Select the main display language for your WorkSays interface, feeds, and professional network.</p>
+</div>
+<div class="relative w-full md:w-72">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-outline">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full bg-surface-container-low pl-10 pr-space-md py-2.5 rounded-lg text-body-md border-none outline-none focus:ring-2 focus:ring-primary/50 text-on-surface placeholder:text-outline" placeholder="Search 35+ languages..." type="text"/>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-space-md">
+<!-- English -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all border-2 border-primary shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary text-on-primary flex items-center justify-center font-bold text-label-md">EN</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">English</span>
+<span class="block text-body-sm text-text-muted">Global Default</span>
+</div>
+</div>
+<input checked="" class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Hindi -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">हि</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">हिंदी</span>
+<span class="block text-body-sm text-text-muted">Hindi (Scheduled)</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Marathi -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">म</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">मराठी</span>
+<span class="block text-body-sm text-text-muted">Marathi</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Tamil -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">த</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">தமிழ்</span>
+<span class="block text-body-sm text-text-muted">Tamil</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Telugu -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">తె</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">తెలుగు</span>
+<span class="block text-body-sm text-text-muted">Telugu</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Bengali -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">বা</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">বাংলা</span>
+<span class="block text-body-sm text-text-muted">Bengali</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Gujarati -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">ગુ</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">ગુજરાતી</span>
+<span class="block text-body-sm text-text-muted">Gujarati</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Kannada -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">ಕ</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">ಕನ್ನಡ</span>
+<span class="block text-body-sm text-text-muted">Kannada</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Malayalam -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">മ</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">മലയാളം</span>
+<span class="block text-body-sm text-text-muted">Malayalam</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Punjabi -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center font-bold text-label-md">ਪ</div>
+<div>
+<span class="block text-body-lg font-bold text-on-surface">ਪੰਜਾਬੀ</span>
+<span class="block text-body-sm text-text-muted">Punjabi (Gurmukhi)</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Urdu (RTL) -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 text-secondary flex items-center justify-center font-bold text-label-md">ارد</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="block text-body-lg font-bold text-on-surface">اردو</span>
+<span class="bg-secondary text-on-secondary text-[10px] font-bold px-1.5 py-0.5 rounded">RTL</span>
+</div>
+<span class="block text-body-sm text-text-muted">Urdu</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+<!-- Arabic (RTL) -->
+<label class="relative flex items-center justify-between p-space-md rounded-xl bg-surface-container-low cursor-pointer hover:bg-surface-container transition-all">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 text-secondary flex items-center justify-center font-bold text-label-md">عر</div>
+<div>
+<div class="flex items-center gap-2">
+<span class="block text-body-lg font-bold text-on-surface">العربية</span>
+<span class="bg-secondary text-on-secondary text-[10px] font-bold px-1.5 py-0.5 rounded">RTL</span>
+</div>
+<span class="block text-body-sm text-text-muted">Arabic</span>
+</div>
+</div>
+<input class="w-4 h-4 text-primary accent-primary" name="platform_language" type="radio"/>
+</label>
+</div>
+</section>
+<!-- Section 2: RTL & Localization Preferences -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<h2 class="text-headline-md font-bold text-on-surface mb-2">RTL &amp; Regional Localization Preferences</h2>
+<p class="text-body-md text-text-muted mb-space-lg">Fine-tune text direction, automated translation features, voice tools, and local formatting rules.</p>
+<div class="flex flex-col gap-space-lg">
+<!-- Toggle 1 -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-start gap-space-md">
+<div class="p-2 rounded-lg bg-primary-fixed text-primary mt-1">
+<span class="material-symbols-outlined text-[24px]">swap_horiz</span>
+</div>
+<div>
+<h3 class="text-body-lg font-bold text-on-surface">Right-to-Left (RTL) Layout Support</h3>
+<p class="text-body-sm text-text-muted">Automatically mirror UI layout direction when using RTL languages like Urdu, Arabic, or Kashmiri.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Toggle 2 -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-start gap-space-md">
+<div class="p-2 rounded-lg bg-primary-fixed text-primary mt-1">
+<span class="material-symbols-outlined text-[24px]">translate</span>
+</div>
+<div>
+<h3 class="text-body-lg font-bold text-on-surface">Instant Feed Auto-Translation</h3>
+<p class="text-body-sm text-text-muted">Automatically show 'See Translation' link on posts, comments, job descriptions, and direct messages.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Voice & Dialect Preferences -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mt-space-sm">
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+<span class="text-label-sm text-text-muted uppercase font-bold tracking-wider">Voice Search Dialect</span>
+<select class="bg-surface-container-lowest border-none outline-none py-2 px-3 rounded-lg text-body-md text-on-surface font-medium cursor-pointer shadow-sm">
+<option>Indian English (en-IN)</option>
+<option>Hindi (hi-IN)</option>
+<option>Marathi (mr-IN)</option>
+<option>Tamil (ta-IN)</option>
+</select>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+<span class="text-label-sm text-text-muted uppercase font-bold tracking-wider">Currency Format</span>
+<select class="bg-surface-container-lowest border-none outline-none py-2 px-3 rounded-lg text-body-md text-on-surface font-medium cursor-pointer shadow-sm">
+<option>₹ INR (Indian Rupee)</option>
+<option>$ USD (US Dollar)</option>
+<option>€ EUR (Euro)</option>
+<option>AED (UAE Dirham)</option>
+</select>
+</div>
+<div class="p-space-md rounded-xl bg-surface-container-low flex flex-col gap-2">
+<span class="text-label-sm text-text-muted uppercase font-bold tracking-wider">Date &amp; Number Style</span>
+<select class="bg-surface-container-lowest border-none outline-none py-2 px-3 rounded-lg text-body-md text-on-surface font-medium cursor-pointer shadow-sm">
+<option>DD/MM/YYYY (Indian Standard)</option>
+<option>MM/DD/YYYY (US Standard)</option>
+<option>YYYY-MM-DD (ISO)</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Account Security & Privacy Settings -->
+<section class="bg-surface-container-lowest rounded-xl p-space-xl shadow-sm">
+<h2 class="text-headline-md font-bold text-on-surface mb-2">Account Security &amp; Verification</h2>
+<p class="text-body-md text-text-muted mb-space-lg">Protect your skilled worker profile and verified credentials with advanced security controls.</p>
+<div class="flex flex-col gap-space-md">
+<!-- Mobile Verification Card -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-secondary-fixed/30 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div>
+<div class="flex items-center gap-2">
+<h3 class="text-body-lg font-bold text-on-surface">Mobile Number Verification</h3>
+<span class="bg-secondary text-on-secondary text-label-sm px-2 py-0.5 rounded-full flex items-center gap-1">
+<span class="material-symbols-outlined text-[14px]">check</span> Verified (+91 98765 43210)
+                  </span>
+</div>
+<p class="text-body-sm text-text-muted">Required for high-priority recruiter calls and job placement alerts.</p>
+</div>
+</div>
+<button class="px-space-md py-2 rounded-lg bg-surface-container-lowest text-primary font-bold text-label-md hover:bg-surface-container transition-colors shadow-sm">
+              Change Number
+            </button>
+</div>
+<!-- 2FA Toggle Card -->
+<div class="flex items-center justify-between p-space-md rounded-xl bg-surface-container-low">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-primary-fixed text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">lock_reset</span>
+</div>
+<div>
+<h3 class="text-body-lg font-bold text-on-surface">Two-Factor Authentication (2FA)</h3>
+<p class="text-body-sm text-text-muted">Secure your account with SMS codes and Authenticator app (TOTP).</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-outline-variant peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-outline after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Profile Visibility Card -->
+<div class="flex flex-col md:flex-row md:items-center justify-between p-space-md rounded-xl bg-surface-container-low gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-surface-container-high text-on-surface flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">visibility</span>
+</div>
+<div>
+<h3 class="text-body-lg font-bold text-on-surface">Skilled Profile Visibility</h3>
+<p class="text-body-sm text-text-muted">Control who can view your verified certificates, phone number, and work portfolio.</p>
+</div>
+</div>
+<div class="flex bg-surface-container-lowest p-1 rounded-lg shadow-sm">
+<button class="px-space-md py-1.5 rounded-md bg-primary text-on-primary text-label-md font-semibold transition-all">Public</button>
+<button class="px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-label-md font-medium transition-all">Connections</button>
+<button class="px-space-md py-1.5 rounded-md text-on-surface-variant hover:text-on-surface text-label-md font-medium transition-all">Hidden</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Action Footer -->
+<div class="flex items-center justify-end gap-space-md pt-space-md pb-space-xl">
+<button class="px-space-xl py-3 rounded-xl bg-surface-container-lowest text-text-muted hover:text-on-surface font-bold text-label-md transition-colors shadow-sm">
+          Reset to Defaults
+        </button>
+<button class="px-space-xl py-3 rounded-xl bg-primary text-on-primary font-bold text-label-md hover:opacity-95 transition-all shadow-md flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[18px]">save</span>
+          Save Changes
+        </button>
+</div>
+</main>
+</div>
+</div></main></body></html>
