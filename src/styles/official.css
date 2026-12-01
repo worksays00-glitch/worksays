@@ -478,3 +478,35 @@
     padding: 13px 9px;
   }
 }
+/* Align official post actions */
+.official-actions {
+  align-items: flex-start;
+}
+
+.official-actions > .action-wrap,
+.official-actions > .share-links {
+  margin: 0;
+}
+
+.official-actions > button,
+.official-actions > .action-wrap > button,
+.official-actions > .share-links > summary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 40px;
+  margin: 0;
+  padding: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .official-actions > button,
+  .official-actions > .action-wrap > button,
+  .official-actions > .share-links > summary {
+    font-size: 13px;
+  }
+}
