@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../styles/official.css";
 @theme {
   --color-primary: #004e99;
   --color-brand: #0a66c2;
@@ -258,18 +259,6 @@ hr {
   color: var(--blue);
 }
 .brand > span > span {
-  color: var(--green);
-}
-.brand-mark {
-  font-size: 31px;
-  line-height: 1;
-  font-weight: 800;
-  letter-spacing: -4px;
-  transform: rotate(-7deg);
-  width: 28px;
-}
-.brand-mark span {
-  font-size: 22px;
   color: var(--green);
 }
 .global-search {
