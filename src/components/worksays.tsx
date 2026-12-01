@@ -68,9 +68,6 @@ export default function WorkSays({ route }: { route: string }) {
       <header className="topbar">
         <div className="header-inner">
           <Link className="brand" href="/" aria-label="WorkSays home">
-            <span className="brand-mark">
-              w<span>•</span>
-            </span>
             <span>
               Work<span>Says</span>
             </span>
