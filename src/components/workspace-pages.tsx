@@ -1,4 +1,5 @@
 "use client";
+import { OfficialFeed } from "./official-community";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -782,6 +783,7 @@ export function ProfilePage({ route }: { route: string }) {
           </div>
         </section>
         <section className="card padded">
+          <OfficialFeed repostedBy={id ?? undefined} />
           <h2>About</h2>
           <p className="preserve-lines">
             {profile.about ||

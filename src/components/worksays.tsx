@@ -45,6 +45,13 @@ import { supabase } from "@/lib/supabase";
 import { useTranslations } from "next-intl";
 import media from "@/lib/design-media.json";
 import type { Post } from "@/lib/demo";
+import {
+  OfficialPage,
+  OfficialFeed,
+  OfficialOnboarding,
+  OfficialInbox,
+} from "./official-community";
+import { ContentStudio } from "./content-studio";
 
 const nav = [
   ["", "Home", Home],
@@ -133,6 +140,8 @@ export default function WorkSays({ route }: { route: string }) {
             ["bookings", "Bookings"],
             ["settings", "Settings"],
             ["support", "Help & support"],
+            ["worksays", "Official WorkSays"],
+            ["admin/content-studio", "Content Studio"],
           ].map(([url, label]) => (
             <Link key={url} href={`/${url}`} onClick={() => setMenu(false)}>
               {label}
@@ -161,6 +170,14 @@ export default function WorkSays({ route }: { route: string }) {
             route,
           ) ? (
           <Auth mode={route} />
+        ) : route === "worksays" || route.startsWith("worksays/posts/") ? (
+          <OfficialPage
+            postId={
+              route.startsWith("worksays/posts/")
+                ? route.split("/")[2]
+                : undefined
+            }
+          />
         ) : !p.userId ? (
           <Auth mode="login" />
         ) : route === "" || route === "saved" ? (
@@ -173,6 +190,7 @@ export default function WorkSays({ route }: { route: string }) {
                     <h1>Let your work speak.</h1>
                     <p>Good work deserves to be seen.</p>
                   </div>
+                  <OfficialOnboarding />
                   <Composer />
                   <div className="feed-sort">
                     <span>Your community, your craft</span>
@@ -182,6 +200,7 @@ export default function WorkSays({ route }: { route: string }) {
               ) : (
                 <h1>Saved posts</h1>
               )}
+              <OfficialFeed saved={route === "saved"} />
               <Feed saved={route === "saved"} />
             </section>
             <RightRail />
@@ -189,11 +208,17 @@ export default function WorkSays({ route }: { route: string }) {
         ) : route === "jobs" || route === "jobs/new" ? (
           <Jobs create={route === "jobs/new"} />
         ) : route === "network" || route === "workers" ? (
-          <Network discover={route === "workers"} />
+          <>
+            <OfficialSearch />
+            <Network discover={route === "workers"} />
+          </>
         ) : route === "profile" || route.startsWith("profile/") ? (
           <ProfilePage route={route} />
         ) : route === "messages" ? (
-          <Messages />
+          <>
+            <OfficialInbox />
+            <Messages />
+          </>
         ) : route === "notifications" ? (
           <Notifications />
         ) : route === "services" ? (
@@ -204,6 +229,8 @@ export default function WorkSays({ route }: { route: string }) {
           <SettingsPage />
         ) : route === "verification" ? (
           <VerificationPage />
+        ) : route === "admin/content-studio" ? (
+          <ContentStudio />
         ) : route === "admin" ? (
           <AdminPage />
         ) : route === "employer" ? (
@@ -250,6 +277,21 @@ export default function WorkSays({ route }: { route: string }) {
     </>
   );
 }
+function OfficialSearch() {
+  const [query, setQuery] = useState("");
+  useEffect(
+    () => setQuery(new URLSearchParams(window.location.search).get("q") ?? ""),
+    [],
+  );
+  return (
+    <section className="card padded">
+      <Link href="/worksays">
+        <strong>WorkSays · Official community</strong>
+      </Link>
+      {query && <OfficialFeed search={query} />}
+    </section>
+  );
+}
 function LeftRail() {
   const { me, demo } = useWorkSays();
   return (
@@ -292,6 +334,14 @@ function LeftRail() {
       </section>
       <section className="card rail-links">
         <h3>Your workspace</h3>
+        <Link href="/worksays">
+          <ShieldCheck size={17} />
+          Official WorkSays
+        </Link>
+        <Link href="/admin/content-studio">
+          <Wrench size={17} />
+          Content Studio
+        </Link>
         <Link href="/workers">
           <Users size={17} />
           Find skilled professionals
