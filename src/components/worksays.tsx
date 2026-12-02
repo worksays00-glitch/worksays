@@ -40,7 +40,7 @@ import {
   EmployerPage,
   SupportPage,
 } from "./workspace-pages";
-import { postInput } from "@/lib/validation";
+import { MemberComposer, MemberPostMedia } from "./member-composer";
 import { supabase } from "@/lib/supabase";
 import { useTranslations } from "next-intl";
 import media from "@/lib/design-media.json";
@@ -179,7 +179,7 @@ export default function WorkSays({ route }: { route: string }) {
             }
           />
         ) : !p.userId ? (
-          <Auth mode="login" />
+          <Auth mode="login" studio={route === "admin/content-studio"} />
         ) : route === "" || route === "saved" ? (
           <div className="feed-grid">
             <LeftRail />
@@ -191,7 +191,7 @@ export default function WorkSays({ route }: { route: string }) {
                     <p>Good work deserves to be seen.</p>
                   </div>
                   <OfficialOnboarding />
-                  <Composer />
+                  <MemberComposer />
                   <div className="feed-sort">
                     <span>Your community, your craft</span>
                     <span>Latest posts</span>
@@ -464,60 +464,6 @@ function RightRail() {
     </aside>
   );
 }
-function Composer() {
-  const { me, userId, write } = useWorkSays();
-  const [body, setBody] = useState(""),
-    [visibility, setVisibility] = useState("public"),
-    [open, setOpen] = useState(false);
-  return (
-    <section className="card composer">
-      <div className="composer-top">
-        <Avatar profile={me} />
-        <textarea
-          aria-label="Write a post"
-          placeholder="Share your work, a project, or something you learned…"
-          value={body}
-          onChange={(e) => {
-            setBody(e.target.value);
-            setOpen(true);
-          }}
-          onFocus={() => setOpen(true)}
-          maxLength={5000}
-        />
-      </div>
-      <div className="composer-bottom">
-        <span>
-          <Wrench size={18} /> Let your work speak
-        </span>
-        {open && (
-          <label className="visibility-label">
-            <span className="sr-only">Post visibility</span>
-            <select
-              value={visibility}
-              onChange={(e) => setVisibility(e.target.value)}
-            >
-              <option value="public">All members</option>
-              <option value="connections">Connections</option>
-            </select>
-          </label>
-        )}
-        <Action
-          className="primary small"
-          disabled={!body.trim()}
-          onClick={async () => {
-            const value = postInput.parse({ body, visibility });
-            await write("posts", "insert", { ...value, author_id: userId });
-            setBody("");
-            setOpen(false);
-          }}
-        >
-          <Send size={16} />
-          Post
-        </Action>
-      </div>
-    </section>
-  );
-}
 function Feed({ saved }: { saved: boolean }) {
   const { data, userId } = useWorkSays();
   const [limit, setLimit] = useState(10);
@@ -605,6 +551,7 @@ function PostCard({ post, index }: { post: Post; index: number }) {
         </Action>
       </div>
       <p className="post-body">{post.body}</p>
+      <MemberPostMedia post={post} />
       {demo && post.id.endsWith("000000000200") && (
         <div className="before-after">
           <figure>
@@ -831,3 +778,4 @@ function Legal() {
     </section>
   );
 }
+
