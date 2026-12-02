@@ -1,29 +1,34 @@
-# WorkSays test report — 2026-11-30
+# WorkSays test report — 2026-12-02
 
-## Executed locally
+## Latest local checks
 
 | Check | Result |
 |---|---|
-| TypeScript `npm run typecheck` | Passed |
-| Production `npm run build` | Passed with Next.js webpack build |
-| `npm test` | 15 passed, 0 failed |
-| Playwright desktop/mobile | 12 passed, 0 failed, 28.1 seconds |
-| `npm audit --omit=dev --audit-level=moderate` | 0 reported vulnerabilities |
-| Original Stitch directory diff | Empty; original files unchanged |
-| In-app browser visual inspection | WorkSays home feed loaded; branded navigation, demo banner, profile card and composer rendered correctly at the available tablet-width viewport |
+| TypeScript | Passed |
+| Production webpack build | Passed |
+| Unit/database tests | 29 passed |
+| Desktop/mobile browser tests | 18 passing cases across final runs: 16 existing cases, then 2 corrected photo-picker cases |
+| Mobile composer screenshot | Inspected locally; controls fit viewport |
 
-Database coverage uses PostgreSQL through PGlite and executes all three migrations against mocked Supabase auth/storage infrastructure. Tests cover admin metadata escalation, profile ownership, connection-only post visibility, invitation acceptance, conversation membership and message privacy, employer/application authorization, duplicate application rejection, booking transitions, private verification objects, self-approval prevention, audit log creation, private notifications, RLS coverage, private buckets and timestamp-resistant rate limits. Unit tests cover redirects, post/job validation and upload constraints.
+The two new browser cases initially failed because an alert selector also matched the framework announcer. Scoping it to the composer resolved both failures. This was a test selector correction.
 
-Browser coverage runs Chromium at desktop and iPhone-sized viewports: posting/reactions/save, state retention across navigation, job filtering/application, demo messaging, admin/login gating, persisted Urdu/RTL preference, and horizontal overflow across seven core routes.
+PostgreSQL/PGlite tests cover ownership, private post/media visibility, unforgeable media ownership, staff roles and publishing lifecycle, closed polls, scheduling, engagement, moderation and analytics, plus core messaging, jobs, bookings and rate limits. Mock Supabase infrastructure does not certify hosted security. Browser checks cover demo interactions, responsive layout, media selection/preview/removal and preventing real uploads in demo mode.
 
-The sandboxed Turbopack build stalled and was stopped. The webpack production build succeeded; `npm run build` now uses the tested webpack path.
+## Production evidence
 
-## Not yet tested
+- GitHub upload verified against local files at 6f96c6ed16371f694073e3453ac9c72e4019e388; Vercel build status success.
+- Owner screenshot: deployment 6oWz7kqpBAVp2ws81ZHJWkaTFzbX Ready / Production / Current for https://worksays.vercel.app.
+- Direct HTTPS verification: live JavaScript contains member Photo/Video picker, private worksays-posts integration and Studio sign-in changes.
+- Owner reported successful migration007 execution. Subsequent anonymous query returned permission denied rather than missing column; no anonymous SELECT grant was added.
+- Screenshots show Content Studio administrator access, official text/image publishing and a member video post.
+- Owner confirmed Save/Share, video playback, mobile playback after refresh, and both photo/video upload checks. Item 4 is complete on this user-reported basis.
 
-- Live Supabase project migrations and provider configuration.
-- Email confirmation/delivery, password-reset delivery, Google OAuth or SMS OTP.
-- Cross-account hosted persistence, realtime delivery and signed document upload/download.
-- Vercel import, Git-triggered preview/production deployments, environment scopes and production URL.
-- All roadmap features not yet implemented, complete translation/RTL coverage, full accessibility audit and production load testing.
+## Skipped or deferred
 
-These checks require account authorization or additional implementation. This report does not certify beta readiness. GitHub branch creation and push were rejected with HTTP 403, so there is no PR or Actions run yet. The local Git commits and portable bundle preserve the tested work.
+- Scheduled publishing and non-admin cross-account access tests: owner explicitly skipped; not marked passed.
+- Reliable signup/password-reset email delivery and custom SMTP: deferred by owner until domain purchase.
+- Broader hosted cross-account security, realtime and signed verification documents remain unverified.
+- Full accessibility, translations, production load testing and unfinished roadmap features remain outside completed scope.
+
+Earlier dependency audit reported no moderate-or-higher production vulnerabilities on 2026-11-30; it was not rerun for this documentation update. The full website is not certified launch-ready solely by these tests.
+
