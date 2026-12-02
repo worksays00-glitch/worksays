@@ -1,11 +1,27 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { configured, supabase } from "@/lib/supabase";
 import { safeNext } from "@/lib/validation";
 import { Field, text, Action } from "./ui";
-export function Auth({ mode }: { mode: string }) {
+export function Auth(props: { mode: string; studio?: boolean }) {
+  return (
+    <Suspense fallback={<p>Loading sign in…</p>}>
+      <AuthForm {...props} />
+    </Suspense>
+  );
+}
+function AuthForm({
+  mode,
+  studio = false,
+}: {
+  mode: string;
+  studio?: boolean;
+}) {
+  const params = useSearchParams();
+  const studioLogin =
+    studio || safeNext(params.get("next")).startsWith("/admin/content-studio");
   const [error, setError] = useState(""),
     [notice, setNotice] = useState(""),
     [busy, setBusy] = useState(false),
@@ -25,10 +41,14 @@ export function Auth({ mode }: { mode: string }) {
             ? "Reset your password"
             : update
               ? "Choose a new password"
-              : "Welcome back to WorkSays"}
+              : studioLogin
+                ? "Content Studio sign in"
+                : "Welcome back to WorkSays"}
       </h1>
       <p className="muted">
-        Build connections. Find opportunities. Let your work speak.
+        {studioLogin
+          ? "Sign in with your authorized WorkSays account."
+          : "Build connections. Find opportunities. Let your work speak."}
       </p>
       {!configured && (
         <p className="notice">
@@ -143,65 +163,82 @@ export function Auth({ mode }: { mode: string }) {
                   : "Sign in"}
         </button>
       </form>
-      {configured && process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true" && (
-        <Action
-          className="outline full"
-          onClick={async () => {
-            const { error } = await supabase().auth.signInWithOAuth({
-              provider: "google",
-              options: {
-                redirectTo: `${window.location.origin}/auth/callback`,
-              },
-            });
-            if (error) throw error;
-          }}
-        >
-          Continue with Google
-        </Action>
-      )}
-      {configured && process.env.NEXT_PUBLIC_PHONE_AUTH_ENABLED === "true" && (
-        <form
-          className="stack"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            setError("");
-            const f = new FormData(e.currentTarget);
-            const result = phoneSent
-              ? await supabase().auth.verifyOtp({
-                  phone,
-                  token: text(f, "otp"),
-                  type: "sms",
-                })
-              : await supabase().auth.signInWithOtp({ phone });
-            if (result.error) setError(result.error.message);
-            else if (phoneSent) router.push("/");
-            else setPhoneSent(true);
-          }}
-        >
-          <label className="field">
-            Mobile number
-            <input
-              type="tel"
-              value={phone}
-              onChange={(e) => setPhone(e.target.value)}
-              placeholder="+91…"
-              required
-              disabled={phoneSent}
-            />
-          </label>
-          {phoneSent && <Field label="Verification code" name="otp" required />}
-          <button className="outline">
-            {phoneSent ? "Verify mobile" : "Send mobile code"}
-          </button>
-        </form>
-      )}
+      {!studioLogin &&
+        configured &&
+        process.env.NEXT_PUBLIC_GOOGLE_AUTH_ENABLED === "true" && (
+          <Action
+            className="outline full"
+            onClick={async () => {
+              const { error } = await supabase().auth.signInWithOAuth({
+                provider: "google",
+                options: {
+                  redirectTo: `${window.location.origin}/auth/callback`,
+                },
+              });
+              if (error) throw error;
+            }}
+          >
+            Continue with Google
+          </Action>
+        )}
+      {!studioLogin &&
+        configured &&
+        process.env.NEXT_PUBLIC_PHONE_AUTH_ENABLED === "true" && (
+          <form
+            className="stack"
+            onSubmit={async (e) => {
+              e.preventDefault();
+              setError("");
+              const f = new FormData(e.currentTarget);
+              const result = phoneSent
+                ? await supabase().auth.verifyOtp({
+                    phone,
+                    token: text(f, "otp"),
+                    type: "sms",
+                  })
+                : await supabase().auth.signInWithOtp({ phone });
+              if (result.error) setError(result.error.message);
+              else if (phoneSent) router.push("/");
+              else setPhoneSent(true);
+            }}
+          >
+            <label className="field">
+              Mobile number
+              <input
+                type="tel"
+                value={phone}
+                onChange={(e) => setPhone(e.target.value)}
+                placeholder="+91…"
+                required
+                disabled={phoneSent}
+              />
+            </label>
+            {phoneSent && (
+              <Field label="Verification code" name="otp" required />
+            )}
+            <button className="outline">
+              {phoneSent ? "Verify mobile" : "Send mobile code"}
+            </button>
+          </form>
+        )}
       <div className="auth-links">
-        <Link href={register ? "/login" : "/register"}>
-          {register ? "Already a member? Sign in" : "New here? Join WorkSays"}
+        {!studioLogin && (
+          <Link href={register ? "/login" : "/register"}>
+            {register ? "Already a member? Sign in" : "New here? Join WorkSays"}
+          </Link>
+        )}
+        <Link
+          href={
+            studioLogin
+              ? "/reset-password?next=%2Fadmin%2Fcontent-studio"
+              : "/reset-password"
+          }
+        >
+          Forgot password?
         </Link>
-        <Link href="/reset-password">Forgot password?</Link>
         <Link href="/">Explore WorkSays</Link>
       </div>
     </section>
   );
 }
+
