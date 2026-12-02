@@ -50,6 +50,7 @@ import {
   OfficialFeed,
   OfficialOnboarding,
   OfficialInbox,
+  contentRpc,
 } from "./official-community";
 import { ContentStudio } from "./content-studio";
 
@@ -65,6 +66,22 @@ export default function WorkSays({ route }: { route: string }) {
   const p = useWorkSays(),
     router = useRouter();
   const [menu, setMenu] = useState(false);
+  const [studioUser, setStudioUser] = useState<string | null>(null);
+  useEffect(() => {
+    let active = true;
+    setStudioUser(null);
+    if (p.userId && !p.demo) {
+      void contentRpc<string | null>("content_role")
+        .then((role) => {
+          if (active && role) setStudioUser(p.userId);
+        })
+        .catch(() => {});
+    }
+    return () => {
+      active = false;
+    };
+  }, [p.userId, p.demo]);
+  const canUseStudio = !!p.userId && studioUser === p.userId;
   const translateNavigation = useTranslations("navigation");
   const unread = p.data.notifications.filter((n) => !n.read_at).length;
   return (
@@ -135,13 +152,18 @@ export default function WorkSays({ route }: { route: string }) {
       {menu && (
         <nav className="mobile-drawer" aria-label="More navigation">
           {[
+            ["profile", "My profile"],
+            ["profile/edit", "Edit profile"],
+            ["notifications", "Notifications"],
             ["workers", "Find professionals"],
             ["services", "Services"],
             ["bookings", "Bookings"],
             ["settings", "Settings"],
             ["support", "Help & support"],
             ["worksays", "Official WorkSays"],
-            ["admin/content-studio", "Content Studio"],
+            ...(canUseStudio
+              ? [["admin/content-studio", "Content Studio"]]
+              : []),
           ].map(([url, label]) => (
             <Link key={url} href={`/${url}`} onClick={() => setMenu(false)}>
               {label}
@@ -182,7 +204,7 @@ export default function WorkSays({ route }: { route: string }) {
           <Auth mode="login" studio={route === "admin/content-studio"} />
         ) : route === "" || route === "saved" ? (
           <div className="feed-grid">
-            <LeftRail />
+            <LeftRail canUseStudio={canUseStudio} />
             <section className="feed-column">
               {route === "" ? (
                 <>
@@ -258,16 +280,23 @@ export default function WorkSays({ route }: { route: string }) {
         )}
       </main>
       <nav className="bottom-nav" aria-label="Mobile navigation">
-        {nav.slice(0, 5).map(([url, label, Icon]) => (
-          <Link
-            key={url}
-            href={`/${url}`}
-            className={route === url ? "active" : ""}
-          >
-            <Icon size={21} />
-            <span>{label === "My Network" ? "Network" : label}</span>
-          </Link>
-        ))}
+        {nav
+          .filter(([url]) => url !== "notifications")
+          .map(([url, label, Icon]) => (
+            <Link
+              key={url}
+              href={`/${url}`}
+              className={
+                route === url ||
+                (url === "profile" && route.startsWith("profile/"))
+                  ? "active"
+                  : ""
+              }
+            >
+              <Icon size={21} />
+              <span>{label === "My Network" ? "Network" : label}</span>
+            </Link>
+          ))}
       </nav>
       <footer className="site-footer">
         <Link href="/support">Help & support</Link>
@@ -292,7 +321,7 @@ function OfficialSearch() {
     </section>
   );
 }
-function LeftRail() {
+function LeftRail({ canUseStudio }: { canUseStudio: boolean }) {
   const { me, demo } = useWorkSays();
   return (
     <aside className="left-rail">
@@ -338,10 +367,12 @@ function LeftRail() {
           <ShieldCheck size={17} />
           Official WorkSays
         </Link>
-        <Link href="/admin/content-studio">
-          <Wrench size={17} />
-          Content Studio
-        </Link>
+        {canUseStudio && (
+          <Link href="/admin/content-studio">
+            <Wrench size={17} />
+            Content Studio
+          </Link>
+        )}
         <Link href="/workers">
           <Users size={17} />
           Find skilled professionals
