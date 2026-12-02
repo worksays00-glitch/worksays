@@ -1,9 +1,17 @@
-# Continue WorkSays in the cloud
+# WorkSays continuation — updated 2026-12-02
 
-Continue the WorkSays master development plan from the attached `worksays-fullstack-development.bundle`. This is a full Git bundle with the original Stitch files and the local development branch. Clone it into a new WorkSays-only directory, use `worksays-fullstack-development`, and set origin to https://github.com/worksays00-glitch/worksays.git . Read AGENTS.md, FEATURE_STATUS.md, TEST_REPORT.md and DEPLOYMENT.md before continuing.
+Work only on worksays00-glitch/worksays, branch worksays-fullstack-development. Read AGENTS.md, FEATURE_STATUS.md and TEST_REPORT.md. Do not merge main or force-push without approval. Do not modify BANR or unrelated accounts/projects. The older .handoff bundle predates current remote changes; fetch current source instead of treating it as current.
 
-The owner requires browser-based account authorization and will personally complete sign-in and essential approvals. Open the cloud browser at https://supabase.com/dashboard/sign-in and https://vercel.com/login as needed, using the official takeover flow. GitHub, Supabase and Vercel have different account emails; never assume one identity is shared across them. Never request passwords, OTPs or private keys in chat. The owner must choose an existing WorkSays Supabase project or create one named WorkSays. Do not alter BANR or any unrelated project.
+Live URL: https://worksays.vercel.app
+Supabase project: excizejptfctcmoqenuj (WorkSays).
+Verified source commit: 6f96c6ed16371f694073e3453ac9c72e4019e388.
+Verified production deployment: 6oWz7kqpBAVp2ws81ZHJWkaTFzbX.
 
-GitHub connector reads were authenticated as worksays00-glitch but branch creation returned 403 Resource not accessible by integration. The Windows Git credential belonged to banr07a-arch and could not push. Neither credential was changed. Obtain the correct WorkSays write authorization through the official flow; push the development branch, open a draft PR to main using docs/PR_DESCRIPTION.md, and run CI. Do not merge into main without approval.
+GitHub connector write access works after owner installed ChatGPT Codex Connector. Do not change unrelated local Git credentials. GitHub, Supabase and Vercel can have different emails. Never request passwords, OTPs or secret keys in chat. Browser control has been unavailable; do not repeatedly retry absent a changed condition. No Supabase/Vercel management connector was available at last check.
 
-The core Next.js application and Supabase migrations are implemented and tested locally, but the full product roadmap is unfinished. Live Supabase/auth/storage/realtime and Vercel setup remain untested. No hosted project or deployment has been created or changed. Never claim the application is beta-ready based solely on local tests. Continue independent remaining development while authorization is pending, then configure the selected WorkSays projects, verify hosted cross-account flows, and report the actual live URL once deployed and tested.
+Migrations001–005 were previously applied; owner reports006 and007 successful. Do not blindly reapply migrations or reset production. Migration007 adds private member post media, and the owner confirmed photo/video uploads and mobile playback. Official community and Studio are live; owner content-admin access confirmed. Studio signup link removed. Normal member posting now provides Photo/Video, preview, caption, audience selector and Post.
+
+Latest local checks: typecheck/build, 29 unit/database tests and 18 desktop/mobile browser cases passed across final runs. Production code rollout independently verified; authenticated upload/playback outcomes are owner-reported. Full hosted security audit is not complete.
+
+Recent pending-list status: production done; closed-poll migration006 owner-reported applied; content-admin access confirmed; item4 uploads/mobile/playback completed by owner confirmation; scheduling and normal-user permission tests explicitly skipped; email delivery setup deferred until owner purchases a domain; documentation now updated. Full master roadmap remains unfinished as recorded in FEATURE_STATUS.md.
+
