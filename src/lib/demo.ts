@@ -12,6 +12,8 @@ export type Profile = {
   language?: string;
 };
 export type Post = {
+  media_path?: string | null;
+  media_type?: string | null;
   id: string;
   author_id: string;
   body: string;
@@ -278,3 +280,4 @@ export function makeDemo(): Data {
     })),
   };
 }
+
