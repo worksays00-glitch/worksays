@@ -40,6 +40,15 @@ test("database ownership, private messaging, admin and booking security", async 
         "utf8",
       ),
     );
+    await db.exec(
+      await fs.readFile(
+        new URL(
+          "../supabase/migrations/202612020007_member_post_media.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
     for (const [id, name] of [
       [worker, "Worker One"],
       [employer, "Employer Two"],
@@ -84,6 +93,67 @@ test("database ownership, private messaging, admin and booking security", async 
             outsider,
             worker,
           ]),
+        );
+      },
+    );
+    await t.test(
+      "member media follows post visibility and cannot impersonate another owner",
+      async () => {
+        await as(worker);
+        const path = `${worker}/photo`;
+        await db.query(
+          "insert into storage.objects(bucket_id,name) values('worksays-posts',$1)",
+          [path],
+        );
+        await db.query(
+          "insert into public.posts(author_id,body,visibility,media_path,media_type) values($1,'Photo','connections',$2,'image/png')",
+          [worker, path],
+        );
+        await as(outsider);
+        assert.equal(
+          (
+            await rows(
+              "select * from storage.objects where bucket_id='worksays-posts'",
+            )
+          ).length,
+          0,
+        );
+        await assert.rejects(
+          db.query(
+            "insert into storage.objects(bucket_id,name) values('worksays-posts',$1)",
+            [`${worker}/forged`],
+          ),
+        );
+        await assert.rejects(
+          db.query(
+            "insert into public.posts(author_id,body,media_path,media_type) values($1,'Forged',$2,'image/png')",
+            [outsider, path],
+          ),
+        );
+        await as(worker);
+        await db.query(
+          "update public.posts set visibility='public' where media_path=$1",
+          [path],
+        );
+        await as(outsider);
+        assert.equal(
+          (
+            await rows(
+              "select * from storage.objects where bucket_id='worksays-posts'",
+            )
+          ).length,
+          1,
+        );
+        await as(worker);
+        await db.query("delete from public.posts where media_path=$1", [path]);
+        await as(outsider);
+        assert.equal(
+          (
+            await rows(
+              "select * from storage.objects where bucket_id='worksays-posts'",
+            )
+          ).length,
+          0,
         );
       },
     );
@@ -392,3 +462,4 @@ test("database ownership, private messaging, admin and booking security", async 
     await db.close();
   }
 });
+
