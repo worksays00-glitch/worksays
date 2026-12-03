@@ -82,11 +82,17 @@ function AuthForm({
                 email,
                 password,
                 options: {
-                  data: { display_name: text(f, "name") },
-                  emailRedirectTo: `${base}/auth/callback?next=/profile/edit`,
+                  data: {
+                    display_name: text(f, "name"),
+                    onboarding_required: true,
+                  },
+                  emailRedirectTo: `${base}/auth/callback?next=/onboarding`,
                 },
               });
-              if (!result.error)
+              if (!result.error && result.data.session) {
+                router.push("/onboarding");
+                router.refresh();
+              } else if (!result.error)
                 setNotice("Check your email to confirm your WorkSays account.");
             } else if (reset) {
               result = await client.auth.resetPasswordForEmail(email, {
