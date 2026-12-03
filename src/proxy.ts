@@ -21,6 +21,7 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await client.auth.getUser();
   const protectedPaths = [
+    "/onboarding",
     "/messages",
     "/notifications",
     "/profile/edit",
@@ -52,3 +53,4 @@ export const config = {
     "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|webp)$).*)",
   ],
 };
+
