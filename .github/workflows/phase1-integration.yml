@@ -1,0 +1,39 @@
+name: WorkSays isolated shared-backend test
+on:
+  push:
+    branches: [worksays-fullstack-development]
+  workflow_dispatch:
+permissions: {contents: read}
+concurrency:
+  group: worksays-integration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  shared-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm}
+      - run: npm ci
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npx --yes supabase@3.5.0 start
+      - run: node scripts/local-test-env.mjs
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg postgresql-client
+      - run: mkdir -p tests/fixtures && ffmpeg -f lavfi -i color=c=blue:s=320x240:d=3 -vf "drawtext=text='Synthetic WorkSays test':fontcolor=white:fontsize=18:x=10:y=110" -c:v libx264 -pix_fmt yuv420p tests/fixtures/phase1.mp4
+      - run: npm run build
+      - run: npx expo export --platform web --output-dir web-test
+        working-directory: apps/mobile
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config tests/integration.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase1-shared-backend-evidence
+          path: |
+            test-results-integration/
+            output/phase1-*.png
+      - if: always()
+        run: npx --yes supabase@3.5.0 stop --no-backup
+
