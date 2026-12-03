@@ -49,6 +49,18 @@ test("database ownership, private messaging, admin and booking security", async 
         "utf8",
       ),
     );
+    await db.exec(
+      await fs.readFile(
+        new URL(
+          "../supabase/migrations/202612030008_public_explore.sql",
+          import.meta.url,
+        ),
+        "utf8",
+      ),
+    );
+    await db.exec(
+      "grant usage on schema auth,storage to anon; grant select on storage.objects to anon;",
+    );
     for (const [id, name] of [
       [worker, "Worker One"],
       [employer, "Employer Two"],
@@ -147,6 +159,71 @@ test("database ownership, private messaging, admin and booking security", async 
         await as(worker);
         await db.query("delete from public.posts where media_path=$1", [path]);
         await as(outsider);
+        assert.equal(
+          (
+            await rows(
+              "select * from storage.objects where bucket_id='worksays-posts'",
+            )
+          ).length,
+          0,
+        );
+      },
+    );
+    await t.test(
+      "guests see only explicitly public posts and media, with no private table or write access",
+      async () => {
+        await as(worker);
+        const media = `${worker}/guest-photo`;
+        await db.query(
+          "insert into storage.objects(bucket_id,name) values('worksays-posts',$1)",
+          [media],
+        );
+        await db.query(
+          "insert into public.posts(author_id,body,visibility,media_path,media_type) values($1,'Explore this work','everyone',$2,'image/png')",
+          [worker, media],
+        );
+        await db.query(
+          "insert into public.posts(author_id,body,visibility) values($1,'Members only work','public')",
+          [worker],
+        );
+        await db.exec(
+          "reset role; select set_config('request.jwt.claim.sub','',false); set role anon;",
+        );
+        const feed = await rows("select * from public.explore_work()");
+        assert.equal(feed.length, 1);
+        assert.equal(feed[0].body, "Explore this work");
+        assert.equal("city" in feed[0], false);
+        assert.equal("avatar_path" in feed[0], false);
+        assert.equal(
+          (
+            await rows(
+              "select * from storage.objects where bucket_id='worksays-posts'",
+            )
+          ).length,
+          1,
+        );
+        await assert.rejects(db.exec("select * from public.profiles"));
+        await assert.rejects(db.exec("select * from public.posts"));
+        await assert.rejects(
+          db.exec(
+            "insert into public.posts(author_id,body) values('" +
+              worker +
+              "','Forged')",
+          ),
+        );
+        await assert.rejects(db.exec("select * from public.messages"));
+        await as(worker);
+        await db.query(
+          "update public.posts set visibility='connections' where media_path=$1",
+          [media],
+        );
+        await db.exec(
+          "reset role; select set_config('request.jwt.claim.sub','',false); set role anon;",
+        );
+        assert.equal(
+          (await rows("select * from public.explore_work()")).length,
+          0,
+        );
         assert.equal(
           (
             await rows(
