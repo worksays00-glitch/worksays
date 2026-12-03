@@ -46,16 +46,17 @@ test("mobile menu exposes profile editing and hides Studio from non-staff", asyn
   await expect(
     page
       .getByRole("navigation", { name: "Mobile navigation" })
-      .getByRole("link", { name: "Profile", exact: true }),
+      .getByRole("link", { name: "Me", exact: true }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Toggle menu" }).click();
   const menu = page.getByRole("navigation", { name: "More navigation" });
   await expect(
+    menu.getByRole("link", { name: "My profile", exact: true }),
+  ).toBeVisible();
+  await expect(
     menu.getByRole("link", { name: "Content Studio", exact: true }),
   ).toHaveCount(0);
-  await page.getByRole("button", {name:"Toggle menu"}).click();
-  await page.getByRole("navigation", {name:"Mobile navigation"}).getByRole("link", {name:"Profile",exact:true}).click();
-  await page.getByRole("link", {name:"Edit profile",exact:true}).click();
+  await menu.getByRole("link", { name: "Edit profile", exact: true }).click();
   await expect(page).toHaveURL(/\/profile\/edit$/);
   await expect(menu).toHaveCount(0);
   await page.goto("/");
