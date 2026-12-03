@@ -34,6 +34,13 @@ test('worker app -> contractor web -> request acceptance, media privacy and Stud
  await web.getByRole('button',{name:'Connect',exact:true}).click();
  await app.getByRole('button',{name:'Refresh',exact:true}).click();await app.getByRole('tab',{name:'Profile',exact:true}).click();
  await app.getByRole('button',{name:'Accept request',exact:true}).click();
+ await web.getByRole('button',{name:'Message',exact:true}).click();
+ await web.getByLabel('Message',{exact:true}).fill('Can we discuss the electrical work?');await web.getByRole('button',{name:'Send',exact:true}).click();
+ await expect(web.getByText('Can we discuss the electrical work?',{exact:true})).toBeVisible();
+ await app.getByRole('tab',{name:'Inbox',exact:true}).click();await app.getByRole('button',{name:'Chat with Synthetic Crew',exact:true}).click();
+ await expect(app.getByText('Can we discuss the electrical work?',{exact:true})).toBeVisible();
+ await app.getByLabel('Private message',{exact:true}).fill('Yes, please share the work details.');await app.getByRole('button',{name:'Send message',exact:true}).click();
+ await expect(web.getByText('Yes, please share the work details.',{exact:true})).toBeVisible({timeout:15000});
  // Same account works on web; same connection and clip are stored in Supabase, not UI fixtures.
  const workerClient=createClient(url,key,{auth:{persistSession:false}}),other=createClient(url,key,{auth:{persistSession:false}}),anon=createClient(url,key,{auth:{persistSession:false}});
  const login=await workerClient.auth.signInWithPassword({email:workerEmail,password});expect(login.error).toBeNull();
@@ -47,6 +54,11 @@ test('worker app -> contractor web -> request acceptance, media privacy and Stud
  await workerClient.from('posts').update({visibility:'connections'}).eq('id',posted.data.id);
  const outsider=createClient(url,key,{auth:{persistSession:false}});await outsider.auth.signUp({email:`outsider-${suffix}@example.test`,password});
  expect((await outsider.storage.from('worksays-posts').createSignedUrl(posted.data.media_path,60)).error).not.toBeNull();
+ const privateMessages=await workerClient.from('messages').select('id,conversation_id,body');expect(privateMessages.data).toHaveLength(2);
+ const cid=privateMessages.data![0].conversation_id;
+ expect((await outsider.from('messages').select('*').eq('conversation_id',cid)).data).toEqual([]);
+ expect((await outsider.from('messages').insert({conversation_id:cid,sender_id:(await outsider.auth.getUser()).data.user!.id,body:'Unauthorized intrusion'})).error).not.toBeNull();
+ expect((await anon.from('messages').select('*')).error).not.toBeNull();
  await guest.goto('http://127.0.0.1:3100/admin/content-studio');await expect(guest).toHaveURL(/login/);
  await web.goto('http://127.0.0.1:3100/admin/content-studio');await expect(web.getByRole('heading',{name:'Content staff access required'})).toBeVisible();
  // Synthetic local content administrator exercises the same server role as the existing owner.

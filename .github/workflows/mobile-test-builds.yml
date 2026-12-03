@@ -2,7 +2,7 @@ name: WorkSays native test builds
 on:
   push:
     branches: [worksays-fullstack-development]
-    paths: ['apps/mobile/**', 'packages/core/**', '.github/workflows/mobile-test-builds.yml']
+    paths: ['apps/mobile/**', 'packages/core/**', 'scripts/assert-test-backend.mjs', '.github/workflows/mobile-test-builds.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -13,8 +13,14 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.WORKSAYS_TEST_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.WORKSAYS_TEST_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_WEB_URL: ${{ vars.WORKSAYS_TEST_WEB_URL }}
     steps:
       - uses: actions/checkout@v4
+      - name: Require approved hosted backend
+        run: node scripts/assert-test-backend.mjs
       - uses: actions/setup-node@v4
         with: {node-version: '24', cache: npm, cache-dependency-path: apps/mobile/package-lock.json}
       - uses: actions/setup-java@v4
@@ -33,7 +39,7 @@ jobs:
         working-directory: apps/mobile/android
       - uses: actions/upload-artifact@v4
         with:
-          name: worksays-android-test-apk
+          name: worksays-android-connected-test-apk
           path: apps/mobile/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
       - name: Enable emulator hardware acceleration
@@ -57,13 +63,19 @@ jobs:
             adb shell uiautomator dump /sdcard/worksays-ui.xml
             adb pull /sdcard/worksays-ui.xml worksays-ui.xml
             grep -q 'Welcome to WorkSays' worksays-ui.xml
+            grep -q 'Sign in' worksays-ui.xml
             adb exec-out screencap -p > worksays-android.png
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: android-smoke-evidence, path: 'worksays-*'}
   ios-simulator:
+    needs: android
     runs-on: macos-latest
     timeout-minutes: 55
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.WORKSAYS_TEST_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.WORKSAYS_TEST_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_WEB_URL: ${{ vars.WORKSAYS_TEST_WEB_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

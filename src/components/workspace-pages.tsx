@@ -853,8 +853,7 @@ export function ProfilePage({ route }: { route: string }) {
         <section className="card padded">
           <h3>Rates & availability</h3>
           <p className="large-pay">
-            {money(profile.daily_rate)}
-            <small> / day</small>
+            {rateLabel(profile) || "Rate not added"}
           </p>
           <p>
             {profile.available
