@@ -38,6 +38,7 @@ for (const [goal, role, destination, action] of [
       page.getByRole("link", { name: action, exact: true }),
     ).toHaveAttribute("href", new RegExp(`^${destination}`));
     await page.getByRole("link", { name: "WorkSays home" }).click();
+    await page.getByText("More options", { exact: true }).click();
     await expect(
       page.getByRole("link", {
         name:
@@ -49,11 +50,21 @@ for (const [goal, role, destination, action] of [
         exact: true,
       }),
     ).toBeVisible();
-    await page.getByRole("link", {name:"Change my goal"}).click();
-    await expect(page.getByRole("button", {name:new RegExp(`^${goal}`)})).toHaveAttribute("aria-pressed","true");
-    if (role === "worker") await page.screenshot({path:`output/setup-${page.viewportSize()!.width}.png`});
-    await page.getByRole("button", {name:"Next",exact:true}).click();
-    await expect(page.getByLabel(role === "employer" ? "Company / contractor name" : "Your name", {exact:true})).toHaveValue("Setup Test");
+    await page.getByRole("link", { name: "Change my goal" }).click();
+    await expect(
+      page.getByRole("button", { name: new RegExp(`^${goal}`) }),
+    ).toHaveAttribute("aria-pressed", "true");
+    if (role === "worker")
+      await page.screenshot({
+        path: `output/setup-${page.viewportSize()!.width}.png`,
+      });
+    await page.getByRole("button", { name: "Next", exact: true }).click();
+    await expect(
+      page.getByLabel(
+        role === "employer" ? "Company / contractor name" : "Your name",
+        { exact: true },
+      ),
+    ).toHaveValue("Setup Test");
   });
 }
 test("setup validates details and restores this account draft on refresh", async ({
