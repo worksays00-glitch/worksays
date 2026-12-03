@@ -26,8 +26,6 @@ import {
 } from "lucide-react";
 import { useWorkSays } from "./platform-provider";
 import { Avatar, Action, Empty, Field, Form, text, money } from "./ui";
-import { ProfileExamples } from "./profile-examples";
-import { SimpleProfileEditor, WorkerProfile } from "./worker-profile";
 import { Auth } from "./auth";
 import { GuidedSetup, RoleHome } from "./guided-setup";
 import { PublicExplore } from "./public-explore";
@@ -61,9 +59,11 @@ import { ContentStudio } from "./content-studio";
 
 const nav = [
   ["", "Home", Home],
+  ["network", "My Network", Users],
   ["create", "Post", Plus],
   ["messages", "Messaging", MessageSquare],
-  ["profile", "Profile", UserRound],
+  ["notifications", "Notifications", Bell],
+  ["profile", "Me", UserRound],
 ] as const;
 export default function WorkSays({ route }: { route: string }) {
   const p = useWorkSays(),
@@ -140,9 +140,12 @@ export default function WorkSays({ route }: { route: string }) {
               >
                 <span className="nav-icon">
                   <Icon size={22} />
+                  {url === "notifications" && unread > 0 && (
+                    <b className="badge-count">{unread}</b>
+                  )}
                 </span>
                 <span>
-                  {label}
+                  {url === "create" ? "Post" : translateNavigation(String(i))}
                 </span>
               </Link>
             ))}
@@ -167,10 +170,13 @@ export default function WorkSays({ route }: { route: string }) {
       {menu && (
         <nav className="mobile-drawer" aria-label="More navigation">
           {[
+            ["profile", "My profile"],
+            ["profile/edit", "Edit profile"],
             ["saved", "Saved posts"],
             ["notifications", "Notifications"],
             ["settings", "Settings"],
             ["support", "Help & support"],
+            ["worksays", "Official WorkSays"],
             ...(canUseStudio
               ? [["admin/content-studio", "Content Studio"]]
               : []),
@@ -213,15 +219,11 @@ export default function WorkSays({ route }: { route: string }) {
         ) : !p.userId &&
           (route === "" || route === "workers" || route === "network") ? (
           <PublicExplore />
-        ) : route === "examples" ? (
-          <ProfileExamples />
-        ) : /^profile\/[0-9a-f-]{36}$/.test(route) ? (
-          <WorkerProfile key={route} id={route.split("/")[1]} />
         ) : !p.userId ? (
           <Auth mode="login" studio={route === "admin/content-studio"} />
         ) : route === "onboarding" || p.needsSetup ? (
           p.me ? (
-            <SimpleProfileEditor setup key={p.userId} />
+            <GuidedSetup key={p.userId} />
           ) : (
             <p role="status">Loading your profile…</p>
           )
@@ -247,7 +249,10 @@ export default function WorkSays({ route }: { route: string }) {
             )}
             <Feed saved={route === "saved"} />
             <OfficialFeed saved={route === "saved"} />
-            
+            <details className="card padded">
+              <summary>More options</summary>
+              <RoleHome />
+            </details>
           </div>
         ) : route === "jobs" || route === "jobs/new" ? (
           <Jobs create={route === "jobs/new"} />
@@ -257,7 +262,7 @@ export default function WorkSays({ route }: { route: string }) {
             <Network discover={route === "workers"} />
           </>
         ) : route === "profile" || route.startsWith("profile/") ? (
-          route === "profile/edit" ? <SimpleProfileEditor key={p.userId} /> : <WorkerProfile />
+          <ProfilePage route={route} />
         ) : route === "messages" ? (
           <>
             <OfficialInbox />
@@ -303,6 +308,7 @@ export default function WorkSays({ route }: { route: string }) {
       </main>
       <nav className="bottom-nav" aria-label="Mobile navigation">
         {nav
+          .filter(([url]) => url !== "notifications")
           .map(([url, label, Icon]) => (
             <Link
               key={url}
@@ -315,7 +321,7 @@ export default function WorkSays({ route }: { route: string }) {
               }
             >
               <Icon size={21} />
-              <span>{label}</span>
+              <span>{label === "My Network" ? "Network" : label}</span>
             </Link>
           ))}
       </nav>
