@@ -8,8 +8,6 @@ export type Profile = {
   account_type: "worker" | "employer" | "customer";
   available: boolean;
   daily_rate: number;
-  experience_years?: number | null;
-  public_profile?: boolean;
   avatar_path?: string;
   language?: string;
 };
