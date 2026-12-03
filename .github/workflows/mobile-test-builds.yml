@@ -1,0 +1,72 @@
+name: WorkSays native test builds
+on:
+  push:
+    branches: [worksays-fullstack-development]
+    paths: ['apps/mobile/**', 'packages/core/**', '.github/workflows/mobile-test-builds.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worksays-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: apps/mobile/package-lock.json}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npm run typecheck
+        working-directory: apps/mobile
+      - run: npx expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon
+        working-directory: apps/mobile/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worksays-android-test-apk
+          path: apps/mobile/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+      - name: Launch the real app in an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          script: |
+            adb install apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            adb logcat -c
+            adb shell monkey -p app.worksays.mobile 1
+            sleep 15
+            adb shell pidof app.worksays.mobile
+            adb shell uiautomator dump /sdcard/worksays-ui.xml
+            adb pull /sdcard/worksays-ui.xml worksays-ui.xml
+            grep -q 'Welcome to WorkSays' worksays-ui.xml
+            adb exec-out screencap -p > worksays-android.png
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android-smoke-evidence, path: 'worksays-*'}
+  ios-simulator:
+    runs-on: macos-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: apps/mobile/package-lock.json}
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npx expo prebuild --platform ios
+        working-directory: apps/mobile
+      - run: xcodebuild -workspace ios/WorkSaysTest.xcworkspace -scheme WorkSaysTest -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+        working-directory: apps/mobile
+      - run: ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release-iphonesimulator/WorkSaysTest.app WorkSays-simulator.zip
+        working-directory: apps/mobile
+      - uses: actions/upload-artifact@v4
+        with: {name: worksays-ios-simulator, path: apps/mobile/WorkSays-simulator.zip, if-no-files-found: error}
+

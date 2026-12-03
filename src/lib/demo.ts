@@ -8,10 +8,14 @@ export type Profile = {
   account_type: "worker" | "employer" | "customer";
   available: boolean;
   daily_rate: number;
+  experience_years?: number | null;
+  rate_amount?: number | null;
+  rate_unit?: "day" | "job";
   avatar_path?: string;
   language?: string;
 };
 export type Post = {
+  trade_tag?: string | null;
   media_path?: string | null;
   media_type?: string | null;
   id: string;

@@ -26,6 +26,7 @@ test("demo posting, reactions and saved posts work across navigation", async ({
   await page
     .getByRole("textbox", { name: "Write a post" })
     .fill("A careful installation completed safely today.");
+  await page.getByLabel("Work trade").fill("Electrician");
   await page.getByRole("button", { name: "Post", exact: true }).click();
   const post = page
     .locator("article")

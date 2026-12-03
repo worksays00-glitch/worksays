@@ -6,22 +6,23 @@ import { ImagePlus, Video, X } from "lucide-react";
 import { useWorkSays } from "./platform-provider";
 import { Action } from "./ui";
 import { supabase } from "@/lib/supabase";
-import { postInput } from "@/lib/validation";
+import { workValues, trades, validateWorkMedia } from "../../packages/core/phase1";
 import { validateMedia } from "@/lib/official";
 import type { Post } from "@/lib/demo";
 
 export function MemberComposer() {
   const router = useRouter();
-  const { userId, write, demo } = useWorkSays();
+  const { userId, write, demo, me } = useWorkSays();
   const [body, setBody] = useState("");
-  const [visibility, setVisibility] = useState("everyone");
+  const [visibility, setVisibility] = useState("public");
+  const [trade, setTrade] = useState(me?.skills[0] ?? "");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const photo = useRef<HTMLInputElement>(null),
-    video = useRef<HTMLInputElement>(null);
+    video = useRef<HTMLInputElement>(null), record = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!file) {
       setPreview("");
@@ -45,12 +46,13 @@ export function MemberComposer() {
           "image/webp",
           "video/mp4",
           "video/webm",
+          "video/quicktime",
         ].includes(selected.type)
       )
         throw new Error("Choose a JPG, PNG, WebP, MP4 or WebM file.");
-      validateMedia(
+      validateWorkMedia(
         new Uint8Array(await selected.slice(0, 64).arrayBuffer()),
-        selected.type,
+        selected.type, selected.size,
       );
       setFile(selected);
     } catch (e) {
@@ -77,6 +79,8 @@ export function MemberComposer() {
           <Video size={20} /> Video
         </button>
       </div>
+      <button className="outline" type="button" onClick={()=>record.current?.click()}>Record a work video</button>
+      <input hidden ref={record} type="file" accept="video/*" capture="environment" aria-label="Record work video" onChange={e=>{void choose(e.target.files?.[0]);e.target.value="";}}/>
       <input
         ref={photo}
         type="file"
@@ -93,7 +97,7 @@ export function MemberComposer() {
         type="file"
         hidden
         aria-label="Choose video"
-        accept="video/mp4,video/webm"
+        accept="video/mp4,video/webm,video/quicktime"
         onChange={(e) => {
           void choose(e.target.files?.[0]);
           e.target.value = "";
@@ -115,8 +119,9 @@ export function MemberComposer() {
           </button>
         </div>
       )}
+      <label className="field"><span>Trade</span><input aria-label="Work trade" list="work-trades" value={trade} maxLength={60} onChange={e=>setTrade(e.target.value)}/><datalist id="work-trades">{trades.map(t=><option key={t} value={t}/>)}</datalist></label>
       <label className="field">
-        <span>{file ? "Caption" : "Your update"}</span>
+        <span>{file ? "Caption (optional)" : "Your update"}</span>
         <textarea
           aria-label="Write a post"
           placeholder={
@@ -145,13 +150,13 @@ export function MemberComposer() {
         </label>
         <Action
           className="primary"
-          disabled={busy || !body.trim()}
+          disabled={busy || !trade.trim() || (!body.trim() && !file)}
           onClick={async () => {
             setBusy(true);
             setError("");
             setNotice("");
             try {
-              const value = postInput.parse({ body, visibility });
+              const value = workValues(body, trade, visibility);
               let path: string | null = null;
               if (file) {
                 if (demo)
@@ -192,7 +197,7 @@ export function MemberComposer() {
       </div>
       {file && !body.trim() && (
         <p className="muted">
-          Add a short caption to post your photo or video.
+          A caption is optional. Your trade will describe this work.
         </p>
       )}
       {error && (

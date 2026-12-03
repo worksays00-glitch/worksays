@@ -61,6 +61,7 @@ test("database ownership, private messaging, admin and booking security", async 
     await db.exec(
       "grant usage on schema auth,storage to anon; grant select on storage.objects to anon;",
     );
+    await db.exec(await fs.readFile(new URL("../supabase/migrations/202612030010_phase1_worker_details.sql",import.meta.url),"utf8"));
     for (const [id, name] of [
       [worker, "Worker One"],
       [employer, "Employer Two"],
@@ -81,6 +82,14 @@ test("database ownership, private messaging, admin and booking security", async 
     async function rows(sql: string, params: unknown[] = []) {
       return (await db.query(sql, params)).rows as Record<string, unknown>[];
     }
+    await t.test("phase1 details are owned and rates require units",async()=>{
+      await as(worker);
+      await rows("update public.profiles set experience_years=4,rate_amount=900,rate_unit='day' where id=$1",[worker]);
+      await assert.rejects(rows("update public.profiles set rate_unit='hour' where id=$1",[worker]));
+      await assert.rejects(rows("update public.profiles set experience_years=-1 where id=$1",[worker]));
+      await as(employer);
+      assert.equal((await rows("update public.profiles set rate_amount=1 where id=$1 returning id",[worker])).length,0);
+    });
     await t.test("signup metadata cannot grant admin privileges", async () => {
       await as(worker);
       assert.equal(

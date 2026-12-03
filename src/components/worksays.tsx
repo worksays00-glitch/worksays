@@ -27,6 +27,9 @@ import {
 import { useWorkSays } from "./platform-provider";
 import { Avatar, Action, Empty, Field, Form, text, money } from "./ui";
 import { Auth } from "./auth";
+import { Phase1Setup } from "./phase1-setup";
+import "@/styles/onboarding.css";
+import "@/styles/phase1.css";
 import { GuidedSetup, RoleHome } from "./guided-setup";
 import { PublicExplore } from "./public-explore";
 import "@/styles/social-feed.css";
@@ -223,7 +226,7 @@ export default function WorkSays({ route }: { route: string }) {
           <Auth mode="login" studio={route === "admin/content-studio"} />
         ) : route === "onboarding" || p.needsSetup ? (
           p.me ? (
-            <GuidedSetup key={p.userId} />
+            <Phase1Setup key={p.userId} />
           ) : (
             <p role="status">Loading your profile…</p>
           )
@@ -235,6 +238,7 @@ export default function WorkSays({ route }: { route: string }) {
           <div className="social-feed">
             {route === "" ? (
               <>
+                <section className="web-worker-search card padded"><h1>Find the right worker nearby</h1><p>Search by trade and area. See their work, then connect.</p><form action="/workers" className="phase-search"><input name="q" aria-label="Trade" placeholder="Trade, e.g. electrician"/><input name="area" aria-label="Area" placeholder="Area or city"/><button className="primary">Find workers</button></form></section>
                 <Link href="/create" className="card start-post">
                   <strong>Share your work</strong>
                   <span>Photo / Video +</span>
@@ -251,7 +255,7 @@ export default function WorkSays({ route }: { route: string }) {
             <OfficialFeed saved={route === "saved"} />
             <details className="card padded">
               <summary>More options</summary>
-              <RoleHome />
+              <Link href="/jobs">Jobs and hiring tools</Link>
             </details>
           </div>
         ) : route === "jobs" || route === "jobs/new" ? (

@@ -20,6 +20,7 @@ test("member photo picker previews and removes media without granting demo uploa
   });
   await expect(page.getByAltText("Selected photo preview")).toBeVisible();
   await page.getByLabel("Write a post").fill("My completed work");
+  await page.getByLabel("Work trade").fill("Electrician");
   await page.getByRole("button", { name: "Post", exact: true }).click();
   await expect(
     page.locator(".member-composer").getByRole("alert"),

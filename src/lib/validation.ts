@@ -4,6 +4,9 @@ export const postInput = z.object({
   visibility: z.enum(["public", "connections", "everyone"]).default("public"),
 });
 export const profileInput = z.object({
+  experience_years: z.number().int().min(0).max(80).nullable().optional(),
+  rate_amount: z.number().min(0).max(1000000).nullable().optional(),
+  rate_unit: z.enum(["day","job"]).optional(),
   display_name: z.string().trim().min(2).max(80),
   headline: z.string().trim().max(160),
   city: z.string().trim().max(80),

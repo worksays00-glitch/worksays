@@ -1,0 +1,30 @@
+{
+  "expo": {
+    "name": "WorkSays Test",
+    "slug": "worksays-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "app.worksays.mobile"
+    },
+    "android": {
+      "predictiveBackGestureEnabled": false,
+      "package": "app.worksays.mobile"
+    },
+    "plugins": [
+      "expo-video",
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose photos or videos of your work.",
+          "cameraPermission": "Record a short video of your work.",
+          "microphonePermission": "Record sound with your work video."
+        }
+      ]
+    ],
+    "scheme": "worksays"
+  }
+}
