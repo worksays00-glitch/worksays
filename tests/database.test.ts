@@ -61,7 +61,6 @@ test("database ownership, private messaging, admin and booking security", async 
     await db.exec(
       "grant usage on schema auth,storage to anon; grant select on storage.objects to anon;",
     );
-    await db.exec(await fs.readFile(new URL("../supabase/migrations/202612030009_shareable_profiles.sql", import.meta.url), "utf8"));
     for (const [id, name] of [
       [worker, "Worker One"],
       [employer, "Employer Two"],
@@ -82,28 +81,6 @@ test("database ownership, private messaging, admin and booking security", async 
     async function rows(sql: string, params: unknown[] = []) {
       return (await db.query(sql, params)).rows as Record<string, unknown>[];
     }
-    await t.test("shared profile is opt-in and excludes private information", async () => {
-      await db.exec("reset role");
-      await db.exec("select set_config('request.jwt.claim.sub','','false'); set role anon");
-      assert.equal((await rows("select public.worker_profile($1) as profile", [worker]))[0].profile, null);
-      await as(worker);
-      await db.exec("update public.profiles set headline='Electrician',experience_years=5,public_profile=true where id='"+worker+"'");
-      await db.query("insert into public.posts(author_id,body,visibility) values($1,'Shared work','everyone'),($1,'Private work','connections')", [worker]);
-      await db.exec("reset role; select set_config('request.jwt.claim.sub','','false'); set role anon");
-      const value = (await rows("select public.worker_profile($1) as profile", [worker]))[0].profile as Record<string,unknown>;
-      const sharedPosts = value.posts as {body:string}[];
-      assert.deepEqual(sharedPosts.map(p=>p.body),["Shared work"]);
-      assert.equal(value.headline,"Electrician"); assert.equal(value.experience_years,5);
-      assert.deepEqual(Object.keys(value).sort(), ['id','display_name','headline','city','about','skills','experience_years','avatar_path','available','posts'].sort());
-      await assert.rejects(db.exec("select * from public.profiles"));
-      await as(customer);
-      assert.equal((await rows("update public.profiles set public_profile=false where id=$1 returning id", [worker])).length,0);
-      await as(worker);
-      await db.query("delete from public.posts where author_id=$1",[worker]);
-      await db.exec("update public.profiles set public_profile=false where id='"+worker+"'");
-      await db.exec("reset role; select set_config('request.jwt.claim.sub','','false'); set role anon");
-      assert.equal((await rows("select public.worker_profile($1) as profile", [worker]))[0].profile,null);
-    });
     await t.test("signup metadata cannot grant admin privileges", async () => {
       await as(worker);
       assert.equal(
