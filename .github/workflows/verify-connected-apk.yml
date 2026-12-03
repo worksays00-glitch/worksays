@@ -2,7 +2,7 @@ name: Verify existing connected Android APK
 on:
   push:
     branches: [worksays-fullstack-development]
-    paths: ['.github/workflows/verify-connected-apk.yml']
+    paths: ['.github/workflows/verify-connected-apk.yml', 'scripts/android-connected-flow.py']
   workflow_dispatch:
 permissions:
   contents: read
@@ -29,6 +29,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
           for attempt in 1 2 3; do sdkmanager emulator && break; test "$attempt" -lt 3 || exit 1; sleep 5; done
+      - name: Generate synthetic work clip
+        run: |
+          sudo apt-get update && sudo apt-get install -y ffmpeg
+          ffmpeg -f lavfi -i color=c=blue:s=320x240:d=3 -c:v libx264 -pix_fmt yuv420p work.mp4
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
@@ -37,6 +41,8 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on
           script: |
             adb install connected-apk/app-release.apk
+            adb push work.mp4 /sdcard/Movies/work.mp4
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/work.mp4
             adb logcat -c
             adb shell monkey -p app.worksays.mobile 1
             sleep 20
@@ -48,7 +54,7 @@ jobs:
             grep -q 'Welcome to WorkSays' worksays-connected-ui.xml
             grep -q 'Sign in' worksays-connected-ui.xml
             ! grep -q 'no backend configured' worksays-connected-ui.xml
+            python3 scripts/android-connected-flow.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: connected-apk-install-evidence, path: 'worksays-connected-*', if-no-files-found: warn}
-
