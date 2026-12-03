@@ -27,6 +27,7 @@ import {
 import { useWorkSays } from "./platform-provider";
 import { Avatar, Action, Empty, Field, Form, text, money } from "./ui";
 import { Auth } from "./auth";
+import { GuidedSetup, RoleHome } from "./guided-setup";
 import {
   Jobs,
   Network,
@@ -66,6 +67,22 @@ export default function WorkSays({ route }: { route: string }) {
   const p = useWorkSays(),
     router = useRouter();
   const [menu, setMenu] = useState(false);
+  useEffect(() => {
+    if (
+      !p.loading &&
+      p.userId &&
+      p.needsSetup &&
+      ![
+        "onboarding",
+        "login",
+        "register",
+        "reset-password",
+        "update-password",
+      ].includes(route) &&
+      !route.startsWith("worksays")
+    )
+      router.replace("/onboarding");
+  }, [p.loading, p.userId, p.needsSetup, route, router]);
   const [studioUser, setStudioUser] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
@@ -202,6 +219,12 @@ export default function WorkSays({ route }: { route: string }) {
           />
         ) : !p.userId ? (
           <Auth mode="login" studio={route === "admin/content-studio"} />
+        ) : route === "onboarding" || p.needsSetup ? (
+          p.me ? (
+            <GuidedSetup key={p.userId} />
+          ) : (
+            <p role="status">Loading your profile…</p>
+          )
         ) : route === "" || route === "saved" ? (
           <div className="feed-grid">
             <LeftRail canUseStudio={canUseStudio} />
@@ -213,6 +236,7 @@ export default function WorkSays({ route }: { route: string }) {
                     <p>Good work deserves to be seen.</p>
                   </div>
                   <OfficialOnboarding />
+                  <RoleHome />
                   <MemberComposer />
                   <div className="feed-sort">
                     <span>Your community, your craft</span>
