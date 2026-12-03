@@ -21,6 +21,7 @@ export async function proxy(request: NextRequest) {
     data: { user },
   } = await client.auth.getUser();
   const protectedPaths = [
+    "/create",
     "/onboarding",
     "/messages",
     "/notifications",
