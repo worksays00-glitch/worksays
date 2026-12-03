@@ -12,8 +12,9 @@ def point(n):
 def find(label,scroll=False):
  for attempt in range(15):
   root=tree()
-  for n in root.iter('node'):
-   if label in [n.get('text'),n.get('content-desc')] and n.get('enabled')!='false':return n
+  matches=[n for n in root.iter('node') if label in [n.get('text'),n.get('content-desc')] and n.get('enabled')!='false']
+  matches.sort(key=lambda n:(n.get('class')!='android.widget.EditText',n.get('content-desc')!=label,n.get('clickable')!='true'))
+  if matches:return matches[0]
   if scroll and attempt in [2,4,6,8]:adb('shell','input','swipe','500','1800','500','700','350')
   time.sleep(1)
  raise AssertionError('Native control not found: '+label)
@@ -56,3 +57,4 @@ try:
 finally:
  Path('worksays-connected-native-flow.png').write_bytes(adb('exec-out','screencap','-p'))
  Path('worksays-connected-native-flow.xml').write_bytes(adb('shell','cat','/sdcard/flow.xml'))
+
