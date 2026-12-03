@@ -33,3 +33,5 @@ No production database change, production promotion, main merge, second owner lo
 ## Known Phase 1 limits
 
 Directory/feed currently load up to 100 accessible records; server pagination and ranking are not yet implemented. Area search is text-based, not GPS distance. Physical camera/permission behavior, iOS simulator execution, real email confirmation and live owner Studio access must not be marked passed without corresponding evidence. Build-ready iOS sources/bundles are distinct from a compiled `.app`.
+
+Final results and artifact links: see [PHASE1_VALIDATION.md](PHASE1_VALIDATION.md).
