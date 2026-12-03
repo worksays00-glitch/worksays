@@ -7,7 +7,8 @@ export function usePlatform() {
     [userId, setUserId] = useState<string | null>(null),
     [loading, setLoading] = useState(true),
     [error, setError] = useState(""),
-    [admin, setAdmin] = useState(false);
+    [admin, setAdmin] = useState(false),
+    [needsSetup, setNeedsSetup] = useState(false);
   const demo = !configured;
   const generation = useRef(0);
   const activeUser = useRef<string | null>(null);
@@ -26,6 +27,7 @@ export function usePlatform() {
         setUserId(null);
         setData(emptyData);
         setAdmin(false);
+        setNeedsSetup(false);
         return;
       }
       if (activeUser.current !== user.id) {
@@ -34,6 +36,7 @@ export function usePlatform() {
         activeUser.current = user.id;
       }
       setUserId(user.id);
+      setNeedsSetup(user.user_metadata?.onboarding_required === true);
       const tables = Object.keys(emptyData) as (keyof Data)[];
       const next = { ...emptyData };
       await Promise.all(
@@ -60,6 +63,15 @@ export function usePlatform() {
           Object.assign(next, { [table]: result.data ?? [] });
         }),
       );
+      if (!next.profiles.some((profile) => profile.id === user.id)) {
+        const own = await client
+          .from("profiles")
+          .select("*")
+          .eq("id", user.id)
+          .single();
+        if (own.error) throw own.error;
+        next.profiles = [...next.profiles, own.data];
+      }
       const permission = await client.rpc("admin_status");
       if (permission.error) throw permission.error;
       if (generation.current !== requestGeneration) return;
@@ -89,6 +101,7 @@ export function usePlatform() {
       data: { subscription },
     } = supabase().auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") {
+        setNeedsSetup(false);
         generation.current++;
         activeUser.current = null;
         setData(emptyData);
@@ -178,9 +191,11 @@ export function usePlatform() {
     loading,
     error,
     admin,
+    needsSetup,
     demo,
     refresh,
     write,
     me: data.profiles.find((p) => p.id === userId),
   };
 }
+
