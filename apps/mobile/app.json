@@ -23,7 +23,8 @@
           "cameraPermission": "Record a short video of your work.",
           "microphonePermission": "Record sound with your work video."
         }
-      ]
+      ],
+      "expo-router"
     ],
     "scheme": "worksays"
   }

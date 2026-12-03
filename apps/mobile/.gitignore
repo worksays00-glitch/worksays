@@ -44,3 +44,6 @@ web-preview/
 web-test/
 build/
 
+.env
+.env.*
+!.env.example

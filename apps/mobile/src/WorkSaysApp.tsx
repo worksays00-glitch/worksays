@@ -1,9 +1,10 @@
-import React,{useEffect,useState,useRef} from 'react';
+import React,{useEffect,useState,useRef,useCallback} from 'react';
 import {View,Text,TextInput,Pressable,ScrollView,StyleSheet,ActivityIndicator,Image,AppState,Platform,Linking} from 'react-native';
 import {SafeAreaProvider,SafeAreaView} from 'react-native-safe-area-context';
 import * as Picker from 'expo-image-picker';
 import {File} from 'expo-file-system';
 import {client,configured} from './client';
+import {router,useLocalSearchParams} from 'expo-router';
 import {Clip,WorkMedia} from './Media';
 import {demoPeople,type Person,type Work,type Connection} from './models';
 import {trades,profileValues,workValues,rateLabel,validateWorkMedia,type JoinRole} from '../../../packages/core/phase1';
@@ -11,15 +12,18 @@ import {trades,profileValues,workValues,rateLabel,validateWorkMedia,type JoinRol
 function Button({label,onPress,disabled=false,secondary=false}:{label:string;onPress:()=>void;disabled?:boolean;secondary?:boolean}){return <Pressable accessibilityRole="button" accessibilityLabel={label} disabled={disabled} onPress={onPress} style={[styles.button,secondary&&styles.outline,disabled&&{opacity:.45}]}><Text style={[styles.buttonText,secondary&&{color:'#00549c'}]}>{label}</Text></Pressable>;}
 function Input({label,value,onChange,secure=false,number=false,placeholder=''}:{label:string;value:string;onChange:(v:string)=>void;secure?:boolean;number?:boolean;placeholder?:string}){return <View style={{gap:6}}><Text style={styles.label}>{label}</Text><TextInput accessibilityLabel={label} value={value} onChangeText={onChange} style={styles.input} secureTextEntry={secure} autoCapitalize={secure||label==='Email'?'none':'sentences'} keyboardType={number?'numeric':label==='Email'?'email-address':'default'} placeholder={placeholder} maxLength={secure?128:label==='Caption (optional)'?5000:160}/></View>;}
 export default function WorkSaysApp(){
- const [user,setUser]=useState<string|null>(null),[demo,setDemo]=useState(false),[loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');
- const [screen,setScreen]=useState('work'),[signup,setSignup]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState('');
+ const [user,setUser]=useState<string|null>(null),[demo,setDemo]=useState(false),[loading,setLoading]=useState(configured),[busy,setBusy]=useState(false),[notice,setNotice]=useState(''),[error,setError]=useState('');
+ const {view}=useLocalSearchParams<{view?:string}>();
+ const screen=['work','find','post','profile','detail'].includes(view??'')?view!:'work';
+ const setScreen=(next:string)=>router.setParams({view:next});
+ const [signup,setSignup]=useState(false),[email,setEmail]=useState(''),[password,setPassword]=useState('');
  const [people,setPeople]=useState<Person[]>([]),[posts,setPosts]=useState<Work[]>([]),[connections,setConnections]=useState<Connection[]>([]),[selected,setSelected]=useState<Person|null>(null);
  const [needsSetup,setNeedsSetup]=useState(false),[role,setRole]=useState<JoinRole|null>(null),[name,setName]=useState(''),[area,setArea]=useState(''),[skills,setSkills]=useState<string[]>([]),[other,setOther]=useState(''),[years,setYears]=useState(''),[rate,setRate]=useState(''),[unit,setUnit]=useState<'day'|'job'>('day'),[available,setAvailable]=useState(true),[optional,setOptional]=useState(false);
  const [trade,setTrade]=useState(''),[caption,setCaption]=useState(''),[visibility,setVisibility]=useState('public'),[asset,setAsset]=useState<Picker.ImagePickerAsset|null>(null),[search,setSearch]=useState(''),[searchArea,setSearchArea]=useState('');
  const generation=useRef(0),activeUser=useRef<string|null>(null);
  const me=people.find(p=>p.id===user);
  async function task(action:()=>Promise<void>){if(busy)return;setBusy(true);setError('');setNotice('');try{await action();}catch(e){setError(e instanceof Error?e.message:'Could not complete this action. Please retry.');}finally{setBusy(false);}}
- async function refresh(){
+ const refresh=useCallback(async()=>{
   if(!client||demo)return;
   const request=++generation.current;
   const auth=await client.auth.getUser();if(request!==generation.current)return;if(auth.error||!auth.data.user){setUser(null);setPeople([]);setPosts([]);setConnections([]);setLoading(false);return;}
@@ -28,15 +32,14 @@ export default function WorkSaysApp(){
   if(request!==generation.current)return;
   for(const r of [p,w,c,own])if(r.error)throw new Error(r.error.message);
   setPeople([own.data,...(p.data??[]).filter(v=>v.id!==id)]);setPosts(w.data??[]);setConnections(c.data??[]);setLoading(false);
- }
+ },[demo]);
  useEffect(()=>{
-  if(!client){setLoading(false);return;}
-  void refresh().catch(e=>{setError(e.message);setLoading(false);});
-  const {data}=client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){generation.current++;activeUser.current=null;setUser(null);setPeople([]);setPosts([]);setConnections([]);setSelected(null);setPassword('');}else setTimeout(()=>void refresh().catch(e=>setError(e.message)),0);});
+  if(!client)return;
+  const {data}=client.auth.onAuthStateChange(event=>{if(event==='SIGNED_OUT'){generation.current++;activeUser.current=null;setUser(null);setPeople([]);setPosts([]);setConnections([]);setSelected(null);setPassword('');}else setTimeout(()=>void refresh().catch(e=>{setError(e.message);setLoading(false);}),0);});
   const app=AppState.addEventListener('change',s=>{if(s==='active')client!.auth.startAutoRefresh();else client!.auth.stopAutoRefresh();});
   return()=>{data.subscription.unsubscribe();app.remove();};
- },[]);
- useEffect(()=>{if(!client||!user||demo)return;const channel=client.channel('mobile-connections').on('postgres_changes',{event:'*',schema:'public',table:'connections'},()=>void refresh().catch(e=>setError(e.message))).subscribe();return()=>{void client!.removeChannel(channel);};},[user,demo]);
+ },[refresh]);
+ useEffect(()=>{if(!client||!user||demo)return;const channel=client.channel('mobile-connections').on('postgres_changes',{event:'*',schema:'public',table:'connections'},()=>void refresh().catch(e=>setError(e.message))).subscribe();return()=>{void client!.removeChannel(channel);};},[user,demo,refresh]);
  function edit(){if(!me)return;setRole(null);setName(me.display_name);setArea(me.city);setSkills(me.skills);setYears(me.experience_years?.toString()??'');setRate(me.rate_amount?.toString()??'');setUnit(me.rate_unit??'day');setAvailable(me.available);setNeedsSetup(true);}
  async function pick(camera:boolean){
   if(camera){const permission=await Picker.requestCameraPermissionsAsync();if(!permission.granted)throw new Error('Camera permission is needed to record. You can choose a video instead.');}
@@ -95,4 +98,3 @@ export default function WorkSaysApp(){
  return <SafeAreaProvider><SafeAreaView style={styles.safe}><View style={styles.header}><Text style={styles.brand}>Work<Text style={{color:'#00815b'}}>Says</Text></Text>{user&&!demo&&<Button secondary label="Refresh" disabled={busy} onPress={()=>void task(refresh)}/>}</View>{demo&&<Text style={styles.demo}>FICTIONAL DEMO — no real uploads or requests</Text>}<ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">{!!error&&<Text accessibilityRole="alert" style={styles.error}>{error}</Text>}{!!notice&&<Text accessibilityLiveRegion="polite" style={styles.notice}>{notice}</Text>}{busy&&<ActivityIndicator/>}{body}</ScrollView>{user&&!needsSetup&&<View style={styles.nav}>{[['work','Work'],['find','Find'],['post','Post'],['profile','Profile']].map(([key,label])=><Pressable key={key} accessibilityRole="tab" accessibilityState={{selected:screen===key}} onPress={()=>{setScreen(key);setError('');}} style={styles.navItem}><Text style={screen===key?styles.active:undefined}>{label}</Text></Pressable>)}</View>}</SafeAreaView></SafeAreaProvider>;
 }
 const styles=StyleSheet.create({safe:{flex:1,backgroundColor:'#f4f7fa'},header:{paddingHorizontal:18,paddingVertical:10,backgroundColor:'white',flexDirection:'row',justifyContent:'space-between',alignItems:'center'},brand:{fontSize:26,fontWeight:'800',color:'#00549c'},content:{padding:16,gap:14,paddingBottom:32},h1:{fontSize:25,fontWeight:'700',color:'#162b3f'},title:{fontSize:19,fontWeight:'700'},trade:{fontSize:17,color:'#00549c'},card:{backgroundColor:'white',borderRadius:16,padding:18,gap:12,borderWidth:1,borderColor:'#d9e2ea'},label:{fontSize:16,fontWeight:'600'},input:{borderWidth:1,borderColor:'#94a7b8',borderRadius:10,padding:12,minHeight:48,fontSize:16,backgroundColor:'white'},button:{minHeight:48,backgroundColor:'#00549c',borderRadius:10,justifyContent:'center',padding:12,alignItems:'center'},outline:{backgroundColor:'white',borderWidth:1,borderColor:'#00549c'},buttonText:{color:'white',fontSize:16,fontWeight:'600'},chips:{flexDirection:'row',flexWrap:'wrap',gap:8},chip:{padding:12,minHeight:44,borderWidth:1,borderColor:'#9ab0c2',borderRadius:12},chipSelected:{backgroundColor:'#d9eee6',borderColor:'#00815b'},nav:{flexDirection:'row',backgroundColor:'white',borderTopWidth:1,borderColor:'#d9e2ea'},navItem:{flex:1,minHeight:56,alignItems:'center',justifyContent:'center'},active:{color:'#00549c',fontWeight:'700'},demo:{padding:8,backgroundColor:'#fff0cf',textAlign:'center'},error:{backgroundColor:'#ffeded',padding:12,color:'#9a2424'},notice:{backgroundColor:'#e1f5eb',padding:12,color:'#125e3b'}});
-

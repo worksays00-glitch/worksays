@@ -172,11 +172,16 @@ export function MemberComposer() {
                     "Upload failed. Please try again. Photo/video posting may still need activation.",
                   );
               }
-              await write("posts", "insert", {
-                ...value,
-                author_id: userId,
-                ...(path ? { media_path: path, media_type: file!.type } : {}),
-              });
+              try {
+                await write("posts", "insert", {
+                  ...value,
+                  author_id: userId,
+                  ...(path ? { media_path: path, media_type: file!.type } : {}),
+                });
+              } catch (error) {
+                if (path) await supabase().storage.from("worksays-posts").remove([path]);
+                throw error;
+              }
               setBody("");
               setFile(null);
               setNotice("Your post is published.");
@@ -253,4 +258,3 @@ export function MemberPostMedia({ post }: { post: Post }) {
     </div>
   );
 }
-
