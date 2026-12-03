@@ -1,5 +1,6 @@
 "use client";
 import "@/styles/member-posts.css";
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { ImagePlus, Video, X } from "lucide-react";
 import { useWorkSays } from "./platform-provider";
@@ -10,9 +11,10 @@ import { validateMedia } from "@/lib/official";
 import type { Post } from "@/lib/demo";
 
 export function MemberComposer() {
+  const router = useRouter();
   const { userId, write, demo } = useWorkSays();
   const [body, setBody] = useState("");
-  const [visibility, setVisibility] = useState("public");
+  const [visibility, setVisibility] = useState("everyone");
   const [file, setFile] = useState<File | null>(null);
   const [preview, setPreview] = useState("");
   const [error, setError] = useState("");
@@ -136,7 +138,8 @@ export function MemberComposer() {
             disabled={busy}
             onChange={(e) => setVisibility(e.target.value)}
           >
-            <option value="public">All members</option>
+            <option value="everyone">Anyone — no login needed</option>
+            <option value="public">Members only</option>
             <option value="connections">My connections</option>
           </select>
         </label>
@@ -172,6 +175,7 @@ export function MemberComposer() {
               setBody("");
               setFile(null);
               setNotice("Your post is published.");
+              router.push("/");
             } catch (e) {
               setError(
                 e instanceof Error
