@@ -775,8 +775,13 @@ export function OfficialPostCard({ post }: { post: OfficialPost }) {
   const actualLanguage =
     translated && post.translations[language] ? language : post.language;
   async function engage(kind: string) {
-    if (!p.userId || p.demo)
-      throw new Error("Sign in with a live account to engage.");
+    if (!p.userId) {
+      window.location.assign(
+        `/login?next=${encodeURIComponent(`/worksays/posts/${post.id}`)}`,
+      );
+      return;
+    }
+    if (p.demo) throw new Error("Sign in with a live account to engage.");
     if (engagements.includes(kind))
       await checked(
         supabase()
@@ -1232,3 +1237,4 @@ export function OfficialInbox() {
     </section>
   );
 }
+
