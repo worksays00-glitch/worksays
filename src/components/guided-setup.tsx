@@ -195,7 +195,7 @@ export function GuidedSetup() {
           className="button primary"
           href={
             role === "worker"
-              ? "/"
+              ? "/create"
               : role === "employer"
                 ? "/jobs/new"
                 : `/workers${selectedSkills[0] ? `?q=${encodeURIComponent(selectedSkills[0])}` : ""}`
