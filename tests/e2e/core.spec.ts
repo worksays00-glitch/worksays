@@ -22,6 +22,7 @@ test("demo posting, reactions and saved posts work across navigation", async ({
 }) => {
   await page.goto("/");
   await expect(page.getByText("DEMO PREVIEW")).toBeVisible();
+  await page.getByRole("link", { name: "Share your work" }).click();
   await page
     .getByRole("textbox", { name: "Write a post" })
     .fill("A careful installation completed safely today.");
@@ -105,3 +106,4 @@ test("key routes fit the viewport without horizontal overflow", async ({
       .toBe(true);
   }
 });
+
