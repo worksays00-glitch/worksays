@@ -1,7 +1,7 @@
 import { z } from "zod";
 export const postInput = z.object({
   body: z.string().trim().min(1, "Write something before posting.").max(5000),
-  visibility: z.enum(["public", "connections"]).default("public"),
+  visibility: z.enum(["public", "connections", "everyone"]).default("public"),
 });
 export const profileInput = z.object({
   display_name: z.string().trim().min(2).max(80),
@@ -64,3 +64,4 @@ export const bookingTransitions: Record<string, string[]> = {
   completed: [],
   cancelled: [],
 };
+
