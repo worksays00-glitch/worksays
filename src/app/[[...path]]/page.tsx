@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import WorkSays from "@/components/worksays";
 const routes = [
-  "examples",
   "create",
   "onboarding",
   "",
