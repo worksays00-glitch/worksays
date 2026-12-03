@@ -1,0 +1,53 @@
+name: Verify existing connected Android APK
+on:
+  push:
+    branches: [worksays-fullstack-development]
+    paths: ['.github/workflows/verify-connected-apk.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  install-and-open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: worksays-android-connected-test-apk
+          run-id: 47191066649
+          github-token: ${{ github.token }}
+          path: connected-apk
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+      - name: Prepare emulator download and KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          for attempt in 1 2 3; do sdkmanager emulator && break; test "$attempt" -lt 3 || exit 1; sleep 5; done
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on
+          script: |
+            adb install connected-apk/app-release.apk
+            adb logcat -c
+            adb shell monkey -p app.worksays.mobile 1
+            sleep 20
+            adb shell pidof app.worksays.mobile
+            adb shell uiautomator dump /sdcard/worksays-connected-ui.xml
+            adb pull /sdcard/worksays-connected-ui.xml worksays-connected-ui.xml
+            adb exec-out screencap -p > worksays-connected-android.png
+            adb logcat -d -s AndroidRuntime ReactNativeJS > worksays-connected-runtime.txt
+            grep -q 'Welcome to WorkSays' worksays-connected-ui.xml
+            grep -q 'Sign in' worksays-connected-ui.xml
+            ! grep -q 'no backend configured' worksays-connected-ui.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: connected-apk-install-evidence, path: 'worksays-connected-*', if-no-files-found: warn}
+
