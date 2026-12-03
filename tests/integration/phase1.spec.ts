@@ -21,7 +21,7 @@ test('worker app -> contractor web -> request acceptance, media privacy and Stud
  await expect(app.locator('video')).toBeVisible();await app.getByRole('button',{name:'Post work',exact:true}).click();
  await expect(app.getByText('Your work was posted.',{exact:true})).toBeVisible();
  await web.goto('http://127.0.0.1:3100/register');await web.getByLabel('Full name',{exact:true}).fill('Synthetic Crew');
- await web.getByLabel('Email address',{exact:true}).fill(contractorEmail);await web.getByLabel('Password',{exact:true}).fill(password);
+ await web.getByLabel('Email address',{exact:true}).fill(contractorEmail);await web.locator('input[name="password"]').fill(password);
  await web.getByRole('button',{name:'Create account',exact:true}).click();
  await web.getByRole('button',{name:'I’m a contractor or company',exact:true}).click();
  await web.getByLabel('Company / crew name',{exact:true}).fill('Synthetic Crew');await web.getByLabel('Area / city').fill('Andheri, Mumbai');
@@ -52,9 +52,8 @@ test('worker app -> contractor web -> request acceptance, media privacy and Stud
  // Synthetic local content administrator exercises the same server role as the existing owner.
  if(!/^[0-9a-f-]{36}$/.test(id))throw new Error('Unexpected synthetic user id');
  execFileSync('psql',[process.env.DB_URL!,'-c',`insert into private.content_staff(user_id,role) values('${id}','administrator')`],{stdio:'pipe'});
- const ownerView=await browser.newPage();await ownerView.goto('http://127.0.0.1:3100/login');await ownerView.getByLabel('Email address').fill(workerEmail);await ownerView.getByLabel('Password',{exact:true}).fill(password);await ownerView.getByRole('button',{name:'Sign in',exact:true}).click();
+ const ownerView=await browser.newPage();await ownerView.goto('http://127.0.0.1:3100/login');await ownerView.getByLabel('Email address').fill(workerEmail);await ownerView.locator('input[name="password"]').fill(password);await ownerView.getByRole('button',{name:'Sign in',exact:true}).click();
  await ownerView.goto('http://127.0.0.1:3100/admin/content-studio');await expect(ownerView.getByText('administrator',{exact:true})).toBeVisible();
  await app.screenshot({path:'output/phase1-app-connected.png',fullPage:true});
  await workerContext.close();await contractorContext.close();await guestContext.close();await ownerView.close();
 });
-
