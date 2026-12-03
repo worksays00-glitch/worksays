@@ -28,6 +28,8 @@ import { useWorkSays } from "./platform-provider";
 import { Avatar, Action, Empty, Field, Form, text, money } from "./ui";
 import { Auth } from "./auth";
 import { GuidedSetup, RoleHome } from "./guided-setup";
+import { PublicExplore } from "./public-explore";
+import "@/styles/social-feed.css";
 import {
   Jobs,
   Network,
@@ -58,7 +60,7 @@ import { ContentStudio } from "./content-studio";
 const nav = [
   ["", "Home", Home],
   ["network", "My Network", Users],
-  ["jobs", "Jobs", BriefcaseBusiness],
+  ["create", "Post", Plus],
   ["messages", "Messaging", MessageSquare],
   ["notifications", "Notifications", Bell],
   ["profile", "Me", UserRound],
@@ -142,13 +144,12 @@ export default function WorkSays({ route }: { route: string }) {
                     <b className="badge-count">{unread}</b>
                   )}
                 </span>
-                <span>{translateNavigation(String(i))}</span>
+                <span>
+                  {url === "create" ? "Post" : translateNavigation(String(i))}
+                </span>
               </Link>
             ))}
           </nav>
-          <Link className="business-link" href="/employer">
-            For Business
-          </Link>
           <button
             className="mobile-menu icon-button"
             onClick={() => setMenu(!menu)}
@@ -171,10 +172,8 @@ export default function WorkSays({ route }: { route: string }) {
           {[
             ["profile", "My profile"],
             ["profile/edit", "Edit profile"],
+            ["saved", "Saved posts"],
             ["notifications", "Notifications"],
-            ["workers", "Find professionals"],
-            ["services", "Services"],
-            ["bookings", "Bookings"],
             ["settings", "Settings"],
             ["support", "Help & support"],
             ["worksays", "Official WorkSays"],
@@ -217,6 +216,9 @@ export default function WorkSays({ route }: { route: string }) {
                 : undefined
             }
           />
+        ) : !p.userId &&
+          (route === "" || route === "workers" || route === "network") ? (
+          <PublicExplore />
         ) : !p.userId ? (
           <Auth mode="login" studio={route === "admin/content-studio"} />
         ) : route === "onboarding" || p.needsSetup ? (
@@ -225,31 +227,32 @@ export default function WorkSays({ route }: { route: string }) {
           ) : (
             <p role="status">Loading your profile…</p>
           )
+        ) : route === "create" ? (
+          <div className="social-feed">
+            <MemberComposer />
+          </div>
         ) : route === "" || route === "saved" ? (
-          <div className="feed-grid">
-            <LeftRail canUseStudio={canUseStudio} />
-            <section className="feed-column">
-              {route === "" ? (
-                <>
-                  <div className="welcome-mobile">
-                    <h1>Let your work speak.</h1>
-                    <p>Good work deserves to be seen.</p>
-                  </div>
-                  <OfficialOnboarding />
-                  <RoleHome />
-                  <MemberComposer />
-                  <div className="feed-sort">
-                    <span>Your community, your craft</span>
-                    <span>Latest posts</span>
-                  </div>
-                </>
-              ) : (
-                <h1>Saved posts</h1>
-              )}
-              <OfficialFeed saved={route === "saved"} />
-              <Feed saved={route === "saved"} />
-            </section>
-            <RightRail />
+          <div className="social-feed">
+            {route === "" ? (
+              <>
+                <Link href="/create" className="card start-post">
+                  <strong>Share your work</strong>
+                  <span>Photo / Video +</span>
+                </Link>
+                <div className="feed-sort">
+                  <span>Your community, your craft</span>
+                  <span>Latest posts</span>
+                </div>
+              </>
+            ) : (
+              <h1>Saved posts</h1>
+            )}
+            <Feed saved={route === "saved"} />
+            <OfficialFeed saved={route === "saved"} />
+            <details className="card padded">
+              <summary>More options</summary>
+              <RoleHome />
+            </details>
           </div>
         ) : route === "jobs" || route === "jobs/new" ? (
           <Jobs create={route === "jobs/new"} />
@@ -557,7 +560,8 @@ function Feed({ saved }: { saved: boolean }) {
   );
 }
 function PostCard({ post, index }: { post: Post; index: number }) {
-  const { data, userId, write, demo } = useWorkSays();
+  const { data, userId, write, demo, refresh } = useWorkSays();
+  const router = useRouter();
   const [comments, setComments] = useState(false),
     [comment, setComment] = useState(""),
     [report, setReport] = useState(false);
@@ -583,11 +587,11 @@ function PostCard({ post, index }: { post: Post; index: number }) {
               day: "numeric",
             }).format(new Date(post.created_at))}{" "}
             ·{" "}
-            {post.visibility === "connections" ? (
-              "Connections"
-            ) : (
-              <Globe size={12} />
-            )}
+            {post.visibility === "connections"
+              ? "Connections"
+              : post.visibility === "everyone"
+                ? "Anyone"
+                : "Members only"}
           </small>
         </div>
         <Action
@@ -655,6 +659,24 @@ function PostCard({ post, index }: { post: Post; index: number }) {
           <MessageSquare size={18} />
           Comment
         </button>
+        {post.author_id !== userId && (
+          <Action
+            onClick={async () => {
+              if (demo) {
+                router.push("/messages");
+                return;
+              }
+              const result = await supabase().rpc("start_conversation", {
+                other_user: post.author_id,
+              });
+              if (result.error) throw result.error;
+              await refresh();
+              router.push(`/messages?conversation=${result.data}`);
+            }}
+          >
+            Contact
+          </Action>
+        )}
         <Action
           onClick={async () => {
             await navigator.clipboard.writeText(
