@@ -2,7 +2,7 @@ name: WorkSays native test builds
 on:
   push:
     branches: [worksays-fullstack-development]
-    paths: ['apps/mobile/**', 'packages/core/**', 'scripts/assert-test-backend.mjs', '.github/workflows/mobile-test-builds.yml']
+    paths: ['apps/mobile/**', 'packages/core/**', 'scripts/assert-test-backend.mjs', 'scripts/worksays-test-public.json', '.github/workflows/mobile-test-builds.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,8 @@ jobs:
       EXPO_PUBLIC_WEB_URL: ${{ vars.WORKSAYS_TEST_WEB_URL }}
     steps:
       - uses: actions/checkout@v4
+      - name: Load approved public test configuration
+        run: node -e "const fs=require('fs');const c=require('./scripts/worksays-test-public.json');for(const [k,v] of Object.entries(c))fs.appendFileSync(process.env.GITHUB_ENV,k+'='+v+'\n')"
       - name: Require approved hosted backend
         run: node scripts/assert-test-backend.mjs
       - uses: actions/setup-node@v4
@@ -78,6 +80,8 @@ jobs:
       EXPO_PUBLIC_WEB_URL: ${{ vars.WORKSAYS_TEST_WEB_URL }}
     steps:
       - uses: actions/checkout@v4
+      - name: Load approved public test configuration
+        run: node -e "const fs=require('fs');const c=require('./scripts/worksays-test-public.json');for(const [k,v] of Object.entries(c))fs.appendFileSync(process.env.GITHUB_ENV,k+'='+v+'\n')"
       - uses: actions/setup-node@v4
         with: {node-version: '24', cache: npm, cache-dependency-path: apps/mobile/package-lock.json}
       - run: npm ci
