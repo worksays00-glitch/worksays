@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import WorkSays from "@/components/worksays";
 const routes = [
+  "onboarding",
   "",
   "network",
   "jobs",
@@ -100,3 +101,4 @@ export async function generateMetadata({
     },
   };
 }
+
