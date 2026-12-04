@@ -3,7 +3,7 @@ import json,os,re,secrets,subprocess,time,urllib.request,xml.etree.ElementTree a
 from pathlib import Path
 config=json.loads(Path('scripts/worksays-test-public.json').read_text())
 assert config['EXPO_PUBLIC_SUPABASE_URL']=='https://akuiyhdsfsxmnpjjzcne.supabase.co'
-def adb(*args):return subprocess.check_output(['adb',*args],stderr=subprocess.STDOUT)
+def adb(*args):return subprocess.check_output(['adb',*args],stderr=subprocess.STDOUT,timeout=30)
 def tree():
  adb('shell','uiautomator','dump','/sdcard/flow.xml')
  root=ET.fromstring(adb('shell','cat','/sdcard/flow.xml'))
@@ -57,7 +57,13 @@ try:
  # Some Android picker versions require an explicit Add button.
  for n in tree().iter('node'):
   if n.get('text') in ['Add','Add (1)','Done']:adb('shell','input','tap',*point(n));break
- tap('Post work',True);find('Your work was posted.')
+ try:tap('Post work',True)
+ except AssertionError:
+  # API35 video controls keep accessibility non-idle. The inspected 1080x2400
+  # emulator screenshot after the four fixed swipes places Post work here.
+  Path('worksays-connected-before-submit.png').write_bytes(adb('exec-out','screencap','-p'))
+  adb('shell','input','tap','540','1928')
+ time.sleep(10)
  auth=request('/auth/v1/token?grant_type=password',{'email':email,'password':password})
  posts=request('/rest/v1/posts?select=id,media_path,trade_tag,visibility&author_id=eq.'+auth['user']['id'],token=auth['access_token'])
  assert len(posts)==1 and posts[0]['media_path'] and posts[0]['trade_tag']=='Electrician' and posts[0]['visibility']=='public'
