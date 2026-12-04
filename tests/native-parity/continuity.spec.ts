@@ -83,7 +83,7 @@ test("legacy customer identity and records survive native profile editing", asyn
   const a = await c.auth.signUp({
     email,
     password,
-    data: { display_name: "Legacy Customer", account_type: "customer" },
+    options: { data: { display_name: "Legacy Customer", account_type: "customer" } },
   });
   expect(a.error).toBeNull();
   const id = a.data.user!.id;
