@@ -20,13 +20,16 @@ def find(label,scroll=False):
   root=tree()
   matches=[n for n in root.iter('node') if label in [n.get('text'),n.get('content-desc')] and n.get('enabled')!='false']
   matches.sort(key=lambda n:(n.get('class')!='android.widget.EditText',n.get('content-desc')!=label,n.get('clickable')!='true'))
-  if matches:return matches[0]
+  if matches:
+   n=matches[0];bounds=list(map(int,re.findall(r'\d+',n.attrib['bounds'])))
+   if bounds[3]<=2250 and bounds[3]-bounds[1]>=40:return n
   if scroll and attempt in [2,4,6,8]:adb('shell','input','swipe','500','1800','500','700','350')
   time.sleep(1)
  raise AssertionError('Native control not found: '+label)
 def tap(label,scroll=False):adb('shell','input','tap',*point(find(label,scroll)))
 def fill(label,value):
- tap(label);adb('shell','input','text',value.replace(' ','%s'));adb('shell','input','keyevent','4')
+ tap(label);time.sleep(.5);adb('shell','input','text',value.replace(' ','%s'));time.sleep(.5)
+ if b'mInputShown=true' in adb('shell','dumpsys','input_method'):adb('shell','input','keyevent','4')
 def request(path,data=None,token=None):
  headers={'apikey':config['EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY'],'Content-Type':'application/json'}
  if token:headers['Authorization']='Bearer '+token
@@ -61,5 +64,7 @@ try:
  Path('worksays-connected-native-flow.json').write_text(json.dumps({'passed':True,'user_id':auth['user']['id'],'email':email,'post_id':posts[0]['id'],'checks':['native signup','explicit worker role','minimum profile','native gallery upload','shared backend post']}))
  print('Installed APK signup, minimum worker setup and video upload passed.')
 finally:
+ Path('worksays-connected-final-runtime.txt').write_bytes(adb('logcat','-d','-s','AndroidRuntime','ReactNativeJS'))
+ Path('worksays-connected-activity.txt').write_bytes(adb('shell','dumpsys','activity','activities'))
  Path('worksays-connected-native-flow.png').write_bytes(adb('exec-out','screencap','-p'))
  Path('worksays-connected-native-flow.xml').write_bytes(adb('shell','cat','/sdcard/flow.xml'))
