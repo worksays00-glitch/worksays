@@ -31,8 +31,7 @@ jobs:
           for attempt in 1 2 3; do sdkmanager emulator && break; test "$attempt" -lt 3 || exit 1; sleep 5; done
       - name: Generate synthetic work clip
         run: |
-          sudo apt-get update && sudo apt-get install -y ffmpeg
-          ffmpeg -f lavfi -i color=c=blue:s=320x240:d=3 -c:v libx264 -pix_fmt yuv420p work.mp4
+          base64 --decode scripts/synthetic-work.mp4.base64 > work.mp4
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 35
