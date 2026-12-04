@@ -6,7 +6,13 @@ assert config['EXPO_PUBLIC_SUPABASE_URL']=='https://akuiyhdsfsxmnpjjzcne.supabas
 def adb(*args):return subprocess.check_output(['adb',*args],stderr=subprocess.STDOUT)
 def tree():
  adb('shell','uiautomator','dump','/sdcard/flow.xml')
- return ET.fromstring(adb('shell','cat','/sdcard/flow.xml'))
+ root=ET.fromstring(adb('shell','cat','/sdcard/flow.xml'))
+ if any(n.get('text')=="Quickstep isn't responding" for n in root.iter('node')):
+  close=next(n for n in root.iter('node') if n.get('text')=='Close app')
+  adb('shell','input','tap',*point(close));time.sleep(1)
+  adb('shell','uiautomator','dump','/sdcard/flow.xml')
+  root=ET.fromstring(adb('shell','cat','/sdcard/flow.xml'))
+ return root
 def point(n):
  x1,y1,x2,y2=map(int,re.findall(r'\d+',n.attrib['bounds']));return str((x1+x2)//2),str((y1+y2)//2)
 def find(label,scroll=False):
@@ -57,4 +63,3 @@ try:
 finally:
  Path('worksays-connected-native-flow.png').write_bytes(adb('exec-out','screencap','-p'))
  Path('worksays-connected-native-flow.xml').write_bytes(adb('shell','cat','/sdcard/flow.xml'))
-

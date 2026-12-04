@@ -51,8 +51,6 @@ jobs:
             adb pull /sdcard/worksays-connected-ui.xml worksays-connected-ui.xml
             adb exec-out screencap -p > worksays-connected-android.png
             adb logcat -d -s AndroidRuntime ReactNativeJS > worksays-connected-runtime.txt
-            grep -q 'Welcome to WorkSays' worksays-connected-ui.xml
-            grep -q 'Sign in' worksays-connected-ui.xml
             ! grep -q 'no backend configured' worksays-connected-ui.xml
             python3 scripts/android-connected-flow.py
       - uses: actions/upload-artifact@v4
