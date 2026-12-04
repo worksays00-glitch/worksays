@@ -1,0 +1,311 @@
+[
+  {
+    "screen": "worksays_admin_advertising_campaign_management",
+    "bytes": 27506,
+    "images": 1,
+    "headings": [
+      "Platform Enterprise Command &amp; Control",
+      "Website Content &amp; Page Management",
+      "Platform Feature Toggles",
+      "Advertising Campaign Management &amp; Sponsored Listings",
+      "Create New Sponsored Campaign Wizard",
+      "Broadcast Announcement"
+    ]
+  },
+  {
+    "screen": "worksays_admin_advertising_performance_metrics_analytics",
+    "bytes": 28142,
+    "images": 1,
+    "headings": [
+      "Platform Enterprise Command &amp; Control",
+      "Website Content &amp; Page Management",
+      "Platform Feature Toggles",
+      "Advertising Campaign Management &amp; Sponsored Listings",
+      "Create New Sponsored Campaign Wizard",
+      "Advertising Performance Analytics"
+    ]
+  },
+  {
+    "screen": "worksays_admin_flagged_posts_queue_modal",
+    "bytes": 23467,
+    "images": 4,
+    "headings": [
+      "Admin Control Center",
+      "Content Moderation: Flagged Posts Queue"
+    ]
+  },
+  {
+    "screen": "worksays_admin_global_maintenance_banner_configuration",
+    "bytes": 25926,
+    "images": 1,
+    "headings": [
+      "Platform Enterprise Command &amp; Control",
+      "Website Content &amp; Page Management",
+      "Platform Feature Toggles",
+      "Advertising &amp; Sponsored Content Control Center",
+      "User Role &amp; Permissions Governance",
+      "Configure Global Maintenance Banner"
+    ]
+  },
+  {
+    "screen": "worksays_admin_platform_feature_toggles_configuration",
+    "bytes": 26435,
+    "images": 1,
+    "headings": [
+      "Platform Enterprise Command &amp; Control",
+      "Website Content &amp; Page Management",
+      "Platform Feature Toggles",
+      "Advertising &amp; Sponsored Content Control Center",
+      "User Role &amp; Permissions Governance",
+      "Configure Platform Feature Toggles"
+    ]
+  },
+  {
+    "screen": "worksays_admin_portal_user_management",
+    "bytes": 43695,
+    "images": 5,
+    "headings": [
+      "Platform Control Center",
+      "Platform Growth &amp; Job Postings",
+      "User Management &amp; Verification Queue",
+      "Flagged Posts",
+      "Worker Disputes",
+      "Support Tickets",
+      "Quick Admin Actions",
+      "Broadcast Announcement"
+    ]
+  },
+  {
+    "screen": "worksays_admin_unlicensed_trade_claims_review",
+    "bytes": 16418,
+    "images": 2,
+    "headings": [
+      "Admin Control Center",
+      "Content Moderation: Flagged Posts Queue"
+    ]
+  },
+  {
+    "screen": "worksays_admin_verification_review_modal",
+    "bytes": 47243,
+    "images": 5,
+    "headings": [
+      "Platform Control Center",
+      "Platform Growth &amp; Job Postings",
+      "User Management &amp; Verification Queue",
+      "Flagged Posts",
+      "Worker Disputes",
+      "Support Tickets",
+      "Quick Admin Actions",
+      "Broadcast Announcement",
+      "Verification Review: Priya Nair"
+    ]
+  },
+  {
+    "screen": "worksays_advertising_performance_report_exported",
+    "bytes": 28344,
+    "images": 1,
+    "headings": [
+      "Platform Enterprise Command &amp; Control",
+      "Website Content &amp; Page Management",
+      "Platform Feature Toggles",
+      "Advertising Campaign Management &amp; Sponsored Listings",
+      "Create New Sponsored Campaign Wizard",
+      "Advertising Performance Analytics"
+    ]
+  },
+  {
+    "screen": "worksays_employer_recruiter_portal",
+    "bytes": 25635,
+    "images": 6,
+    "headings": [
+      "Apex Construction &amp; Engineering",
+      "Active Job Listings &amp; Pipelines",
+      "Lead High-Voltage Electrician (Commercial Tower)",
+      "Structural Steel Welding Crew (5-10 Workers)",
+      "Escrow Milestones",
+      "Instant Worker Search"
+    ]
+  },
+  {
+    "screen": "worksays_employer_view_of_skilled_worker_profile",
+    "bytes": 27991,
+    "images": 7,
+    "headings": [
+      "Rajesh Kumar",
+      "About",
+      "Skills &amp; Endorsements",
+      "Work Portfolio &amp; Case Studies",
+      "Industrial Control Panel Rewiring",
+      "Commercial Rooftop Solar Farm Integration",
+      "Verified Customer Reviews",
+      "Recruiter Match Score",
+      "Rates &amp; Availability",
+      "Languages &amp; Service Area"
+    ]
+  },
+  {
+    "screen": "worksays_escrow_milestone_payment_dispute_resolution",
+    "bytes": 26314,
+    "images": 4,
+    "headings": [
+      "Escrow &amp; Dispute Hub",
+      "Dispute Queue",
+      "HVAC Commercial Ductwork - Phase 3",
+      "Structural Foundation Rebar Tie",
+      "Electrical Subpanel Wiring &amp; Code",
+      "HVAC Commercial Ductwork - Phase 3 Milestone",
+      "Work Proof Photo Verification",
+      "Evidence &amp; Statements Summary",
+      "Arbiter Ruling &amp; Fund Disbursement"
+    ]
+  },
+  {
+    "screen": "worksays_home_feed",
+    "bytes": 34332,
+    "images": 14,
+    "headings": []
+  },
+  {
+    "screen": "worksays_jobs_portal",
+    "bytes": 24058,
+    "images": 2,
+    "headings": [
+      "Find Skilled Trades &amp; Projects",
+      "Skill Resume",
+      "Market Pay Rate",
+      "Commercial Solar Technician",
+      "Senior Plumber",
+      "Industrial Electrician (HT/LT)",
+      "Commercial Solar Technician"
+    ]
+  },
+  {
+    "screen": "worksays_job_posting_creation_wizard",
+    "bytes": 32183,
+    "images": 1,
+    "headings": [
+      "Post a Verified Trade Position",
+      "Creation Steps",
+      "WorkSays Escrow Guarantee",
+      "Job Details &amp; Classification",
+      "Licensing &amp; Compliance Prerequisites",
+      "Compensation &amp; Milestone Terms",
+      "Review &amp; Publish Job Posting",
+      "Senior Commercial Electrician - 400A Panel Upgrade"
+    ]
+  },
+  {
+    "screen": "worksays_master_admin_advertising_control_center",
+    "bytes": 24782,
+    "images": 1,
+    "headings": [
+      "Platform Enterprise Command &amp; Control",
+      "Website Content &amp; Page Management",
+      "Platform Feature Toggles",
+      "Advertising &amp; Sponsored Content Control Center",
+      "User Role &amp; Permissions Governance",
+      "Broadcast Announcement"
+    ]
+  },
+  {
+    "screen": "worksays_messaging",
+    "bytes": 25543,
+    "images": 9,
+    "headings": [
+      "Messaging",
+      "Vikram Singh",
+      "Ananya Sharma",
+      "Manoj Patel",
+      "Priya Nair",
+      "Suresh Rao",
+      "Vikram Singh"
+    ]
+  },
+  {
+    "screen": "worksays_mobile_messaging_profile",
+    "bytes": 25936,
+    "images": 7,
+    "headings": [
+      "Recent Chats",
+      "Sarah Jenkins",
+      "Marcus Vance",
+      "Skill Verification Bot",
+      "",
+      "Alex Rivera",
+      "Verified Credentials",
+      "Verified Skills",
+      "Work Experience"
+    ]
+  },
+  {
+    "screen": "worksays_my_network_trade_connections",
+    "bytes": 32698,
+    "images": 11,
+    "headings": [
+      "Manage my network",
+      "Unlock Trade Leads &amp; Verification",
+      "Pending Invitations\r\n3 pending",
+      "Manage My Connections",
+      "Trade Groups &amp; Local Chapters",
+      "Midwest Master Electricians Guild",
+      "Austin Commercial Contractors Forum",
+      "People You May Know in Your Area",
+      "trending_up\r\nNetwork Insights",
+      "lightbulb\r\nNetworking Tips"
+    ]
+  },
+  {
+    "screen": "worksays_notifications",
+    "bytes": 23369,
+    "images": 6,
+    "headings": [
+      "Marcus Vance",
+      "Quick Filters",
+      "Preferences"
+    ]
+  },
+  {
+    "screen": "worksays_settings_multilingual_language_selector",
+    "bytes": 29308,
+    "images": 1,
+    "headings": [
+      "WorkSays Settings",
+      "Language &amp; Regional Localization",
+      "Primary Platform Language",
+      "RTL &amp; Regional Localization Preferences",
+      "Right-to-Left (RTL) Layout Support",
+      "Instant Feed Auto-Translation",
+      "Account Security &amp; Verification",
+      "Mobile Number Verification",
+      "Two-Factor Authentication (2FA)",
+      "Skilled Profile Visibility"
+    ]
+  },
+  {
+    "screen": "worksays_skilled_worker_profile",
+    "bytes": 29696,
+    "images": 7,
+    "headings": [
+      "Rajesh Kumar",
+      "verified_user Verification Center",
+      "About",
+      "Skills &amp; Endorsements",
+      "Work Portfolio &amp; Case Studies",
+      "Industrial Control Panel Rewiring",
+      "Commercial Rooftop Solar Farm Integration",
+      "Verified Customer Reviews",
+      "Rates &amp; Availability",
+      "Licenses &amp; Badges",
+      "Languages &amp; Service Area"
+    ]
+  },
+  {
+    "screen": "worksays_worker_onboarding_kyc_submission_flow",
+    "bytes": 18912,
+    "images": 1,
+    "headings": [
+      "Worker Onboarding &amp; KYC Hub",
+      "Upload Insurance Policy Documents"
+    ]
+  }
+]

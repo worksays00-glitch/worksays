@@ -1,0 +1,6 @@
+.web-worker-search h1{font-size:1.65rem;margin:0 0 8px}.phase-search{display:grid;grid-template-columns:1fr 1fr auto;gap:10px}.phase-search input{min-width:0}
+.setup-choice[aria-pressed=true],.setup-trades [aria-pressed=true]{background:#e4f0fa;border:2px solid #00549c}
+.person-card .member-post-media video,.person-card .member-post-media img{max-height:200px;width:100%;object-fit:contain}
+@media(min-width:1000px){.social-feed{max-width:900px}.people-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.phase-search{grid-template-columns:1fr}.web-worker-search h1{font-size:1.3rem}}
+

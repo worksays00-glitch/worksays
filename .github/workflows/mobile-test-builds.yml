@@ -1,0 +1,97 @@
+name: WorkSays native test builds
+on:
+  push:
+    branches: [worksays-fullstack-development]
+    paths: ['apps/mobile/**', 'packages/core/**', 'scripts/assert-test-backend.mjs', 'scripts/worksays-test-public.json', '.github/workflows/mobile-test-builds.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: worksays-native-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.WORKSAYS_TEST_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.WORKSAYS_TEST_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_WEB_URL: ${{ vars.WORKSAYS_TEST_WEB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load approved public test configuration
+        run: node -e "const fs=require('fs');const c=require('./scripts/worksays-test-public.json');for(const [k,v] of Object.entries(c))fs.appendFileSync(process.env.GITHUB_ENV,k+'='+v+'\n')"
+      - name: Require approved hosted backend
+        run: node scripts/assert-test-backend.mjs
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: apps/mobile/package-lock.json}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+        with: {packages: platform-tools}
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npm run typecheck
+        working-directory: apps/mobile
+      - run: npm run lint
+        working-directory: apps/mobile
+      - run: npx expo prebuild --platform android --no-install
+        working-directory: apps/mobile
+      - run: chmod +x gradlew && ./gradlew assembleRelease --no-daemon -PreactNativeArchitectures=arm64-v8a,x86_64
+        working-directory: apps/mobile/android
+      - uses: actions/upload-artifact@v4
+        with:
+          name: worksays-android-connected-test-apk
+          path: apps/mobile/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+      - run: pip install uiautomator2
+      - name: Enable emulator hardware acceleration
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+          for attempt in 1 2 3; do sdkmanager emulator && break; test "$attempt" -lt 3 || exit 1; sleep 5; done
+      - name: Launch the real app in an Android emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on
+          script: |
+            adb install apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            base64 --decode scripts/synthetic-work.mp4.base64 > work.mp4
+            adb push work.mp4 /sdcard/Movies/work.mp4
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/work.mp4
+            adb logcat -c
+            adb shell monkey -p app.worksays.mobile 1
+            sleep 15
+            adb shell pidof app.worksays.mobile
+            python3 scripts/android-parity-flow.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: android-smoke-evidence, path: 'worksays-*'}
+  ios-simulator:
+    needs: android
+    runs-on: macos-latest
+    timeout-minutes: 55
+    env:
+      EXPO_PUBLIC_SUPABASE_URL: ${{ vars.WORKSAYS_TEST_SUPABASE_URL }}
+      EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ vars.WORKSAYS_TEST_SUPABASE_PUBLISHABLE_KEY }}
+      EXPO_PUBLIC_WEB_URL: ${{ vars.WORKSAYS_TEST_WEB_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load approved public test configuration
+        run: node -e "const fs=require('fs');const c=require('./scripts/worksays-test-public.json');for(const [k,v] of Object.entries(c))fs.appendFileSync(process.env.GITHUB_ENV,k+'='+v+'\n')"
+      - uses: actions/setup-node@v4
+        with: {node-version: '24', cache: npm, cache-dependency-path: apps/mobile/package-lock.json}
+      - run: npm ci
+        working-directory: apps/mobile
+      - run: npx expo prebuild --platform ios
+        working-directory: apps/mobile
+      - run: xcodebuild -workspace ios/WorkSaysTest.xcworkspace -scheme WorkSaysTest -configuration Release -sdk iphonesimulator -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+        working-directory: apps/mobile
+      - run: ditto -c -k --sequesterRsrc --keepParent build/Build/Products/Release-iphonesimulator/WorkSaysTest.app WorkSays-simulator.zip
+        working-directory: apps/mobile
+      - uses: actions/upload-artifact@v4
+        with: {name: worksays-ios-simulator, path: apps/mobile/WorkSays-simulator.zip, if-no-files-found: error}
