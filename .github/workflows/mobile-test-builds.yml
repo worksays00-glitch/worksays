@@ -44,11 +44,13 @@ jobs:
           name: worksays-android-connected-test-apk
           path: apps/mobile/android/app/build/outputs/apk/release/*.apk
           if-no-files-found: error
+      - run: pip install uiautomator2
       - name: Enable emulator hardware acceleration
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
+          for attempt in 1 2 3; do sdkmanager emulator && break; test "$attempt" -lt 3 || exit 1; sleep 5; done
       - name: Launch the real app in an Android emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -58,15 +60,14 @@ jobs:
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -accel on
           script: |
             adb install apps/mobile/android/app/build/outputs/apk/release/app-release.apk
+            base64 --decode scripts/synthetic-work.mp4.base64 > work.mp4
+            adb push work.mp4 /sdcard/Movies/work.mp4
+            adb shell am broadcast -a android.intent.action.MEDIA_SCANNER_SCAN_FILE -d file:///sdcard/Movies/work.mp4
             adb logcat -c
             adb shell monkey -p app.worksays.mobile 1
             sleep 15
             adb shell pidof app.worksays.mobile
-            adb shell uiautomator dump /sdcard/worksays-ui.xml
-            adb pull /sdcard/worksays-ui.xml worksays-ui.xml
-            grep -q 'Welcome to WorkSays' worksays-ui.xml
-            grep -q 'Sign in' worksays-ui.xml
-            adb exec-out screencap -p > worksays-android.png
+            python3 scripts/android-parity-flow.py
       - uses: actions/upload-artifact@v4
         if: always()
         with: {name: android-smoke-evidence, path: 'worksays-*'}

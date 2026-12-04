@@ -13,7 +13,7 @@ test('worker app -> contractor web -> request acceptance, media privacy and Stud
  await app.getByRole('button',{name:'New here? Create account',exact:true}).click();
  await app.getByLabel('Email',{exact:true}).fill(workerEmail);await app.getByLabel('Password',{exact:true}).fill(password);
  await app.getByRole('button',{name:'Create account',exact:true}).click();
- await app.getByRole('button',{name:'I’m a skilled worker',exact:true}).click();
+ await app.getByRole('button',{name:'Skilled Worker',exact:true}).click();
  await app.getByLabel('Your name',{exact:true}).fill('Synthetic Electrician');await app.getByLabel('Area / city',{exact:true}).fill('Andheri, Mumbai');
  await app.getByRole('button',{name:'Electrician',exact:true}).click();await app.getByRole('button',{name:'Save and continue',exact:true}).click();
  const chooser=app.waitForEvent('filechooser');await app.getByRole('button',{name:'Choose photo or video',exact:true}).click();
@@ -32,7 +32,7 @@ test('worker app -> contractor web -> request acceptance, media privacy and Stud
  await video.evaluate(async (v:HTMLVideoElement)=>{v.muted=true;await v.play();});
  await expect.poll(()=>video.evaluate((v:HTMLVideoElement)=>v.currentTime)).toBeGreaterThan(0);
  await web.getByRole('button',{name:'Connect',exact:true}).click();
- await app.getByRole('button',{name:'Refresh',exact:true}).click();await app.getByRole('tab',{name:'Profile',exact:true}).click();
+ await app.getByRole('button',{name:'Refresh',exact:true}).click();await app.getByRole('tab',{name:'Network',exact:true}).click();
  await app.getByRole('button',{name:'Accept request',exact:true}).click();
  await web.getByRole('button',{name:'Message',exact:true}).click();
  await web.getByLabel('Message',{exact:true}).fill('Can we discuss the electrical work?');await web.getByRole('button',{name:'Send',exact:true}).click();
